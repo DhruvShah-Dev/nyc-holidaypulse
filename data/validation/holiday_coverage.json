@@ -1,0 +1,533 @@
+{
+  "definitions": "Thanksgiving Wed-Fri; Christmas Dec 23-26; New Year Dec 30-Jan 2; season Nov 15-Jan 7",
+  "windows": [
+    {
+      "season": "2022-2023",
+      "window": "thanksgiving",
+      "anchor_date": "2022-11-24",
+      "start": "2022-11-23",
+      "end": "2022-11-25",
+      "tlc_yellow_daily": {
+        "status": "complete",
+        "observed_days": 3,
+        "expected_days": 3
+      },
+      "mta_station_daily": {
+        "status": "complete",
+        "observed_days": 3,
+        "expected_days": 3
+      },
+      "noaa_daily": {
+        "status": "unverified",
+        "reason": "only representative samples fetched"
+      },
+      "bts_ontime": {
+        "status": "unverified",
+        "reason": "only November 2024 sample fetched"
+      },
+      "panynj_atd": {
+        "status": "unverified",
+        "reason": "monthly source CSV not retrieved"
+      },
+      "event_calendar": {
+        "status": "rules_only",
+        "reason": "event dates not comprehensively sourced"
+      }
+    },
+    {
+      "season": "2022-2023",
+      "window": "christmas",
+      "anchor_date": "2022-12-25",
+      "start": "2022-12-23",
+      "end": "2022-12-26",
+      "tlc_yellow_daily": {
+        "status": "complete",
+        "observed_days": 4,
+        "expected_days": 4
+      },
+      "mta_station_daily": {
+        "status": "complete",
+        "observed_days": 4,
+        "expected_days": 4
+      },
+      "noaa_daily": {
+        "status": "unverified",
+        "reason": "only representative samples fetched"
+      },
+      "bts_ontime": {
+        "status": "unverified",
+        "reason": "only November 2024 sample fetched"
+      },
+      "panynj_atd": {
+        "status": "unverified",
+        "reason": "monthly source CSV not retrieved"
+      },
+      "event_calendar": {
+        "status": "rules_only",
+        "reason": "event dates not comprehensively sourced"
+      }
+    },
+    {
+      "season": "2022-2023",
+      "window": "new_year_transition",
+      "anchor_date": "2023-01-01",
+      "start": "2022-12-30",
+      "end": "2023-01-02",
+      "tlc_yellow_daily": {
+        "status": "complete",
+        "observed_days": 4,
+        "expected_days": 4
+      },
+      "mta_station_daily": {
+        "status": "complete",
+        "observed_days": 4,
+        "expected_days": 4
+      },
+      "noaa_daily": {
+        "status": "unverified",
+        "reason": "only representative samples fetched"
+      },
+      "bts_ontime": {
+        "status": "unverified",
+        "reason": "only November 2024 sample fetched"
+      },
+      "panynj_atd": {
+        "status": "unverified",
+        "reason": "monthly source CSV not retrieved"
+      },
+      "event_calendar": {
+        "status": "rules_only",
+        "reason": "event dates not comprehensively sourced"
+      }
+    },
+    {
+      "season": "2022-2023",
+      "window": "seasonal_study",
+      "anchor_date": null,
+      "start": "2022-11-15",
+      "end": "2023-01-07",
+      "tlc_yellow_daily": {
+        "status": "complete",
+        "observed_days": 54,
+        "expected_days": 54
+      },
+      "mta_station_daily": {
+        "status": "complete",
+        "observed_days": 54,
+        "expected_days": 54
+      },
+      "noaa_daily": {
+        "status": "unverified",
+        "reason": "only representative samples fetched"
+      },
+      "bts_ontime": {
+        "status": "unverified",
+        "reason": "only November 2024 sample fetched"
+      },
+      "panynj_atd": {
+        "status": "unverified",
+        "reason": "monthly source CSV not retrieved"
+      },
+      "event_calendar": {
+        "status": "rules_only",
+        "reason": "event dates not comprehensively sourced"
+      }
+    },
+    {
+      "season": "2023-2024",
+      "window": "thanksgiving",
+      "anchor_date": "2023-11-23",
+      "start": "2023-11-22",
+      "end": "2023-11-24",
+      "tlc_yellow_daily": {
+        "status": "complete",
+        "observed_days": 3,
+        "expected_days": 3
+      },
+      "mta_station_daily": {
+        "status": "complete",
+        "observed_days": 3,
+        "expected_days": 3
+      },
+      "noaa_daily": {
+        "status": "unverified",
+        "reason": "only representative samples fetched"
+      },
+      "bts_ontime": {
+        "status": "unverified",
+        "reason": "only November 2024 sample fetched"
+      },
+      "panynj_atd": {
+        "status": "unverified",
+        "reason": "monthly source CSV not retrieved"
+      },
+      "event_calendar": {
+        "status": "rules_only",
+        "reason": "event dates not comprehensively sourced"
+      }
+    },
+    {
+      "season": "2023-2024",
+      "window": "christmas",
+      "anchor_date": "2023-12-25",
+      "start": "2023-12-23",
+      "end": "2023-12-26",
+      "tlc_yellow_daily": {
+        "status": "complete",
+        "observed_days": 4,
+        "expected_days": 4
+      },
+      "mta_station_daily": {
+        "status": "complete",
+        "observed_days": 4,
+        "expected_days": 4
+      },
+      "noaa_daily": {
+        "status": "unverified",
+        "reason": "only representative samples fetched"
+      },
+      "bts_ontime": {
+        "status": "unverified",
+        "reason": "only November 2024 sample fetched"
+      },
+      "panynj_atd": {
+        "status": "unverified",
+        "reason": "monthly source CSV not retrieved"
+      },
+      "event_calendar": {
+        "status": "rules_only",
+        "reason": "event dates not comprehensively sourced"
+      }
+    },
+    {
+      "season": "2023-2024",
+      "window": "new_year_transition",
+      "anchor_date": "2024-01-01",
+      "start": "2023-12-30",
+      "end": "2024-01-02",
+      "tlc_yellow_daily": {
+        "status": "complete",
+        "observed_days": 4,
+        "expected_days": 4
+      },
+      "mta_station_daily": {
+        "status": "complete",
+        "observed_days": 4,
+        "expected_days": 4
+      },
+      "noaa_daily": {
+        "status": "unverified",
+        "reason": "only representative samples fetched"
+      },
+      "bts_ontime": {
+        "status": "unverified",
+        "reason": "only November 2024 sample fetched"
+      },
+      "panynj_atd": {
+        "status": "unverified",
+        "reason": "monthly source CSV not retrieved"
+      },
+      "event_calendar": {
+        "status": "rules_only",
+        "reason": "event dates not comprehensively sourced"
+      }
+    },
+    {
+      "season": "2023-2024",
+      "window": "seasonal_study",
+      "anchor_date": null,
+      "start": "2023-11-15",
+      "end": "2024-01-07",
+      "tlc_yellow_daily": {
+        "status": "complete",
+        "observed_days": 54,
+        "expected_days": 54
+      },
+      "mta_station_daily": {
+        "status": "complete",
+        "observed_days": 54,
+        "expected_days": 54
+      },
+      "noaa_daily": {
+        "status": "unverified",
+        "reason": "only representative samples fetched"
+      },
+      "bts_ontime": {
+        "status": "unverified",
+        "reason": "only November 2024 sample fetched"
+      },
+      "panynj_atd": {
+        "status": "unverified",
+        "reason": "monthly source CSV not retrieved"
+      },
+      "event_calendar": {
+        "status": "rules_only",
+        "reason": "event dates not comprehensively sourced"
+      }
+    },
+    {
+      "season": "2024-2025",
+      "window": "thanksgiving",
+      "anchor_date": "2024-11-28",
+      "start": "2024-11-27",
+      "end": "2024-11-29",
+      "tlc_yellow_daily": {
+        "status": "complete",
+        "observed_days": 3,
+        "expected_days": 3
+      },
+      "mta_station_daily": {
+        "status": "complete",
+        "observed_days": 3,
+        "expected_days": 3
+      },
+      "noaa_daily": {
+        "status": "unverified",
+        "reason": "only representative samples fetched"
+      },
+      "bts_ontime": {
+        "status": "unverified",
+        "reason": "only November 2024 sample fetched"
+      },
+      "panynj_atd": {
+        "status": "unverified",
+        "reason": "monthly source CSV not retrieved"
+      },
+      "event_calendar": {
+        "status": "rules_only",
+        "reason": "event dates not comprehensively sourced"
+      }
+    },
+    {
+      "season": "2024-2025",
+      "window": "christmas",
+      "anchor_date": "2024-12-25",
+      "start": "2024-12-23",
+      "end": "2024-12-26",
+      "tlc_yellow_daily": {
+        "status": "complete",
+        "observed_days": 4,
+        "expected_days": 4
+      },
+      "mta_station_daily": {
+        "status": "complete",
+        "observed_days": 4,
+        "expected_days": 4
+      },
+      "noaa_daily": {
+        "status": "unverified",
+        "reason": "only representative samples fetched"
+      },
+      "bts_ontime": {
+        "status": "unverified",
+        "reason": "only November 2024 sample fetched"
+      },
+      "panynj_atd": {
+        "status": "unverified",
+        "reason": "monthly source CSV not retrieved"
+      },
+      "event_calendar": {
+        "status": "rules_only",
+        "reason": "event dates not comprehensively sourced"
+      }
+    },
+    {
+      "season": "2024-2025",
+      "window": "new_year_transition",
+      "anchor_date": "2025-01-01",
+      "start": "2024-12-30",
+      "end": "2025-01-02",
+      "tlc_yellow_daily": {
+        "status": "complete",
+        "observed_days": 4,
+        "expected_days": 4
+      },
+      "mta_station_daily": {
+        "status": "complete",
+        "observed_days": 4,
+        "expected_days": 4
+      },
+      "noaa_daily": {
+        "status": "unverified",
+        "reason": "only representative samples fetched"
+      },
+      "bts_ontime": {
+        "status": "unverified",
+        "reason": "only November 2024 sample fetched"
+      },
+      "panynj_atd": {
+        "status": "unverified",
+        "reason": "monthly source CSV not retrieved"
+      },
+      "event_calendar": {
+        "status": "rules_only",
+        "reason": "event dates not comprehensively sourced"
+      }
+    },
+    {
+      "season": "2024-2025",
+      "window": "seasonal_study",
+      "anchor_date": null,
+      "start": "2024-11-15",
+      "end": "2025-01-07",
+      "tlc_yellow_daily": {
+        "status": "complete",
+        "observed_days": 54,
+        "expected_days": 54
+      },
+      "mta_station_daily": {
+        "status": "complete",
+        "observed_days": 54,
+        "expected_days": 54
+      },
+      "noaa_daily": {
+        "status": "unverified",
+        "reason": "only representative samples fetched"
+      },
+      "bts_ontime": {
+        "status": "unverified",
+        "reason": "only November 2024 sample fetched"
+      },
+      "panynj_atd": {
+        "status": "unverified",
+        "reason": "monthly source CSV not retrieved"
+      },
+      "event_calendar": {
+        "status": "rules_only",
+        "reason": "event dates not comprehensively sourced"
+      }
+    },
+    {
+      "season": "2025-2026",
+      "window": "thanksgiving",
+      "anchor_date": "2025-11-27",
+      "start": "2025-11-26",
+      "end": "2025-11-28",
+      "tlc_yellow_daily": {
+        "status": "complete",
+        "observed_days": 3,
+        "expected_days": 3
+      },
+      "mta_station_daily": {
+        "status": "complete",
+        "observed_days": 3,
+        "expected_days": 3
+      },
+      "noaa_daily": {
+        "status": "unverified",
+        "reason": "only representative samples fetched"
+      },
+      "bts_ontime": {
+        "status": "unverified",
+        "reason": "only November 2024 sample fetched"
+      },
+      "panynj_atd": {
+        "status": "unverified",
+        "reason": "monthly source CSV not retrieved"
+      },
+      "event_calendar": {
+        "status": "rules_only",
+        "reason": "event dates not comprehensively sourced"
+      }
+    },
+    {
+      "season": "2025-2026",
+      "window": "christmas",
+      "anchor_date": "2025-12-25",
+      "start": "2025-12-23",
+      "end": "2025-12-26",
+      "tlc_yellow_daily": {
+        "status": "complete",
+        "observed_days": 4,
+        "expected_days": 4
+      },
+      "mta_station_daily": {
+        "status": "complete",
+        "observed_days": 4,
+        "expected_days": 4
+      },
+      "noaa_daily": {
+        "status": "unverified",
+        "reason": "only representative samples fetched"
+      },
+      "bts_ontime": {
+        "status": "unverified",
+        "reason": "only November 2024 sample fetched"
+      },
+      "panynj_atd": {
+        "status": "unverified",
+        "reason": "monthly source CSV not retrieved"
+      },
+      "event_calendar": {
+        "status": "rules_only",
+        "reason": "event dates not comprehensively sourced"
+      }
+    },
+    {
+      "season": "2025-2026",
+      "window": "new_year_transition",
+      "anchor_date": "2026-01-01",
+      "start": "2025-12-30",
+      "end": "2026-01-02",
+      "tlc_yellow_daily": {
+        "status": "partial",
+        "observed_days": 2,
+        "expected_days": 4
+      },
+      "mta_station_daily": {
+        "status": "partial",
+        "observed_days": 2,
+        "expected_days": 4
+      },
+      "noaa_daily": {
+        "status": "unverified",
+        "reason": "only representative samples fetched"
+      },
+      "bts_ontime": {
+        "status": "unverified",
+        "reason": "only November 2024 sample fetched"
+      },
+      "panynj_atd": {
+        "status": "unverified",
+        "reason": "monthly source CSV not retrieved"
+      },
+      "event_calendar": {
+        "status": "rules_only",
+        "reason": "event dates not comprehensively sourced"
+      }
+    },
+    {
+      "season": "2025-2026",
+      "window": "seasonal_study",
+      "anchor_date": null,
+      "start": "2025-11-15",
+      "end": "2026-01-07",
+      "tlc_yellow_daily": {
+        "status": "partial",
+        "observed_days": 47,
+        "expected_days": 54
+      },
+      "mta_station_daily": {
+        "status": "partial",
+        "observed_days": 47,
+        "expected_days": 54
+      },
+      "noaa_daily": {
+        "status": "unverified",
+        "reason": "only representative samples fetched"
+      },
+      "bts_ontime": {
+        "status": "unverified",
+        "reason": "only November 2024 sample fetched"
+      },
+      "panynj_atd": {
+        "status": "unverified",
+        "reason": "monthly source CSV not retrieved"
+      },
+      "event_calendar": {
+        "status": "rules_only",
+        "reason": "event dates not comprehensively sourced"
+      }
+    }
+  ]
+}

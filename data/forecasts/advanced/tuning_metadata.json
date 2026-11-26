@@ -1,0 +1,51 @@
+{
+  "selection_split": "2024 validation only",
+  "validation_fit_date": "2024-01-01",
+  "validation_label_cap": "2023-12-31",
+  "search_space": {
+    "M1_elastic_net": [
+      {
+        "alpha": 0.001,
+        "l1_ratio": 0.3
+      },
+      {
+        "alpha": 0.01,
+        "l1_ratio": 0.7
+      }
+    ],
+    "M2_hist_gradient_boosting": [
+      {
+        "max_iter": 80,
+        "max_leaf_nodes": 15,
+        "learning_rate": 0.08
+      },
+      {
+        "max_iter": 120,
+        "max_leaf_nodes": 31,
+        "learning_rate": 0.05
+      }
+    ],
+    "M3_lightgbm": [
+      {
+        "n_estimators": 120,
+        "num_leaves": 15,
+        "max_depth": -1,
+        "learning_rate": 0.05,
+        "min_child_samples": 30,
+        "reg_lambda": 2.0
+      },
+      {
+        "n_estimators": 180,
+        "num_leaves": 31,
+        "max_depth": -1,
+        "learning_rate": 0.05,
+        "min_child_samples": 50,
+        "reg_lambda": 5.0
+      }
+    ]
+  },
+  "validation_prediction_rows": 491904,
+  "validation_fits": 72,
+  "training_schedule": "fixed fit at 2024-01-01; source-available labels only",
+  "seed": 42
+}

@@ -1,0 +1,9 @@
+{
+  "policy_sha256": "e9607b9182e282284aa9e60ca8663e7a316e3fb82078da26b2d1a08b77db63fd",
+  "champion_policy_sha256": "4a8db2dac3b5c7dbdb2fee32958a3989e1cfc6ce9d9ab1751bbfba29b08b3953",
+  "baseline_policy_sha256": "f9fdb1f56ecbb272ab4b67b89cd01161f913a4969d93c57f84448906e965979d",
+  "diagnostic_rows": 10304,
+  "locked_test_rows": 40544,
+  "interval_rows": 50848,
+  "test_point_predictions_modified": false
+}

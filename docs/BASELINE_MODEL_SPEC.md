@@ -1,0 +1,31 @@
+# Phase 5 baseline model specification
+
+## Forecast grid and labels
+
+The Phase 4 issue convention is unchanged: issue at 00:00 America/New_York on date T, horizons 1–7 target T through T+6. Eight target series are evaluated separately. The saved prediction key is `(protocol, model, series_id, forecast_origin, horizon, target_date)`. Multiple forecasts of one target date are intentional and are not independent observations. Only target dates in 2024 validation or 2025 test are scored. The two partial TLC labels on 2022-01-01 are never fitted or scored. Current downloaded labels may be revised relative to unknown historical vintages.
+
+Protocol A is the hypothetical prior-day complete-demand feed. Protocol B uses TLC required-file month-end +150 days and a separate assumed MTA D+28 days. All single-reference dates are checked against these rules. A missing or unpublished reference gives a null prediction; there is no zero fill or look-ahead fallback. Validation/test coverage happens to be 100% for all five models, but that does not imply early training origins had enough history.
+
+## Model formulas
+
+| ID | Prediction | Reference and fallback |
+|---|---|---|
+| B0 `last_available` | Last eligible complete daily value at issue | Reference date is `last_observation_available_date`; null if absent. Same value at all seven horizons. |
+| B1 `same_weekday` | Latest eligible observation matching the target weekday | Reference date is the latest matching weekday no later than the origin's last eligible date; null if unavailable. The value is cross-checked with Phase 4's `last_available_same_weekday_value`. It is a previous-week value only when the date gap is exactly seven days. |
+| B2 `weekday_median` | Expanding median of all eligible past observations matching target weekday | Phase 4 requires at least four matching observations. Null otherwise; no fallback. This includes only records released under the relevant protocol by the origin. |
+| B3 `prior_year_reference` | One deterministic prior-year value | For a date within ±7 of its nearest Thanksgiving, Christmas, or New Year's Day anchor, use the same signed relative day at the prior year's anchor. The New Year's anchor year handles Dec 31 correctly. Outside these windows, use target date minus 364 days (52 weeks, same weekday). If the reference is outside the acquired history, partial, or not yet published at issue, predict null. No error-based date search. |
+| B4 `calendar_ridge` | `max(0, expm1(Ridge(calendar)) )` fitted on `log1p(y)` separately for each series | Fixed Ridge alpha 10; at least 90 eligible training days. The negative raw inverse-log prediction clip is recorded in `was_clipped`; zero clips occurred in validation/test. |
+
+B4 inputs are one-hot day of week and month with fixed known-ahead categories; standardized annual sine/cosine, calendar trend days, weekend, holiday-season, fixed-holiday, ±7-window, and day-before/day-after indicators. The scaler and Ridge are fitted together inside one scikit-learn pipeline using only the training slice. The categorical vocabulary is calendar-defined, never learned from future demand. No target-history or external observed variables enter B4, so Protocol A/B differences for B4 arise from available fitting labels and fitting dates. The log transform uses each series' own raw units; no taxi/station target pooling is performed.
+
+## Fitting schedule and availability
+
+B4 fits at the **first civil day of the forecast-origin month**. A validation prediction may fit only labels dated through 2023-12-31 and available under its protocol by that fit date. A test prediction may fit labels dated through 2024-12-31 and available by the fit date. Consequently, publication-aware validation models can begin with fewer than all 2022–2023 labels and gain released labels at subsequent monthly fits. Test models may use eligible 2024 validation labels after the benchmark policy has already been selected, but never 2025 test labels. A forecast origin late in a preceding month uses that month's first-day fit, even if its target date crosses a split boundary. `model_fit_date`, `train_cutoff_date`, and `training_rows` are saved per prediction. B0–B3 do not fit a model; their `train_cutoff_date` is the last eligible observation date.
+
+## Metrics and benchmark selection
+
+For a group of eligible forecasts, MAE is mean absolute error; RMSE is square root of mean squared error; WAPE is **sum of absolute errors divided by sum of absolute actual demand**; mean bias is mean(prediction−actual); percentage bias is sum(prediction−actual)/sum(actual). WAPE is undefined if the denominator is zero. Coverage is produced predictions divided by eligible forecast rows. Null predictions are excluded from error calculations and counted separately. Metrics are grouped by protocol/model/series/split, horizon, target year, category, and holiday period. The airport and station categories are **never pooled into one WAPE**, because their units differ. No MAPE is used.
+
+Holiday windows are Phase 3's ±7 days around Thanksgiving, Christmas Day, and New Year's Day; anchor-day, holiday-season, any-holiday, and non-holiday slices are also saved. Christmas/New Year windows overlap. Metrics split by target year can therefore contain parts of two different cross-year event windows; late-2025 Christmas lacks January 2026. The output describes observed target-date slices, not a claim that every ±7 window in each split is complete.
+
+The benchmark policy is selected **per protocol and series** using only 2024 validation rows. A candidate needs at least 95% prediction coverage. Candidates are compared on the intersection of origin/horizon/target keys where all eligible candidates predicted. The lowest common-sample WAPE wins; ties use common-sample MAE, then fixed priority B1, B3, B2, B4, B0. The selected JSON is written before 2025 predictions are constructed. The locked model type is then evaluated once on 2025. Other 2025 model comparisons are retrospective diagnostics only and cannot change the benchmark. Protocol A/B comparisons use matched target/origin/horizon keys and report reference age; differences are not attributed solely to publication lag when selected model types or fitting labels also differ.

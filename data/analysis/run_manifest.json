@@ -1,0 +1,30 @@
+{
+  "tlc_rows": 5844,
+  "mta_rows": 5844,
+  "partition_rows": 5926,
+  "common_days": 1460,
+  "partial_tlc_keys": [
+    {
+      "service_date": "2022-01-01",
+      "series": "JFK dropoff",
+      "coverage_status": "partial"
+    },
+    {
+      "service_date": "2022-01-01",
+      "series": "LGA dropoff",
+      "coverage_status": "partial"
+    }
+  ],
+  "accepted_tlc_totals": {
+    "JFK dropoff": 1954695,
+    "JFK pickup": 7959662,
+    "LGA dropoff": 1967221,
+    "LGA pickup": 4980368
+  },
+  "station_totals": {
+    "Grand Central": 124334313.0,
+    "Herald Square": 96098217.0,
+    "Rockefeller Center": 47150064.0,
+    "Times Square": 173133291.0
+  }
+}

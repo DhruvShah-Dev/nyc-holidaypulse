@@ -1,0 +1,90 @@
+{
+  "issue_convention": "00:00 America/New_York; horizon 1 is issue date",
+  "full_horizon_origins": 1455,
+  "origin_series_protocol_rows": 23280,
+  "feature_rows_per_protocol": 81480,
+  "series": [
+    "jfk_dropoff",
+    "jfk_pickup",
+    "lga_dropoff",
+    "lga_pickup",
+    "mta_225",
+    "mta_607",
+    "mta_610",
+    "mta_611"
+  ],
+  "splits": [
+    {
+      "protocol": "publication_aware",
+      "target_split": "test",
+      "rows": 20272,
+      "origins": 365,
+      "first_target": "2025-01-01",
+      "last_target": "2025-12-31",
+      "label_ineligible": 0,
+      "no_history": 0
+    },
+    {
+      "protocol": "publication_aware",
+      "target_split": "train",
+      "rows": 40712,
+      "origins": 730,
+      "first_target": "2022-01-01",
+      "last_target": "2023-12-31",
+      "label_ineligible": 2,
+      "no_history": 5824
+    },
+    {
+      "protocol": "publication_aware",
+      "target_split": "validation",
+      "rows": 20496,
+      "origins": 372,
+      "first_target": "2024-01-01",
+      "last_target": "2024-12-31",
+      "label_ineligible": 0,
+      "no_history": 0
+    },
+    {
+      "protocol": "recent_data",
+      "target_split": "test",
+      "rows": 20272,
+      "origins": 365,
+      "first_target": "2025-01-01",
+      "last_target": "2025-12-31",
+      "label_ineligible": 0,
+      "no_history": 0
+    },
+    {
+      "protocol": "recent_data",
+      "target_split": "train",
+      "rows": 40712,
+      "origins": 730,
+      "first_target": "2022-01-01",
+      "last_target": "2023-12-31",
+      "label_ineligible": 2,
+      "no_history": 70
+    },
+    {
+      "protocol": "recent_data",
+      "target_split": "validation",
+      "rows": 20496,
+      "origins": 372,
+      "first_target": "2024-01-01",
+      "last_target": "2024-12-31",
+      "label_ineligible": 0,
+      "no_history": 0
+    }
+  ],
+  "policy": {
+    "recent_data": {
+      "daily_lag_days": 1,
+      "status": "hypothetical timely demand feed for both sources"
+    },
+    "publication_aware": {
+      "tlc_month_end_lag_days": 150,
+      "tlc_status": "Phase 2 assumed public file availability; historical vintages unknown",
+      "mta_daily_lag_days": 28,
+      "mta_status": "separate conservative scenario assumption; actual historical release timing unverified"
+    }
+  }
+}

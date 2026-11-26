@@ -1,0 +1,828 @@
+{
+  "schema_version": "1.0",
+  "selected_station_ids": [
+    "225",
+    "607",
+    "610",
+    "611"
+  ],
+  "updated_at_utc": "2026-11-25T20:03:11.593238+00:00",
+  "queries": [
+    {
+      "month": "2022-01",
+      "dataset_id": "wujg-7c2s",
+      "endpoint": "https://data.ny.gov/resource/wujg-7c2s.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2022-01-01T00:00:00' AND transit_timestamp < '2022-02-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\wujg-7c2s\\station_daily_2022-01.json",
+      "sha256": "20bc8d75405405e7f1d7a8297c6557788e7ac47606422ef991ba12398f4dba50",
+      "rows": 124,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:51:28.144150+00:00"
+    },
+    {
+      "month": "2022-02",
+      "dataset_id": "wujg-7c2s",
+      "endpoint": "https://data.ny.gov/resource/wujg-7c2s.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2022-02-01T00:00:00' AND transit_timestamp < '2022-03-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\wujg-7c2s\\station_daily_2022-02.json",
+      "sha256": "bcad2ce6647418ee4333ca4a57c84654869312795a386e6057be44d3134a0b9b",
+      "rows": 112,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:51:24.279694+00:00"
+    },
+    {
+      "month": "2022-03",
+      "dataset_id": "wujg-7c2s",
+      "endpoint": "https://data.ny.gov/resource/wujg-7c2s.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2022-03-01T00:00:00' AND transit_timestamp < '2022-04-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\wujg-7c2s\\station_daily_2022-03.json",
+      "sha256": "c4d71e40509a55a8a7f8d2a974f372503d98ff9d0e6ff7b349c9b96b1eaf80f5",
+      "rows": 124,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:51:27.167491+00:00"
+    },
+    {
+      "month": "2022-04",
+      "dataset_id": "wujg-7c2s",
+      "endpoint": "https://data.ny.gov/resource/wujg-7c2s.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2022-04-01T00:00:00' AND transit_timestamp < '2022-05-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\wujg-7c2s\\station_daily_2022-04.json",
+      "sha256": "7b89c786719bf21f276bc0989879c0140862aa6ee53f05e23c63d181138b7471",
+      "rows": 120,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:51:26.953236+00:00"
+    },
+    {
+      "month": "2022-05",
+      "dataset_id": "wujg-7c2s",
+      "endpoint": "https://data.ny.gov/resource/wujg-7c2s.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2022-05-01T00:00:00' AND transit_timestamp < '2022-06-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\wujg-7c2s\\station_daily_2022-05.json",
+      "sha256": "fba27089e0f01bf0f5e6282053e4a3948cebea13ada8f0d6fe06c473f4e18b06",
+      "rows": 124,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:51:26.085603+00:00"
+    },
+    {
+      "month": "2022-06",
+      "dataset_id": "wujg-7c2s",
+      "endpoint": "https://data.ny.gov/resource/wujg-7c2s.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2022-06-01T00:00:00' AND transit_timestamp < '2022-07-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\wujg-7c2s\\station_daily_2022-06.json",
+      "sha256": "491f4d83b2ddfec62efdef24b850a9436686f41c05ce8649afabf5f0c1e51821",
+      "rows": 120,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:51:28.436961+00:00"
+    },
+    {
+      "month": "2022-07",
+      "dataset_id": "wujg-7c2s",
+      "endpoint": "https://data.ny.gov/resource/wujg-7c2s.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2022-07-01T00:00:00' AND transit_timestamp < '2022-08-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\wujg-7c2s\\station_daily_2022-07.json",
+      "sha256": "76566c65ae76e787b78d220a0e1c9a62764d1d63bde9a67a8044adfa4b646429",
+      "rows": 124,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:51:29.697233+00:00"
+    },
+    {
+      "month": "2022-08",
+      "dataset_id": "wujg-7c2s",
+      "endpoint": "https://data.ny.gov/resource/wujg-7c2s.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2022-08-01T00:00:00' AND transit_timestamp < '2022-09-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\wujg-7c2s\\station_daily_2022-08.json",
+      "sha256": "47f38150bdcc8f9985cdf656661256242b20eaacd0e1da43150135f2e8c18240",
+      "rows": 124,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:51:29.663156+00:00"
+    },
+    {
+      "month": "2022-09",
+      "dataset_id": "wujg-7c2s",
+      "endpoint": "https://data.ny.gov/resource/wujg-7c2s.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2022-09-01T00:00:00' AND transit_timestamp < '2022-10-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\wujg-7c2s\\station_daily_2022-09.json",
+      "sha256": "747c884c50c6af289b0c514bf69544a9ff7764f3c05a176847b42ac3edd4c071",
+      "rows": 120,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:51:32.890738+00:00"
+    },
+    {
+      "month": "2022-10",
+      "dataset_id": "wujg-7c2s",
+      "endpoint": "https://data.ny.gov/resource/wujg-7c2s.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2022-10-01T00:00:00' AND transit_timestamp < '2022-11-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\wujg-7c2s\\station_daily_2022-10.json",
+      "sha256": "e575f218df9eb39498879ec928ad44497685ae78f68020f19a00aace6bfd3726",
+      "rows": 124,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:51:34.245636+00:00"
+    },
+    {
+      "month": "2022-11",
+      "dataset_id": "wujg-7c2s",
+      "endpoint": "https://data.ny.gov/resource/wujg-7c2s.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2022-11-01T00:00:00' AND transit_timestamp < '2022-12-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\wujg-7c2s\\station_daily_2022-11.json",
+      "sha256": "80b5576ce99366b2f6aa1f5f1885cf6d5b313a2ecfebdd0e53d9bb883c4debab",
+      "rows": 120,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:51:35.117251+00:00"
+    },
+    {
+      "month": "2022-12",
+      "dataset_id": "wujg-7c2s",
+      "endpoint": "https://data.ny.gov/resource/wujg-7c2s.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2022-12-01T00:00:00' AND transit_timestamp < '2023-01-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\wujg-7c2s\\station_daily_2022-12.json",
+      "sha256": "bbffdf2e36b3d8148a52fcd3c6b9757da1f74eaaeda4a326ffa9bb71bd5cec9a",
+      "rows": 124,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:51:35.398706+00:00"
+    },
+    {
+      "month": "2023-01",
+      "dataset_id": "wujg-7c2s",
+      "endpoint": "https://data.ny.gov/resource/wujg-7c2s.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2023-01-01T00:00:00' AND transit_timestamp < '2023-02-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\wujg-7c2s\\station_daily_2023-01.json",
+      "sha256": "c40ed00387da0fe412b278c25d140a72a7a35cc5acc10b26bccb238edac30ffb",
+      "rows": 124,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:51:34.596271+00:00"
+    },
+    {
+      "month": "2023-02",
+      "dataset_id": "wujg-7c2s",
+      "endpoint": "https://data.ny.gov/resource/wujg-7c2s.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2023-02-01T00:00:00' AND transit_timestamp < '2023-03-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\wujg-7c2s\\station_daily_2023-02.json",
+      "sha256": "fc40137223d1ef665685ce43d9bbd2d4a3093eaa2828144ab253419dde0e765e",
+      "rows": 112,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:51:36.116864+00:00"
+    },
+    {
+      "month": "2023-03",
+      "dataset_id": "wujg-7c2s",
+      "endpoint": "https://data.ny.gov/resource/wujg-7c2s.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2023-03-01T00:00:00' AND transit_timestamp < '2023-04-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\wujg-7c2s\\station_daily_2023-03.json",
+      "sha256": "b4b53d7f1f698b9f081be8f5467b3a9867fad4adb2a64b957e29ff5a06b76bbd",
+      "rows": 124,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:51:38.782030+00:00"
+    },
+    {
+      "month": "2023-04",
+      "dataset_id": "wujg-7c2s",
+      "endpoint": "https://data.ny.gov/resource/wujg-7c2s.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2023-04-01T00:00:00' AND transit_timestamp < '2023-05-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\wujg-7c2s\\station_daily_2023-04.json",
+      "sha256": "0df444f8d599499a14e4f6732ca014d36c40719a0773cb31fb9891ac4ea29f72",
+      "rows": 120,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:51:38.336271+00:00"
+    },
+    {
+      "month": "2023-05",
+      "dataset_id": "wujg-7c2s",
+      "endpoint": "https://data.ny.gov/resource/wujg-7c2s.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2023-05-01T00:00:00' AND transit_timestamp < '2023-06-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\wujg-7c2s\\station_daily_2023-05.json",
+      "sha256": "36e3d63bf6d28aa0f6efa224c6a710d13d659de8839d830aa757a47667b103f6",
+      "rows": 124,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:51:39.834022+00:00"
+    },
+    {
+      "month": "2023-06",
+      "dataset_id": "wujg-7c2s",
+      "endpoint": "https://data.ny.gov/resource/wujg-7c2s.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2023-06-01T00:00:00' AND transit_timestamp < '2023-07-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\wujg-7c2s\\station_daily_2023-06.json",
+      "sha256": "659410ede520b0243b773a7f2ee9cd30e657f7431997db5cf1ddefbdb0ce9ac0",
+      "rows": 120,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:51:47.925781+00:00"
+    },
+    {
+      "month": "2023-07",
+      "dataset_id": "wujg-7c2s",
+      "endpoint": "https://data.ny.gov/resource/wujg-7c2s.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2023-07-01T00:00:00' AND transit_timestamp < '2023-08-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\wujg-7c2s\\station_daily_2023-07.json",
+      "sha256": "8f2060b0164f1bec47feda5853432d16b0566f4c38041ad52d1c26d2752615db",
+      "rows": 124,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:51:39.828378+00:00"
+    },
+    {
+      "month": "2023-08",
+      "dataset_id": "wujg-7c2s",
+      "endpoint": "https://data.ny.gov/resource/wujg-7c2s.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2023-08-01T00:00:00' AND transit_timestamp < '2023-09-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\wujg-7c2s\\station_daily_2023-08.json",
+      "sha256": "22e711eec4da882448f0c5c7d08ebdb9a6d66fe6f10ee1086c5e6f9d152836b2",
+      "rows": 124,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:51:40.802072+00:00"
+    },
+    {
+      "month": "2023-09",
+      "dataset_id": "wujg-7c2s",
+      "endpoint": "https://data.ny.gov/resource/wujg-7c2s.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2023-09-01T00:00:00' AND transit_timestamp < '2023-10-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\wujg-7c2s\\station_daily_2023-09.json",
+      "sha256": "79ea3d7a2efb04d92732dac02ea8149bce9ab3db7d5c621ad2a98fb37dedc2f5",
+      "rows": 120,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:51:41.976975+00:00"
+    },
+    {
+      "month": "2023-10",
+      "dataset_id": "wujg-7c2s",
+      "endpoint": "https://data.ny.gov/resource/wujg-7c2s.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2023-10-01T00:00:00' AND transit_timestamp < '2023-11-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\wujg-7c2s\\station_daily_2023-10.json",
+      "sha256": "ed45faa3e1ad736ee43dca70b1cad8cf937124d42b319fb85528f66d57c4624a",
+      "rows": 124,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:51:51.068747+00:00"
+    },
+    {
+      "month": "2023-11",
+      "dataset_id": "wujg-7c2s",
+      "endpoint": "https://data.ny.gov/resource/wujg-7c2s.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2023-11-01T00:00:00' AND transit_timestamp < '2023-12-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\wujg-7c2s\\station_daily_2023-11.json",
+      "sha256": "240a570954c643646fe492ad04d2c614afcdcce727790de9516a5a84a01de4ba",
+      "rows": 120,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:51:43.501465+00:00"
+    },
+    {
+      "month": "2023-12",
+      "dataset_id": "wujg-7c2s",
+      "endpoint": "https://data.ny.gov/resource/wujg-7c2s.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2023-12-01T00:00:00' AND transit_timestamp < '2024-01-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\wujg-7c2s\\station_daily_2023-12.json",
+      "sha256": "ae03035565893194affa62f8ef0e9b600d4108547feed045fac183d9b0334f12",
+      "rows": 124,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:51:44.517655+00:00"
+    },
+    {
+      "month": "2024-01",
+      "dataset_id": "wujg-7c2s",
+      "endpoint": "https://data.ny.gov/resource/wujg-7c2s.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2024-01-01T00:00:00' AND transit_timestamp < '2024-02-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\wujg-7c2s\\station_daily_2024-01.json",
+      "sha256": "6156926c91c8c0b88363176a70af34fc9cf925c0284ecba508b57a37e20e07d8",
+      "rows": 124,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:51:54.643925+00:00"
+    },
+    {
+      "month": "2024-02",
+      "dataset_id": "wujg-7c2s",
+      "endpoint": "https://data.ny.gov/resource/wujg-7c2s.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2024-02-01T00:00:00' AND transit_timestamp < '2024-03-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\wujg-7c2s\\station_daily_2024-02.json",
+      "sha256": "ddb2c17ddb179e23acd5f54479d2b176f18cee7ebc5be81c92678f505d54618f",
+      "rows": 116,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:51:48.019729+00:00"
+    },
+    {
+      "month": "2024-03",
+      "dataset_id": "wujg-7c2s",
+      "endpoint": "https://data.ny.gov/resource/wujg-7c2s.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2024-03-01T00:00:00' AND transit_timestamp < '2024-04-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\wujg-7c2s\\station_daily_2024-03.json",
+      "sha256": "dc64024c317c6d88594f17949919e0b630611e299bd392d47971f6d1cfd615a3",
+      "rows": 124,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:51:49.866111+00:00"
+    },
+    {
+      "month": "2024-04",
+      "dataset_id": "wujg-7c2s",
+      "endpoint": "https://data.ny.gov/resource/wujg-7c2s.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2024-04-01T00:00:00' AND transit_timestamp < '2024-05-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\wujg-7c2s\\station_daily_2024-04.json",
+      "sha256": "e6b29fac923c3b44942aec62639a73ccdad0386dbca59d5985193bf57a318127",
+      "rows": 120,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:51:50.547984+00:00"
+    },
+    {
+      "month": "2024-05",
+      "dataset_id": "wujg-7c2s",
+      "endpoint": "https://data.ny.gov/resource/wujg-7c2s.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2024-05-01T00:00:00' AND transit_timestamp < '2024-06-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\wujg-7c2s\\station_daily_2024-05.json",
+      "sha256": "47762f43a766a77bace2ac86eee64f0e10a600691ee8e02b4b6657d7612cc4a7",
+      "rows": 124,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:51:52.178378+00:00"
+    },
+    {
+      "month": "2024-06",
+      "dataset_id": "wujg-7c2s",
+      "endpoint": "https://data.ny.gov/resource/wujg-7c2s.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2024-06-01T00:00:00' AND transit_timestamp < '2024-07-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\wujg-7c2s\\station_daily_2024-06.json",
+      "sha256": "37fdbab98c8f1b14436f7a8e1c93293df3a075e2b8727b5fb9dbf90cdbbf9ef2",
+      "rows": 120,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:52:01.048603+00:00"
+    },
+    {
+      "month": "2024-07",
+      "dataset_id": "wujg-7c2s",
+      "endpoint": "https://data.ny.gov/resource/wujg-7c2s.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2024-07-01T00:00:00' AND transit_timestamp < '2024-08-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\wujg-7c2s\\station_daily_2024-07.json",
+      "sha256": "e755eb3dd9f2d0bbb008d924ad5f942f8c46c8170f7fff3650a6c6b5a2eaea97",
+      "rows": 124,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:51:53.324664+00:00"
+    },
+    {
+      "month": "2024-08",
+      "dataset_id": "wujg-7c2s",
+      "endpoint": "https://data.ny.gov/resource/wujg-7c2s.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2024-08-01T00:00:00' AND transit_timestamp < '2024-09-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\wujg-7c2s\\station_daily_2024-08.json",
+      "sha256": "efda4a603a36ca70e4461a1d8982ce5d69fd80bb38262a4c52f40b2e946f28f3",
+      "rows": 124,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:51:54.721570+00:00"
+    },
+    {
+      "month": "2024-09",
+      "dataset_id": "wujg-7c2s",
+      "endpoint": "https://data.ny.gov/resource/wujg-7c2s.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2024-09-01T00:00:00' AND transit_timestamp < '2024-10-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\wujg-7c2s\\station_daily_2024-09.json",
+      "sha256": "b35b37b4f0bf7f9f8adae865bf419c4256345d9ac762008b0351edb4f813001f",
+      "rows": 120,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:52:05.386520+00:00"
+    },
+    {
+      "month": "2024-10",
+      "dataset_id": "wujg-7c2s",
+      "endpoint": "https://data.ny.gov/resource/wujg-7c2s.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2024-10-01T00:00:00' AND transit_timestamp < '2024-11-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\wujg-7c2s\\station_daily_2024-10.json",
+      "sha256": "f5a8b6c19318bc9b59196e29c3bf8364119e3f83bb1d8e9ca8622c58e4e38516",
+      "rows": 124,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:51:56.668807+00:00"
+    },
+    {
+      "month": "2024-11",
+      "dataset_id": "wujg-7c2s",
+      "endpoint": "https://data.ny.gov/resource/wujg-7c2s.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2024-11-01T00:00:00' AND transit_timestamp < '2024-12-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\wujg-7c2s\\station_daily_2024-11.json",
+      "sha256": "feb1087c9d0becf578e9e8f1db8734bc6956f796cbcfba861ff8ea9910b45c75",
+      "rows": 120,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:51:57.308324+00:00"
+    },
+    {
+      "month": "2024-12",
+      "dataset_id": "wujg-7c2s",
+      "endpoint": "https://data.ny.gov/resource/wujg-7c2s.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2024-12-01T00:00:00' AND transit_timestamp < '2025-01-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\wujg-7c2s\\station_daily_2024-12.json",
+      "sha256": "ec188e2c242829db4a652456288bc190e8dc81aebdaa20d75b80c05fedd2c559",
+      "rows": 124,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:51:59.644620+00:00"
+    },
+    {
+      "month": "2025-01",
+      "dataset_id": "5wq4-mkjj",
+      "endpoint": "https://data.ny.gov/resource/5wq4-mkjj.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2025-01-01T00:00:00' AND transit_timestamp < '2025-02-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\5wq4-mkjj\\station_daily_2025-01.json",
+      "sha256": "360fe918f02624bbb0ec7c259edcc528a70e0aacdce1bad1d91e8cdf0ffe1193",
+      "rows": 124,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:52:05.463038+00:00"
+    },
+    {
+      "month": "2025-02",
+      "dataset_id": "5wq4-mkjj",
+      "endpoint": "https://data.ny.gov/resource/5wq4-mkjj.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2025-02-01T00:00:00' AND transit_timestamp < '2025-03-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\5wq4-mkjj\\station_daily_2025-02.json",
+      "sha256": "4a6992f4ba1ac8b19b44bebcee5857b649a527dc14c1dbac0800a04d16608640",
+      "rows": 112,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:52:11.039615+00:00"
+    },
+    {
+      "month": "2025-03",
+      "dataset_id": "5wq4-mkjj",
+      "endpoint": "https://data.ny.gov/resource/5wq4-mkjj.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2025-03-01T00:00:00' AND transit_timestamp < '2025-04-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\5wq4-mkjj\\station_daily_2025-03.json",
+      "sha256": "75106045619bee1964f0244295801409e13a24bdd24cedf3064a37b2e393804a",
+      "rows": 124,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:52:03.842796+00:00"
+    },
+    {
+      "month": "2025-04",
+      "dataset_id": "5wq4-mkjj",
+      "endpoint": "https://data.ny.gov/resource/5wq4-mkjj.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2025-04-01T00:00:00' AND transit_timestamp < '2025-05-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\5wq4-mkjj\\station_daily_2025-04.json",
+      "sha256": "ce1188b912ecfb374ebd6c54e717fdad8cf58b46920f9da51df6a3097ecef928",
+      "rows": 120,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:52:07.053843+00:00"
+    },
+    {
+      "month": "2025-05",
+      "dataset_id": "5wq4-mkjj",
+      "endpoint": "https://data.ny.gov/resource/5wq4-mkjj.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2025-05-01T00:00:00' AND transit_timestamp < '2025-06-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\5wq4-mkjj\\station_daily_2025-05.json",
+      "sha256": "6d82d12065bf47c4b56926126be6feeb038aac5f5c16d8ef3fc3210d3d03247b",
+      "rows": 124,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:52:07.656533+00:00"
+    },
+    {
+      "month": "2025-06",
+      "dataset_id": "5wq4-mkjj",
+      "endpoint": "https://data.ny.gov/resource/5wq4-mkjj.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2025-06-01T00:00:00' AND transit_timestamp < '2025-07-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\5wq4-mkjj\\station_daily_2025-06.json",
+      "sha256": "bfa10621fbcb5fcf89ef92ea75eb70de8289efd10a09aee078168e897b013a9d",
+      "rows": 120,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:52:09.179865+00:00"
+    },
+    {
+      "month": "2025-07",
+      "dataset_id": "5wq4-mkjj",
+      "endpoint": "https://data.ny.gov/resource/5wq4-mkjj.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2025-07-01T00:00:00' AND transit_timestamp < '2025-08-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\5wq4-mkjj\\station_daily_2025-07.json",
+      "sha256": "8348a78d15aeb7c086be37ac5747c8e5cef01830de9d5d80db4dd0d5bae471ca",
+      "rows": 124,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:52:12.088385+00:00"
+    },
+    {
+      "month": "2025-08",
+      "dataset_id": "5wq4-mkjj",
+      "endpoint": "https://data.ny.gov/resource/5wq4-mkjj.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2025-08-01T00:00:00' AND transit_timestamp < '2025-09-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\5wq4-mkjj\\station_daily_2025-08.json",
+      "sha256": "4fe1678b95741de15c83ab6d1fc42e14e590cfd8eb6a7d25e2058783f963f629",
+      "rows": 124,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:52:19.917423+00:00"
+    },
+    {
+      "month": "2025-09",
+      "dataset_id": "5wq4-mkjj",
+      "endpoint": "https://data.ny.gov/resource/5wq4-mkjj.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2025-09-01T00:00:00' AND transit_timestamp < '2025-10-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\5wq4-mkjj\\station_daily_2025-09.json",
+      "sha256": "8508d9dd1a553f85d18e89e1f6de692542ca3c122fff5fc0d9c757e5d05bd0d4",
+      "rows": 120,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:52:13.372384+00:00"
+    },
+    {
+      "month": "2025-10",
+      "dataset_id": "5wq4-mkjj",
+      "endpoint": "https://data.ny.gov/resource/5wq4-mkjj.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2025-10-01T00:00:00' AND transit_timestamp < '2025-11-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\5wq4-mkjj\\station_daily_2025-10.json",
+      "sha256": "3a58e9225bfd126d32ab57c100b40f8d710741c12cb551b3622f273c58ac37f0",
+      "rows": 124,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:52:15.969882+00:00"
+    },
+    {
+      "month": "2025-11",
+      "dataset_id": "5wq4-mkjj",
+      "endpoint": "https://data.ny.gov/resource/5wq4-mkjj.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2025-11-01T00:00:00' AND transit_timestamp < '2025-12-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\5wq4-mkjj\\station_daily_2025-11.json",
+      "sha256": "21d99a0eacc3a70788f286dfc9121b4ec7a7cc725287d1fe8a415918863e3d63",
+      "rows": 120,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:52:16.528162+00:00"
+    },
+    {
+      "month": "2025-12",
+      "dataset_id": "5wq4-mkjj",
+      "endpoint": "https://data.ny.gov/resource/5wq4-mkjj.json",
+      "params": {
+        "$select": "date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
+        "$where": "transit_timestamp >= '2025-12-01T00:00:00' AND transit_timestamp < '2026-01-01T00:00:00' AND transit_mode='subway' AND station_complex_id in ('225','607','610','611')",
+        "$group": "service_date,station_complex_id",
+        "$order": "service_date,station_complex_id",
+        "$limit": 1000
+      },
+      "local_path": "data\\raw\\mta\\5wq4-mkjj\\station_daily_2025-12.json",
+      "sha256": "15cfc865ff5ac59d3f66339fdab402a315c8a1f6e3ae10d8b8f323f8ea1bb45f",
+      "rows": 124,
+      "status": "verified",
+      "retrieved_at_utc": "2026-11-25T19:52:17.043102+00:00"
+    }
+  ]
+}

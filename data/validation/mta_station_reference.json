@@ -1,0 +1,77 @@
+{
+  "source": "official MTA Socrata sampled station metadata",
+  "stations": [
+    {
+      "station_complex_id": "225",
+      "destination_proxy": "47-50 Sts-Rockefeller Ctr",
+      "samples": {
+        "wujg-7c2s": {
+          "observed_date": "2024-12-19",
+          "station_complex": "47-50 Sts-Rockefeller Ctr (B,D,F,M)",
+          "latitude": 40.758663,
+          "longitude": -73.98133
+        },
+        "5wq4-mkjj": {
+          "observed_date": "2025-12-18",
+          "station_complex": "47-50 Sts-Rockefeller Ctr (B,D,F,M)",
+          "latitude": 40.758663,
+          "longitude": -73.98133
+        }
+      }
+    },
+    {
+      "station_complex_id": "607",
+      "destination_proxy": "34 St-Herald Sq",
+      "samples": {
+        "wujg-7c2s": {
+          "observed_date": "2024-12-19",
+          "station_complex": "34 St-Herald Sq (B,D,F,M,N,Q,R,W)",
+          "latitude": 40.749718,
+          "longitude": -73.98782
+        },
+        "5wq4-mkjj": {
+          "observed_date": "2025-12-18",
+          "station_complex": "34 St-Herald Sq (B,D,F,M,N,Q,R,W)",
+          "latitude": 40.74964,
+          "longitude": -73.987885
+        }
+      }
+    },
+    {
+      "station_complex_id": "610",
+      "destination_proxy": "Grand Central-42 St",
+      "samples": {
+        "wujg-7c2s": {
+          "observed_date": "2024-12-19",
+          "station_complex": "Grand Central-42 St (S,4,5,6,7)",
+          "latitude": 40.751778,
+          "longitude": -73.976845
+        },
+        "5wq4-mkjj": {
+          "observed_date": "2025-12-18",
+          "station_complex": "Grand Central-42 St (4,5,6,7,S)",
+          "latitude": 40.75199,
+          "longitude": -73.977356
+        }
+      }
+    },
+    {
+      "station_complex_id": "611",
+      "destination_proxy": "Times Sq-42 St / Port Authority",
+      "samples": {
+        "wujg-7c2s": {
+          "observed_date": "2024-12-19",
+          "station_complex": "Times Sq-42 St (N,Q,R,W,S,1,2,3,7)/42 St (A,C,E)",
+          "latitude": 40.75731,
+          "longitude": -73.986755
+        },
+        "5wq4-mkjj": {
+          "observed_date": "2025-12-18",
+          "station_complex": "Times Sq-42 St/Port Authority Bus Terminal (1,2,3,7,A,C,E,N,Q,R,W,S)",
+          "latitude": 40.755745,
+          "longitude": -73.98758
+        }
+      }
+    }
+  ]
+}

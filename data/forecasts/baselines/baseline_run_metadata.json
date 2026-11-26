@@ -1,0 +1,37 @@
+{
+  "models": [
+    "B0_last_available",
+    "B1_same_weekday",
+    "B2_weekday_median",
+    "B3_prior_year_reference",
+    "B4_calendar_ridge"
+  ],
+  "issue_convention": "00:00 America/New_York; horizon 1 is issue date",
+  "fit_schedule": "first day of each forecast-origin month; labels available at that date only",
+  "ridge_alpha": 10.0,
+  "ridge_min_training_days": 90,
+  "selection": "2024 validation only; common sample; minimum 95% prediction coverage; WAPE then MAE then fixed priority",
+  "validation_prediction_rows": 204960,
+  "test_prediction_rows": 202720,
+  "total_prediction_rows": 407680,
+  "selected_file": "selected_benchmarks.json",
+  "availability_policy": {
+    "recent_data": {
+      "daily_lag_days": 1,
+      "status": "hypothetical timely demand feed for both sources"
+    },
+    "publication_aware": {
+      "tlc_month_end_lag_days": 150,
+      "tlc_status": "Phase 2 assumed public file availability; historical vintages unknown",
+      "mta_daily_lag_days": 28,
+      "mta_status": "separate conservative scenario assumption; actual historical release timing unverified"
+    }
+  },
+  "evaluation": {
+    "predictions": 407680,
+    "eligible_rows": 407680,
+    "predicted_rows": 407680,
+    "matched_all_model_rows": 407680,
+    "selected_policies": 16
+  }
+}

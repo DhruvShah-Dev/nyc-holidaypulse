@@ -1,0 +1,51 @@
+{
+  "build_scope": "historical retrospective only",
+  "fixed_business_horizon_days": 7,
+  "forecast_key": [
+    "protocol",
+    "series_id",
+    "forecast_origin",
+    "horizon",
+    "target_date"
+  ],
+  "protocols": [
+    "recent_data",
+    "publication_aware"
+  ],
+  "interval_policy_version": "availability_v2",
+  "interval_policy_sha256": "dd0cebeeabe4918e1ba443b7bcdbc20d757cf3c2d15ee2df00bc6878300b15f4",
+  "frozen_champion_sha256": "fca9abca2d28e15b9902b8a939118b9bd61e1ac79ffc2018ba118ff754251591",
+  "audit": {
+    "candidate_rows": 54544,
+    "accepted_residual_rows_by_phase": {
+      "diagnostic_2024": 13405,
+      "locked_2025": 35805
+    },
+    "future_fit_rows_by_phase": {
+      "diagnostic_2024": 147,
+      "locked_2025": 147
+    },
+    "future_training_cutoff_rows": 90,
+    "source_unreleased_rows_by_phase_protocol": {
+      "diagnostic_2024|publication_aware": 0,
+      "diagnostic_2024|recent_data": 0,
+      "locked_2025|publication_aware": 5040,
+      "locked_2025|recent_data": 0
+    },
+    "changed_interval_rows": 11360,
+    "changed_alert_rows": 51,
+    "2025_point_issue_infeasible_rows": 147,
+    "original_policy_sha256": "e9607b9182e282284aa9e60ca8663e7a316e3fb82078da26b2d1a08b77db63fd",
+    "corrected_policy_sha256": "dd0cebeeabe4918e1ba443b7bcdbc20d757cf3c2d15ee2df00bc6878300b15f4"
+  },
+  "row_counts": {
+    "dim_date": 1461,
+    "dim_series": 8,
+    "fact_forecast_uncertainty": 50848,
+    "fact_historical_demand": 11688,
+    "fact_historical_forecasts": 50848,
+    "fact_planning_indicators": 50848,
+    "holiday_forecast_analysis": 19376,
+    "holiday_historical_actuals": 3040
+  }
+}

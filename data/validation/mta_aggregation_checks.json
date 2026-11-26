@@ -1,0 +1,36 @@
+[
+  {
+    "dataset": "wujg-7c2s",
+    "date": "2024-12-31",
+    "raw_url": "https://data.ny.gov/resource/wujg-7c2s.json?%24select=transit_timestamp%2Cstation_complex_id%2Cpayment_method%2Cfare_class_category%2Cridership%2Ctransfers&%24where=transit_timestamp+%3E%3D+%272024-12-31T00%3A00%3A00%27+AND+transit_timestamp+%3C+%272025-01-01T00%3A00%3A00%27+AND+station_complex_id%3D%27611%27+AND+transit_mode%3D%27subway%27&%24limit=5000",
+    "aggregate_url": "https://data.ny.gov/resource/wujg-7c2s.json?%24select=date_trunc_ymd%28transit_timestamp%29+as+service_date%2Cstation_complex_id%2Csum%28ridership%29+as+entries%2Ccount%28%2A%29+as+source_rows&%24where=transit_timestamp+%3E%3D+%272024-12-31T00%3A00%3A00%27+AND+transit_timestamp+%3C+%272025-01-01T00%3A00%3A00%27+AND+station_complex_id%3D%27611%27+AND+transit_mode%3D%27subway%27&%24group=service_date%2Cstation_complex_id&%24limit=10",
+    "raw_rows": 240,
+    "raw_sum": 90131.0,
+    "server_result": [
+      {
+        "service_date": "2024-12-31T00:00:00.000",
+        "station_complex_id": "611",
+        "entries": "90131.0",
+        "source_rows": "240"
+      }
+    ],
+    "duplicate_hour_fare_keys": 0
+  },
+  {
+    "dataset": "5wq4-mkjj",
+    "date": "2025-01-01",
+    "raw_url": "https://data.ny.gov/resource/5wq4-mkjj.json?%24select=transit_timestamp%2Cstation_complex_id%2Cpayment_method%2Cfare_class_category%2Cridership%2Ctransfers&%24where=transit_timestamp+%3E%3D+%272025-01-01T00%3A00%3A00%27+AND+transit_timestamp+%3C+%272025-01-02T00%3A00%3A00%27+AND+station_complex_id%3D%27611%27+AND+transit_mode%3D%27subway%27&%24limit=5000",
+    "aggregate_url": "https://data.ny.gov/resource/5wq4-mkjj.json?%24select=date_trunc_ymd%28transit_timestamp%29+as+service_date%2Cstation_complex_id%2Csum%28ridership%29+as+entries%2Ccount%28%2A%29+as+source_rows&%24where=transit_timestamp+%3E%3D+%272025-01-01T00%3A00%3A00%27+AND+transit_timestamp+%3C+%272025-01-02T00%3A00%3A00%27+AND+station_complex_id%3D%27611%27+AND+transit_mode%3D%27subway%27&%24group=service_date%2Cstation_complex_id&%24limit=10",
+    "raw_rows": 239,
+    "raw_sum": 93214.0,
+    "server_result": [
+      {
+        "service_date": "2025-01-01T00:00:00.000",
+        "station_complex_id": "611",
+        "entries": "93214.0",
+        "source_rows": "239"
+      }
+    ],
+    "duplicate_hour_fare_keys": 0
+  }
+]

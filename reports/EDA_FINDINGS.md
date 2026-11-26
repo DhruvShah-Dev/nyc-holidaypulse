@@ -1,0 +1,53 @@
+# NYC HolidayPulse — Phase 3 findings
+
+## 1. Executive summary
+
+Eight daily series from 2022–2025 show strong weekday structure and distinct holiday timing. Seven evidence-backed findings are listed below. All indices use a nearby same-weekday non-holiday median of 100. They describe recorded yellow taxi trips or estimated subway entries, never all airport demand, passengers, visitors, or traveler flows. See [method](EDA_METHOD.md) and the machine tables in `data/analysis/`.
+
+1. **Airport direction and location matter.** Across 2022–2025, JFK recorded 7,959,662 yellow-taxi pickups versus 1,954,695 drop-offs; LGA recorded 4,980,368 pickups versus 1,967,221 drop-offs. These are separate directional counts, and the two January 2022 partial drop-off keys are included only in the source totals. [Source: `run_manifest.json`, `annual_demand.csv`.]
+2. **Thanksgiving Day is a trough across all four airport series.** Mean event-day indices over Thanksgiving 2022–2025 are 60.7 (JFK pickup), 48.9 (JFK drop-off), 31.4 (LGA pickup), and 32.5 (LGA drop-off). LGA pickups then average 127.9 during the seven following days versus 83.5 in the seven preceding days. These are weekday-matched contrasts, not proof of a holiday cause. [Source: `holiday_relative_day.csv`, `holiday_before_after.csv`.]
+3. **Christmas has opposite timing for some airport directions.** In the complete 2022–2024 ±7-day studies, JFK drop-offs average index 127.7 in the seven days before Christmas and JFK pickups average 115.6 in the seven days after. Christmas Day itself is below ordinary weekdays in all four airport series (indices 44.1–68.3). The 2025 Dec 23–26 core is available separately; its ±7 window is incomplete. [Source: `holiday_before_after.csv`, `holiday_2025_complete_core.csv`.]
+4. **New Year's airport patterns differ by airport.** Over the complete Jan 2023–2025 event windows, JFK drop-offs average index 125.3 on New Year's Day; LGA drop-offs average 60.2. JFK pickups average 115.1 in the seven days after New Year's Day, while LGA pickups average 93.2. These differences argue for directional airport analysis. [Source: `holiday_relative_day.csv`, `holiday_before_after.csv`.]
+5. **Rockefeller Center is unusually strong around Christmas, while the other three station complexes dip on Christmas Day.** In the 2022–2024 complete event windows, Rockefeller Center entries average index 152.6 in the seven days before Christmas and 119.9 on Christmas Day. Christmas Day indices at Grand Central, Herald Square, and Times Square are 45.2, 51.5, and 61.3. Complex entries cannot identify attraction visitors. [Source: `holiday_before_after.csv`, `holiday_relative_day.csv`.]
+6. **Station weekday/weekend contrasts differ substantially.** Across 2022–2025, Rockefeller Center's weekday mean is 2.36 times its weekend mean and Grand Central's is 2.07, versus 1.46 at Times Square and 1.50 at Herald Square. Grand Central's mean daily entries increased from 63,546 in 2022 to 99,626 in 2025. The 2024/2025 MTA source split and metadata changes limit a simple behavioral interpretation of level changes. [Source: `time_series_diagnostics.csv`, `annual_demand.csv`.]
+7. **Cross-source association depends strongly on transformation.** On 1,460 complete common days, LGA drop-offs and Times Square entries have same-day Pearson correlation 0.296 in raw levels, 0.602 after year/weekday demeaning, and −0.015 in daily percentage changes. A one-day airport lead yields 0.237 for percentage changes; this exploratory lag is one of many examined and is not predictive or causal evidence. [Source: `cross_source_correlations.csv`.]
+
+## 2. Data coverage and analytical scope
+
+The four TLC and four MTA series each have a row for all 1,461 dates from 2022-01-01 through 2025-12-31. TLC has 5,842 complete and two partial series/date keys. The partition-grain table reconciles to every airport target key. MTA has 5,844 unique station/date keys. Complete-date cross-source analysis uses 1,460 dates, omitting 2022-01-01 for all eight series. The 2025–26 season is incomplete at 47/54 dates; it is excluded from full-season analysis. [Source: `run_manifest.json`, `complete_seasons.csv`, `PHASE3_VALIDATION_SUMMARY.md`.]
+
+## 3. Airport transportation demand findings
+
+Mean complete-day volume across 2022–2025 is 5,448 JFK pickups, 1,338 JFK drop-offs, 3,409 LGA pickups, and 1,347 LGA drop-offs. JFK pickup annual total rose 4.0% in 2023 and 3.6% in 2025; LGA pickup rose 19.9% in 2023 then remained near 1.29–1.31 million annually. JFK and LGA drop-off annual totals declined over the period. LGA is more variable by coefficient of variation: 0.30 for drop-offs and 0.26 for pickups, compared with JFK 0.25 and 0.19. The 2022 TLC drop-off annual figures omit Jan 1 because coverage is partial. [Source: `annual_demand.csv`, `time_series_diagnostics.csv`.]
+
+The weekday profile differs: LGA pickups average 2,137 on Saturdays and 3,928 on Mondays; JFK pickups average 4,976 and 6,224. The recorded maximum for both JFK and LGA pickups is 2024-12-02 (8,586 and 6,234), and both series' minimum is 2023-09-23 (15 and 9). Shared extremes warrant event/source review before explaining them. [Source: `weekday_profiles.csv`, `time_series_diagnostics.csv`.]
+
+## 4. Holiday-specific travel patterns
+
+Thanksgiving, Christmas, and New Year's figures are summarized in findings 2–4. A whole 15-day event window can differ from its anchor day: JFK drop-off's mean 2022–2024 Christmas-window daily index is 113.1 even though Christmas Day is 68.3. Rockefeller Center's mean Christmas-window index is 143.5. Raw anchor-day year-over-year changes and benchmark-adjusted index changes appear side by side in `holiday_anchor_yoy.csv`; for example, Rockefeller Center Christmas Day 2024 was 9.1% higher in raw entries than 2023, while its comparable-day index was 19.5% lower. These measures answer different questions and neither identifies a causal holiday effect.
+
+The 2025 Thanksgiving core has all three dates and the Christmas core has all four dates. The 2025 Christmas core recorded 14,059 JFK pickups, 6,784 LGA pickups, 198,195 Rockefeller Center entries, and 459,209 Times Square entries. These are observed core totals, not directly comparable with the 15-day event-study totals. The 2025–26 New Year's transition lacks January 2026 and is excluded. [Source: `holiday_2025_complete_core.csv`.]
+
+## 5. Subway station demand findings
+
+Mean daily 2022–2025 entries are 118,503 at Times Square, 85,102 at Grand Central, 65,776 at Herald Square, and 32,272 at Rockefeller Center. Across the complete 2022–23 through 2024–25 New Year transitions, Times Square's mean index is 71.6 on New Year's Eve and 87.3 on New Year's Day; these daily estimates do **not** support an event-day increase at that complex. Rockefeller Center is at 143.1 and 117.4 on those two dates. Daily aggregation may hide late-hour activity, which was not analyzed. Herald Square's Thanksgiving Day index is 42.2 and its 15-day Thanksgiving mean is 98.5; there is no clear event-wide increase in this metric. Rockefeller Center's Christmas lead-up is the clearest station-specific holiday pattern. [Source: `annual_demand.csv`, `holiday_relative_day.csv`, `holiday_comparisons.csv`.]
+
+## 6. Airport/subway relationship analysis
+
+The 16 airport–station pairs and seven selected leads/lags are in `cross_source_correlations.csv` under three transformations. Positive lag means airport counts precede station entries. The transformed results can change substantially with seasonal adjustment and differencing. For LGA drop-off/Times Square, the year/weekday-demeaned correlation is 0.558 at a one-day airport lead, while daily percentage-change correlation is 0.237. Shared weather, holidays, secular recovery, source methodology, and many comparisons remain alternative explanations. There is no evidence here of airport-to-station traveler flow or that published airport counts would be available before a forecast issue date. [Source: `cross_source_correlations.csv`, `standardized_indices.csv`, figure `cross_source_indices.png`.]
+
+## 7. Time-series characteristics
+
+Seven-day autocorrelation is 0.59–0.70 for the four airport series and 0.75–0.78 for the four MTA series. All eight have substantial weekly periodicity. Rockefeller Center and Grand Central have the highest overall coefficients of variation (0.41 and 0.37), influenced by weekday/weekend and holiday differences. The shared low date 2022-01-29 appears in LGA drop-offs and all four stations; the counts are retained as observations, not automatically treated as data errors. Daily trends, seven-day means, weekday profiles, monthly heatmaps, holiday-relative curves, ACF, and distributions are in `reports/figures/`. [Source: `time_series_diagnostics.csv`, figures.]
+
+## 8. Implications for forecasting
+
+Same-weekday baselines are justified as *candidates* by ACF and weekday profiles; they have not been scored. Holiday-relative candidates should distinguish the anchor day and before/after intervals. Airport direction and station ID should remain explicit because their levels and timing differ; shared estimation may still be tested later. A seven-day horizon is a reasonable evaluation target from the Phase 2 plan, but no accuracy claim follows. Rockefeller Center, Grand Central, and LGA drop-offs merit volatility-aware evaluation. Publication-aware and historical protocols must remain separate; observed contemporaneous MTA or TLC values cannot be assumed available at issue time.
+
+## 9. Limitations and data-quality exceptions
+
+Yellow taxis represent one service category. Trip counts do not equal passengers or unique airport trips. TLC timestamps lack timezone metadata; historical file vintages and exact first-release dates are unavailable. Phase 2 exclusions and source anomalies remain in force. MTA ridership is an estimate, and station names/coordinates and source dataset changed across 2024/2025; full hourly method continuity is unproven. Comparisons are descriptive, locally benchmarked, and affected by overlapping Christmas/New Year study windows. No multiple-comparison-adjusted significance or causal conclusion is claimed. Weather, flight outcomes, and attraction attendance were not joined.
+
+## 10. Recommended next steps
+
+At the Phase 4 boundary, test same-weekday and seasonal-naive baselines, separate holiday-relative calendar indicators, airport/direction and station-specific effects, and robust handling of unusually low days. Evaluate each under chronological splits and the Phase 2 publication-aware availability rule. Review the shared low dates and MTA source transition before interpreting apparent level changes. No model or predictive feature table was built in Phase 3.

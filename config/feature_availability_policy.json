@@ -1,0 +1,12 @@
+{
+  "recent_data": {
+    "daily_lag_days": 1,
+    "status": "hypothetical timely demand feed for both sources"
+  },
+  "publication_aware": {
+    "tlc_month_end_lag_days": 150,
+    "tlc_status": "Phase 2 assumed public file availability; historical vintages unknown",
+    "mta_daily_lag_days": 28,
+    "mta_status": "separate conservative scenario assumption; actual historical release timing unverified"
+  }
+}

@@ -1,0 +1,311 @@
+{
+  "locked_on": "2024 validation only",
+  "minimum_coverage": 0.95,
+  "selection_population": "common eligible origin/target/horizon rows among models meeting coverage threshold",
+  "choices": [
+    {
+      "protocol": "publication_aware",
+      "series_id": "jfk_dropoff",
+      "chosen_model": "B3_prior_year_reference",
+      "selection_metric": "WAPE on common 2024 validation rows",
+      "validation_wape": 0.09164855817231456,
+      "validation_mae": 119.38251366120218,
+      "matched_forecasts": 2562,
+      "eligible_forecasts": 2562,
+      "chosen_model_coverage": 1.0,
+      "candidate_models": [
+        "B0_last_available",
+        "B1_same_weekday",
+        "B2_weekday_median",
+        "B3_prior_year_reference",
+        "B4_calendar_ridge"
+      ],
+      "tie_break": "MAE then fixed B1,B3,B2,B4,B0 priority"
+    },
+    {
+      "protocol": "publication_aware",
+      "series_id": "jfk_pickup",
+      "chosen_model": "B3_prior_year_reference",
+      "selection_metric": "WAPE on common 2024 validation rows",
+      "validation_wape": 0.10483239952539876,
+      "validation_mae": 569.9562841530054,
+      "matched_forecasts": 2562,
+      "eligible_forecasts": 2562,
+      "chosen_model_coverage": 1.0,
+      "candidate_models": [
+        "B0_last_available",
+        "B1_same_weekday",
+        "B2_weekday_median",
+        "B3_prior_year_reference",
+        "B4_calendar_ridge"
+      ],
+      "tie_break": "MAE then fixed B1,B3,B2,B4,B0 priority"
+    },
+    {
+      "protocol": "publication_aware",
+      "series_id": "lga_dropoff",
+      "chosen_model": "B3_prior_year_reference",
+      "selection_metric": "WAPE on common 2024 validation rows",
+      "validation_wape": 0.10877557119405246,
+      "validation_mae": 145.19398907103826,
+      "matched_forecasts": 2562,
+      "eligible_forecasts": 2562,
+      "chosen_model_coverage": 1.0,
+      "candidate_models": [
+        "B0_last_available",
+        "B1_same_weekday",
+        "B2_weekday_median",
+        "B3_prior_year_reference",
+        "B4_calendar_ridge"
+      ],
+      "tie_break": "MAE then fixed B1,B3,B2,B4,B0 priority"
+    },
+    {
+      "protocol": "publication_aware",
+      "series_id": "lga_pickup",
+      "chosen_model": "B3_prior_year_reference",
+      "selection_metric": "WAPE on common 2024 validation rows",
+      "validation_wape": 0.10554080340877513,
+      "validation_mae": 373.56830601092895,
+      "matched_forecasts": 2562,
+      "eligible_forecasts": 2562,
+      "chosen_model_coverage": 1.0,
+      "candidate_models": [
+        "B0_last_available",
+        "B1_same_weekday",
+        "B2_weekday_median",
+        "B3_prior_year_reference",
+        "B4_calendar_ridge"
+      ],
+      "tie_break": "MAE then fixed B1,B3,B2,B4,B0 priority"
+    },
+    {
+      "protocol": "publication_aware",
+      "series_id": "mta_225",
+      "chosen_model": "B4_calendar_ridge",
+      "selection_metric": "WAPE on common 2024 validation rows",
+      "validation_wape": 0.11617480215933723,
+      "validation_mae": 3973.7610123650834,
+      "matched_forecasts": 2562,
+      "eligible_forecasts": 2562,
+      "chosen_model_coverage": 1.0,
+      "candidate_models": [
+        "B0_last_available",
+        "B1_same_weekday",
+        "B2_weekday_median",
+        "B3_prior_year_reference",
+        "B4_calendar_ridge"
+      ],
+      "tie_break": "MAE then fixed B1,B3,B2,B4,B0 priority"
+    },
+    {
+      "protocol": "publication_aware",
+      "series_id": "mta_607",
+      "chosen_model": "B3_prior_year_reference",
+      "selection_metric": "WAPE on common 2024 validation rows",
+      "validation_wape": 0.07688882189418746,
+      "validation_mae": 5268.062841530054,
+      "matched_forecasts": 2562,
+      "eligible_forecasts": 2562,
+      "chosen_model_coverage": 1.0,
+      "candidate_models": [
+        "B0_last_available",
+        "B1_same_weekday",
+        "B2_weekday_median",
+        "B3_prior_year_reference",
+        "B4_calendar_ridge"
+      ],
+      "tie_break": "MAE then fixed B1,B3,B2,B4,B0 priority"
+    },
+    {
+      "protocol": "publication_aware",
+      "series_id": "mta_610",
+      "chosen_model": "B1_same_weekday",
+      "selection_metric": "WAPE on common 2024 validation rows",
+      "validation_wape": 0.11003560261373431,
+      "validation_mae": 10216.720921155347,
+      "matched_forecasts": 2562,
+      "eligible_forecasts": 2562,
+      "chosen_model_coverage": 1.0,
+      "candidate_models": [
+        "B0_last_available",
+        "B1_same_weekday",
+        "B2_weekday_median",
+        "B3_prior_year_reference",
+        "B4_calendar_ridge"
+      ],
+      "tie_break": "MAE then fixed B1,B3,B2,B4,B0 priority"
+    },
+    {
+      "protocol": "publication_aware",
+      "series_id": "mta_611",
+      "chosen_model": "B3_prior_year_reference",
+      "selection_metric": "WAPE on common 2024 validation rows",
+      "validation_wape": 0.07774443515981966,
+      "validation_mae": 9759.377049180328,
+      "matched_forecasts": 2562,
+      "eligible_forecasts": 2562,
+      "chosen_model_coverage": 1.0,
+      "candidate_models": [
+        "B0_last_available",
+        "B1_same_weekday",
+        "B2_weekday_median",
+        "B3_prior_year_reference",
+        "B4_calendar_ridge"
+      ],
+      "tie_break": "MAE then fixed B1,B3,B2,B4,B0 priority"
+    },
+    {
+      "protocol": "recent_data",
+      "series_id": "jfk_dropoff",
+      "chosen_model": "B3_prior_year_reference",
+      "selection_metric": "WAPE on common 2024 validation rows",
+      "validation_wape": 0.09164855817231456,
+      "validation_mae": 119.38251366120218,
+      "matched_forecasts": 2562,
+      "eligible_forecasts": 2562,
+      "chosen_model_coverage": 1.0,
+      "candidate_models": [
+        "B0_last_available",
+        "B1_same_weekday",
+        "B2_weekday_median",
+        "B3_prior_year_reference",
+        "B4_calendar_ridge"
+      ],
+      "tie_break": "MAE then fixed B1,B3,B2,B4,B0 priority"
+    },
+    {
+      "protocol": "recent_data",
+      "series_id": "jfk_pickup",
+      "chosen_model": "B1_same_weekday",
+      "selection_metric": "WAPE on common 2024 validation rows",
+      "validation_wape": 0.10291469690901114,
+      "validation_mae": 559.5300546448087,
+      "matched_forecasts": 2562,
+      "eligible_forecasts": 2562,
+      "chosen_model_coverage": 1.0,
+      "candidate_models": [
+        "B0_last_available",
+        "B1_same_weekday",
+        "B2_weekday_median",
+        "B3_prior_year_reference",
+        "B4_calendar_ridge"
+      ],
+      "tie_break": "MAE then fixed B1,B3,B2,B4,B0 priority"
+    },
+    {
+      "protocol": "recent_data",
+      "series_id": "lga_dropoff",
+      "chosen_model": "B3_prior_year_reference",
+      "selection_metric": "WAPE on common 2024 validation rows",
+      "validation_wape": 0.10877557119405246,
+      "validation_mae": 145.19398907103826,
+      "matched_forecasts": 2562,
+      "eligible_forecasts": 2562,
+      "chosen_model_coverage": 1.0,
+      "candidate_models": [
+        "B0_last_available",
+        "B1_same_weekday",
+        "B2_weekday_median",
+        "B3_prior_year_reference",
+        "B4_calendar_ridge"
+      ],
+      "tie_break": "MAE then fixed B1,B3,B2,B4,B0 priority"
+    },
+    {
+      "protocol": "recent_data",
+      "series_id": "lga_pickup",
+      "chosen_model": "B3_prior_year_reference",
+      "selection_metric": "WAPE on common 2024 validation rows",
+      "validation_wape": 0.10554080340877513,
+      "validation_mae": 373.56830601092895,
+      "matched_forecasts": 2562,
+      "eligible_forecasts": 2562,
+      "chosen_model_coverage": 1.0,
+      "candidate_models": [
+        "B0_last_available",
+        "B1_same_weekday",
+        "B2_weekday_median",
+        "B3_prior_year_reference",
+        "B4_calendar_ridge"
+      ],
+      "tie_break": "MAE then fixed B1,B3,B2,B4,B0 priority"
+    },
+    {
+      "protocol": "recent_data",
+      "series_id": "mta_225",
+      "chosen_model": "B1_same_weekday",
+      "selection_metric": "WAPE on common 2024 validation rows",
+      "validation_wape": 0.10283619281868028,
+      "validation_mae": 3517.5136612021856,
+      "matched_forecasts": 2562,
+      "eligible_forecasts": 2562,
+      "chosen_model_coverage": 1.0,
+      "candidate_models": [
+        "B0_last_available",
+        "B1_same_weekday",
+        "B2_weekday_median",
+        "B3_prior_year_reference",
+        "B4_calendar_ridge"
+      ],
+      "tie_break": "MAE then fixed B1,B3,B2,B4,B0 priority"
+    },
+    {
+      "protocol": "recent_data",
+      "series_id": "mta_607",
+      "chosen_model": "B1_same_weekday",
+      "selection_metric": "WAPE on common 2024 validation rows",
+      "validation_wape": 0.06836494247029404,
+      "validation_mae": 4684.046448087432,
+      "matched_forecasts": 2562,
+      "eligible_forecasts": 2562,
+      "chosen_model_coverage": 1.0,
+      "candidate_models": [
+        "B0_last_available",
+        "B1_same_weekday",
+        "B2_weekday_median",
+        "B3_prior_year_reference",
+        "B4_calendar_ridge"
+      ],
+      "tie_break": "MAE then fixed B1,B3,B2,B4,B0 priority"
+    },
+    {
+      "protocol": "recent_data",
+      "series_id": "mta_610",
+      "chosen_model": "B1_same_weekday",
+      "selection_metric": "WAPE on common 2024 validation rows",
+      "validation_wape": 0.09413751384596769,
+      "validation_mae": 8740.5956284153,
+      "matched_forecasts": 2562,
+      "eligible_forecasts": 2562,
+      "chosen_model_coverage": 1.0,
+      "candidate_models": [
+        "B0_last_available",
+        "B1_same_weekday",
+        "B2_weekday_median",
+        "B3_prior_year_reference",
+        "B4_calendar_ridge"
+      ],
+      "tie_break": "MAE then fixed B1,B3,B2,B4,B0 priority"
+    },
+    {
+      "protocol": "recent_data",
+      "series_id": "mta_611",
+      "chosen_model": "B1_same_weekday",
+      "selection_metric": "WAPE on common 2024 validation rows",
+      "validation_wape": 0.06366637373375585,
+      "validation_mae": 7992.136612021858,
+      "matched_forecasts": 2562,
+      "eligible_forecasts": 2562,
+      "chosen_model_coverage": 1.0,
+      "candidate_models": [
+        "B0_last_available",
+        "B1_same_weekday",
+        "B2_weekday_median",
+        "B3_prior_year_reference",
+        "B4_calendar_ridge"
+      ],
+      "tie_break": "MAE then fixed B1,B3,B2,B4,B0 priority"
+    }
+  ]
+}

@@ -1,0 +1,260 @@
+{
+  "checked_at_utc": "2026-11-25T19:36:05.862434+00:00",
+  "probes": {
+    "wujg-7c2s": {
+      "name": "MTA Subway Hourly Ridership: 2020-2024",
+      "rows_updated_at": 1760534363,
+      "columns": {
+        "transit_timestamp": "calendar_date",
+        "transit_mode": "text",
+        "station_complex_id": "text",
+        "station_complex": "text",
+        "borough": "text",
+        "payment_method": "text",
+        "fare_class_category": "text",
+        "ridership": "number",
+        "transfers": "number",
+        "latitude": "number",
+        "longitude": "number",
+        "georeference": "point"
+      },
+      "attachments": [
+        "MTA_SubwayHourlyRidership_Overview.pdf",
+        "MTA_SubwayHourlyRidership_DataDictionary.pdf"
+      ],
+      "latest": [
+        {
+          "transit_timestamp": "2024-12-31T23:00:00.000",
+          "station_complex_id": "235",
+          "station_complex": "York St (F)",
+          "transit_mode": "subway",
+          "ridership": "2.0",
+          "transfers": "0.0"
+        }
+      ],
+      "sample_2025": [],
+      "holiday_station_candidates": [
+        {
+          "station_complex_id": "225",
+          "station_complex": "47-50 Sts-Rockefeller Ctr (B,D,F,M)",
+          "latitude": "40.758663",
+          "longitude": "-73.98133"
+        },
+        {
+          "station_complex_id": "607",
+          "station_complex": "34 St-Herald Sq (B,D,F,M,N,Q,R,W)",
+          "latitude": "40.749718",
+          "longitude": "-73.98782"
+        },
+        {
+          "station_complex_id": "610",
+          "station_complex": "Grand Central-42 St (S,4,5,6,7)",
+          "latitude": "40.751778",
+          "longitude": "-73.976845"
+        },
+        {
+          "station_complex_id": "611",
+          "station_complex": "Times Sq-42 St (N,Q,R,W,S,1,2,3,7)/42 St (A,C,E)",
+          "latitude": "40.75731",
+          "longitude": "-73.986755"
+        }
+      ]
+    },
+    "5wq4-mkjj": {
+      "name": "MTA Subway Hourly Ridership: Beginning 2025",
+      "rows_updated_at": 1795621151,
+      "columns": {
+        "transit_timestamp": "calendar_date",
+        "transit_mode": "text",
+        "station_complex_id": "text",
+        "station_complex": "text",
+        "borough": "text",
+        "payment_method": "text",
+        "fare_class_category": "text",
+        "ridership": "number",
+        "transfers": "number",
+        "latitude": "number",
+        "longitude": "number",
+        "georeference": "point"
+      },
+      "attachments": [
+        "MTA_SubwayHourlyRidership_Overview.pdf",
+        "MTA_SubwayHourlyRidership_DataDictionary.pdf"
+      ],
+      "latest": [
+        {
+          "transit_timestamp": "2026-11-19T23:00:00.000",
+          "station_complex_id": "83",
+          "station_complex": "Woodhaven Blvd (J,Z)",
+          "transit_mode": "subway",
+          "ridership": "1.0",
+          "transfers": "0.0"
+        }
+      ],
+      "sample_2025": [
+        {
+          "transit_timestamp": "2025-01-02T12:00:00.000",
+          "station_complex_id": "10",
+          "station_complex": "49 St (N,R,W)",
+          "transit_mode": "subway",
+          "payment_method": "metrocard",
+          "fare_class_category": "Metrocard - Unlimited 30-Day",
+          "ridership": "31.0",
+          "transfers": "0.0",
+          "latitude": "40.7599",
+          "longitude": "-73.98414"
+        },
+        {
+          "transit_timestamp": "2025-01-02T12:00:00.000",
+          "station_complex_id": "164",
+          "station_complex": "34 St-Penn Station (A,C,E)",
+          "transit_mode": "subway",
+          "payment_method": "omny",
+          "fare_class_category": "OMNY - Full Fare",
+          "ridership": "1805.0",
+          "transfers": "15.0",
+          "latitude": "40.75229",
+          "longitude": "-73.99339"
+        },
+        {
+          "transit_timestamp": "2025-01-02T12:00:00.000",
+          "station_complex_id": "276",
+          "station_complex": "5 Av/53 St (E,F)",
+          "transit_mode": "subway",
+          "payment_method": "metrocard",
+          "fare_class_category": "Metrocard - Fair Fare",
+          "ridership": "9.0",
+          "transfers": "0.0",
+          "latitude": "40.760166",
+          "longitude": "-73.97523"
+        }
+      ],
+      "holiday_station_candidates": [
+        {
+          "station_complex_id": "225",
+          "station_complex": "47-50 Sts-Rockefeller Ctr (B,D,F,M)",
+          "latitude": "40.758663",
+          "longitude": "-73.98133"
+        },
+        {
+          "station_complex_id": "607",
+          "station_complex": "34 St-Herald Sq (B,D,F,M,N,Q,R,W)",
+          "latitude": "40.74964",
+          "longitude": "-73.987885"
+        },
+        {
+          "station_complex_id": "610",
+          "station_complex": "Grand Central-42 St (4,5,6,7,S)",
+          "latitude": "40.75199",
+          "longitude": "-73.977356"
+        },
+        {
+          "station_complex_id": "611",
+          "station_complex": "Times Sq-42 St/Port Authority Bus Terminal (1,2,3,7,A,C,E,N,Q,R,W,S)",
+          "latitude": "40.755745",
+          "longitude": "-73.98758"
+        }
+      ]
+    },
+    "mta_station_day_api": [
+      {
+        "day": "2025-01-02T00:00:00.000",
+        "station_complex_id": "164",
+        "entries": "54507.0"
+      }
+    ],
+    "taxi_zones": {
+      "url": "https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv",
+      "columns": [
+        "LocationID",
+        "Borough",
+        "Zone",
+        "service_zone"
+      ],
+      "airport_rows": [
+        {
+          "LocationID": "132",
+          "Borough": "Queens",
+          "Zone": "JFK Airport",
+          "service_zone": "Airports"
+        },
+        {
+          "LocationID": "138",
+          "Borough": "Queens",
+          "Zone": "LaGuardia Airport",
+          "service_zone": "Airports"
+        }
+      ],
+      "row_count": 265
+    },
+    "USW00094789": {
+      "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=USW00094789&startDate=2025-12-24&endDate=2025-12-25&dataTypes=TMAX%2CTMIN%2CPRCP%2CSNOW%2CAWND&format=json&units=standard",
+      "sample": [
+        {
+          "DATE": "2025-12-24",
+          "AWND": "14.99",
+          "STATION": "USW00094789",
+          "SNOW": "0.0",
+          "TMAX": "47",
+          "TMIN": "32",
+          "PRCP": "0.00"
+        },
+        {
+          "DATE": "2025-12-25",
+          "AWND": "13.65",
+          "STATION": "USW00094789",
+          "SNOW": "0.0",
+          "TMAX": "49",
+          "TMIN": "27",
+          "PRCP": "0.00"
+        }
+      ]
+    },
+    "USW00014732": {
+      "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=USW00014732&startDate=2025-12-24&endDate=2025-12-25&dataTypes=TMAX%2CTMIN%2CPRCP%2CSNOW%2CAWND&format=json&units=standard",
+      "sample": [
+        {
+          "DATE": "2025-12-24",
+          "AWND": "13.20",
+          "STATION": "USW00014732",
+          "SNOW": "0.0",
+          "TMAX": "46",
+          "TMIN": "35",
+          "PRCP": "0.00"
+        },
+        {
+          "DATE": "2025-12-25",
+          "AWND": "13.42",
+          "STATION": "USW00014732",
+          "SNOW": "0.0",
+          "TMAX": "48",
+          "TMIN": "29",
+          "PRCP": "0.00"
+        }
+      ]
+    },
+    "USW00094728": {
+      "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=USW00094728&startDate=2025-12-24&endDate=2025-12-25&dataTypes=TMAX%2CTMIN%2CPRCP%2CSNOW%2CAWND&format=json&units=standard",
+      "sample": [
+        {
+          "DATE": "2025-12-24",
+          "AWND": "8.05",
+          "STATION": "USW00094728",
+          "SNOW": "0.0",
+          "TMAX": "46",
+          "TMIN": "35",
+          "PRCP": "0.00"
+        },
+        {
+          "DATE": "2025-12-25",
+          "AWND": "6.26",
+          "STATION": "USW00094728",
+          "SNOW": "0.0",
+          "TMAX": "49",
+          "TMIN": "29",
+          "PRCP": "0.00"
+        }
+      ]
+    }
+  }
+}

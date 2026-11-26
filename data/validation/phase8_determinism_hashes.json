@@ -1,0 +1,106 @@
+﻿[
+    {
+        "Path":  "data/forecasts/reliability_availability_v2/alert_changes_v1_to_v2.parquet",
+        "Hash":  "B8D660DC26E83C31EA7BF9605B73C5AE4DEDAA763F4EE5173FEC554E6A75CEAB"
+    },
+    {
+        "Path":  "data/forecasts/reliability_availability_v2/calibration_policy_v2.json",
+        "Hash":  "DD0CEBEEABE4918E1BA443B7BCDBC20D757CF3C2D15EE2DF00BC6878300B15F4"
+    },
+    {
+        "Path":  "data/forecasts/reliability_availability_v2/demand_alert_metrics_v2.csv",
+        "Hash":  "885B0A410FFBB0E276955415AB5588FD437E545189DACF3A6507C89956771B70"
+    },
+    {
+        "Path":  "data/forecasts/reliability_availability_v2/demand_alerts_v2.parquet",
+        "Hash":  "192F95AF324F6E948DD6958996FE1BD344DD3AE25A7426A54014591F068C1EB4"
+    },
+    {
+        "Path":  "data/forecasts/reliability_availability_v2/forecast_intervals_v2.parquet",
+        "Hash":  "00215C8A82AAF04CC4EA729110310B6D9BBAADE8977763196972B41695776A7D"
+    },
+    {
+        "Path":  "data/forecasts/reliability_availability_v2/interval_bound_changes_v1_to_v2.parquet",
+        "Hash":  "FC31D2E481BF79A0223E9565AC092A749D0CA4AB2C6670BF6B418686274340F4"
+    },
+    {
+        "Path":  "data/forecasts/reliability_availability_v2/interval_metrics_v2.csv",
+        "Hash":  "41E8B1D9D5A5E4D94546DA2443AD35690840D891D98CD4384A399D68CAD89157"
+    },
+    {
+        "Path":  "data/reporting/demand_tier_summary.csv",
+        "Hash":  "772247F0D18F7E5683FD6F3E23B00072C1EFFD199A5BC415BA6F936E845CC432"
+    },
+    {
+        "Path":  "data/reporting/dim_date.parquet",
+        "Hash":  "3E1EF223B42E930FF14608223A3E9D9BCFD090831521CC6D493BC21A77042BD1"
+    },
+    {
+        "Path":  "data/reporting/dim_series.parquet",
+        "Hash":  "851EDE9BC3EEBEC11527FB6476018099CDABA15CF21DB842C8BAC4A3EFAE0D06"
+    },
+    {
+        "Path":  "data/reporting/fact_forecast_uncertainty.parquet",
+        "Hash":  "C50E9016F95233A2C69897AD4CCC4CD47A2FF8F26481569F6A816D5E71DC68A4"
+    },
+    {
+        "Path":  "data/reporting/fact_historical_demand.parquet",
+        "Hash":  "4116A13A7F735B0FDC32AA80EF455104713F5A467115F80266F680653B4522A3"
+    },
+    {
+        "Path":  "data/reporting/fact_historical_forecasts.parquet",
+        "Hash":  "C11D3B43DAB1A026FF65422D5BDCAE4C967AB48BECE7C3018DCB1124D9BBF4F6"
+    },
+    {
+        "Path":  "data/reporting/fact_planning_indicators.parquet",
+        "Hash":  "BFC27C767D0B5ACA06D2DAECE84ECE2369FD67A31EABC93E22673C975CB19E61"
+    },
+    {
+        "Path":  "data/reporting/forecast_horizon_summary.csv",
+        "Hash":  "C2CFCE73546D15F690463B3D37C2DEAC7624108F3E2AD5F4BB3AEF34715AD961"
+    },
+    {
+        "Path":  "data/reporting/forecast_interval_summary.csv",
+        "Hash":  "92FA3F4243429A3C725D97C037F672E405C7FF91C2F176C8A76C51B488F81E66"
+    },
+    {
+        "Path":  "data/reporting/forecast_performance_summary.csv",
+        "Hash":  "3FB8F9CDFEC0A26E0282E9BC4E7DABE4FC6095CC9936D8081837D62DCCDE9159"
+    },
+    {
+        "Path":  "data/reporting/forecast_series_summary.csv",
+        "Hash":  "CBD62A38039ADC38CE551B8B2CDF16AB713E1A805D4B96945364AB9CB265BCCD"
+    },
+    {
+        "Path":  "data/reporting/historical_forecast_examples.csv",
+        "Hash":  "2B52F0ACA3C5F467A98C4E91AC003BCC733C5494FF24DFC4F0525F28C7535C76"
+    },
+    {
+        "Path":  "data/reporting/holiday_forecast_analysis.parquet",
+        "Hash":  "10353A8C82864F7E685FC58A4A363C00138A5EFBE5720F9FEE0C5AB3E77783A6"
+    },
+    {
+        "Path":  "data/reporting/holiday_historical_actuals.parquet",
+        "Hash":  "4E1A1EB341F268AEC6D37EF676E05B5180E7AEB038C0659D8E86F290C692B27C"
+    },
+    {
+        "Path":  "data/reporting/holiday_performance_summary.csv",
+        "Hash":  "44C9004B3B7798840CA5995E0AAFC6BB5B256F85AADC839256732EBB1ADAB09C"
+    },
+    {
+        "Path":  "data/reporting/planning_review_summary.csv",
+        "Hash":  "8C0D6DB65D1087F8ABE240A0BDD2D07800BA1A4E2F28B8FACF01D355479C5759"
+    },
+    {
+        "Path":  "data/reporting/reporting_metadata.json",
+        "Hash":  "1482A7387CDA3A59C299786C58B9A698F02A84BAFF5095F7C97B552D5CBBC36E"
+    },
+    {
+        "Path":  "data/validation/phase8_calibration_audit_summary.json",
+        "Hash":  "C267DAF403EE2A207B91DC4CE54F78AAA24BC4856D94208626E69A2372A9CDF4"
+    },
+    {
+        "Path":  "data/validation/phase8_calibration_observation_audit.parquet",
+        "Hash":  "7B8928C28019B969D73C51DB8BE30DD78148E20A932B703BB0B00DC879D6A1F5"
+    }
+]

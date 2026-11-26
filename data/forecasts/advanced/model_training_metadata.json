@@ -1,0 +1,15 @@
+{
+  "policy_file": "champion_model_policy.json",
+  "advanced_test_prediction_rows": 17738,
+  "model_artifacts": [
+    "models\\advanced\\recent_data_station_M2_hist_gradient_boosting_pooled_A4_c0.joblib",
+    "models\\advanced\\recent_data_station_M2_hist_gradient_boosting_pooled_A4_c1.joblib",
+    "models\\advanced\\publication_aware_station_M2_hist_gradient_boosting_pooled_A4_c0.joblib",
+    "models\\advanced\\publication_aware_station_M3_lightgbm_pooled_A4_c0.joblib",
+    "models\\advanced\\publication_aware_station_M3_lightgbm_pooled_A4_c1.joblib"
+  ],
+  "source_policy": "Protocol A D+1; Protocol B TLC month-end+150d, MTA D+28d",
+  "test_fit_date": "2025-01-01",
+  "test_label_cap": "2024-12-31",
+  "test_selection_dependency": false
+}

@@ -1,0 +1,77 @@
+column,group,candidate_predictor,known_at_issue,availability_rule
+protocol,metadata_or_label,False,False,not supplied as a predictor
+series_id,identity,True,True,deterministic
+forecast_origin,metadata_or_label,False,False,not supplied as a predictor
+last_observation_available_date,metadata_or_label,False,False,not supplied as a predictor
+available_observation_count,metadata_or_label,False,False,not supplied as a predictor
+history_status,metadata_or_label,False,False,not supplied as a predictor
+last_available_value,history,True,True,origin-policy-filtered source history
+lag7_before_last,history,True,True,origin-policy-filtered source history
+lag14_before_last,history,True,True,origin-policy-filtered source history
+lag28_before_last,history,True,True,origin-policy-filtered source history
+recent_7_mean,history,True,True,origin-policy-filtered source history
+recent_7_median,history,True,True,origin-policy-filtered source history
+recent_7_std,history,True,True,origin-policy-filtered source history
+recent_28_mean,history,True,True,origin-policy-filtered source history
+recent_28_median,history,True,True,origin-policy-filtered source history
+recent_28_std,history,True,True,origin-policy-filtered source history
+previous_complete_week_total,history,True,True,origin-policy-filtered source history
+issue_timestamp_ny,metadata_or_label,False,False,not supplied as a predictor
+issue_date,metadata_or_label,False,False,not supplied as a predictor
+source_policy,metadata_or_label,False,False,not supplied as a predictor
+latest_source_month_available,metadata_or_label,False,False,not supplied as a predictor
+assumed_source_release_date,metadata_or_label,False,False,not supplied as a predictor
+horizon,horizon,True,True,deterministic
+target_date,metadata_or_label,False,False,not supplied as a predictor
+last_available_same_weekday_value,history,True,True,origin-policy-filtered source history
+historical_same_weekday_median,history,True,True,origin-policy-filtered source history
+historical_same_weekday_count,history,True,True,origin-policy-filtered source history
+historical_comparable_holiday_median,history,True,True,origin-policy-filtered source history
+historical_comparable_holiday_count,history,True,True,origin-policy-filtered source history
+year,calendar,True,True,deterministic
+month,calendar,True,True,deterministic
+quarter,calendar,True,True,deterministic
+day_of_month,calendar,True,True,deterministic
+day_of_week,calendar,True,True,deterministic
+is_weekend,calendar,True,True,deterministic
+day_of_year,calendar,True,True,deterministic
+iso_week,calendar,True,True,deterministic
+annual_sin,calendar,True,True,deterministic
+annual_cos,calendar,True,True,deterministic
+holiday_season,calendar,True,True,deterministic
+days_from_thanksgiving,calendar,True,True,deterministic
+is_thanksgiving,calendar,True,True,deterministic
+days_from_christmas_eve,calendar,True,True,deterministic
+is_christmas_eve,calendar,True,True,deterministic
+days_from_christmas,calendar,True,True,deterministic
+is_christmas,calendar,True,True,deterministic
+days_from_new_year_eve,calendar,True,True,deterministic
+is_new_year_eve,calendar,True,True,deterministic
+days_from_new_year,calendar,True,True,deterministic
+is_new_year,calendar,True,True,deterministic
+within_7d_thanksgiving,calendar,True,True,deterministic
+day_before_thanksgiving,calendar,True,True,deterministic
+day_after_thanksgiving,calendar,True,True,deterministic
+within_7d_christmas,calendar,True,True,deterministic
+day_before_christmas,calendar,True,True,deterministic
+day_after_christmas,calendar,True,True,deterministic
+within_7d_new_year,calendar,True,True,deterministic
+day_before_new_year,calendar,True,True,deterministic
+day_after_new_year,calendar,True,True,deterministic
+source,identity,True,True,deterministic
+area,identity,True,True,deterministic
+airport_zone_id,identity,True,True,deterministic
+station_complex_id,identity,True,True,deterministic
+direction_feature,identity,True,True,deterministic
+target_unit,identity,True,True,deterministic
+target_value,metadata_or_label,False,False,not supplied as a predictor
+coverage_status,metadata_or_label,False,False,not supplied as a predictor
+quality_flag,metadata_or_label,False,False,not supplied as a predictor
+target_split,metadata_or_label,False,False,not supplied as a predictor
+model_fitting_cutoff_date,metadata_or_label,False,False,not supplied as a predictor
+label_coverage_status,metadata_or_label,False,False,not supplied as a predictor
+label_eligible,metadata_or_label,False,False,not supplied as a predictor
+feature_availability_status,metadata_or_label,False,False,not supplied as a predictor
+history_age_days,history,True,True,origin-policy-filtered source history
+source_category,identity,True,True,deterministic
+borough_area,identity,True,True,deterministic

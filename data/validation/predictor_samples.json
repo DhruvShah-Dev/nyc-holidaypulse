@@ -1,0 +1,460 @@
+{
+  "checked_at_utc": "2026-11-25T19:55:16.814527+00:00",
+  "noaa": {
+    "JFK": {
+      "station": "USW00094789",
+      "samples": [
+        {
+          "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=USW00094789&startDate=2022-12-23&endDate=2022-12-26&dataTypes=TMAX%2CTMIN%2CPRCP%2CSNOW%2CAWND&format=json&units=standard",
+          "rows": [
+            {
+              "DATE": "2022-12-23",
+              "AWND": "30.42",
+              "STATION": "USW00094789",
+              "SNOW": "0.0",
+              "TMAX": "56",
+              "TMIN": "9",
+              "PRCP": "0.30"
+            },
+            {
+              "DATE": "2022-12-24",
+              "AWND": "25.05",
+              "STATION": "USW00094789",
+              "SNOW": "0.0",
+              "TMAX": "16",
+              "TMIN": "7",
+              "PRCP": "0.00"
+            },
+            {
+              "DATE": "2022-12-25",
+              "AWND": "20.13",
+              "STATION": "USW00094789",
+              "SNOW": "0.0",
+              "TMAX": "28",
+              "TMIN": "14",
+              "PRCP": "0.00"
+            },
+            {
+              "DATE": "2022-12-26",
+              "AWND": "12.75",
+              "STATION": "USW00094789",
+              "SNOW": "0.0",
+              "TMAX": "29",
+              "TMIN": "18",
+              "PRCP": "0.00"
+            }
+          ]
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=USW00094789&startDate=2025-12-23&endDate=2025-12-26&dataTypes=TMAX%2CTMIN%2CPRCP%2CSNOW%2CAWND&format=json&units=standard",
+          "rows": [
+            {
+              "DATE": "2025-12-23",
+              "AWND": "8.72",
+              "STATION": "USW00094789",
+              "SNOW": "0.0",
+              "TMAX": "40",
+              "TMIN": "35",
+              "PRCP": "0.19"
+            },
+            {
+              "DATE": "2025-12-24",
+              "AWND": "14.99",
+              "STATION": "USW00094789",
+              "SNOW": "0.0",
+              "TMAX": "47",
+              "TMIN": "32",
+              "PRCP": "0.00"
+            },
+            {
+              "DATE": "2025-12-25",
+              "AWND": "13.65",
+              "STATION": "USW00094789",
+              "SNOW": "0.0",
+              "TMAX": "49",
+              "TMIN": "27",
+              "PRCP": "0.00"
+            },
+            {
+              "DATE": "2025-12-26",
+              "AWND": "10.29",
+              "STATION": "USW00094789",
+              "SNOW": "2.2",
+              "TMAX": "28",
+              "TMIN": "20",
+              "PRCP": "0.29"
+            }
+          ]
+        }
+      ]
+    },
+    "LGA": {
+      "station": "USW00014732",
+      "samples": [
+        {
+          "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=USW00014732&startDate=2022-12-23&endDate=2022-12-26&dataTypes=TMAX%2CTMIN%2CPRCP%2CSNOW%2CAWND&format=json&units=standard",
+          "rows": [
+            {
+              "DATE": "2022-12-23",
+              "AWND": "24.38",
+              "STATION": "USW00014732",
+              "SNOW": "0.0",
+              "TMAX": "59",
+              "TMIN": "9",
+              "PRCP": "0.95"
+            },
+            {
+              "DATE": "2022-12-24",
+              "AWND": "19.69",
+              "STATION": "USW00014732",
+              "SNOW": "0.0",
+              "TMAX": "16",
+              "TMIN": "7",
+              "PRCP": "0.00"
+            },
+            {
+              "DATE": "2022-12-25",
+              "AWND": "16.55",
+              "STATION": "USW00014732",
+              "SNOW": "0.0",
+              "TMAX": "28",
+              "TMIN": "15",
+              "PRCP": "0.00"
+            },
+            {
+              "DATE": "2022-12-26",
+              "AWND": "11.86",
+              "STATION": "USW00014732",
+              "SNOW": "0.0",
+              "TMAX": "30",
+              "TMIN": "19",
+              "PRCP": "0.00"
+            }
+          ]
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=USW00014732&startDate=2025-12-23&endDate=2025-12-26&dataTypes=TMAX%2CTMIN%2CPRCP%2CSNOW%2CAWND&format=json&units=standard",
+          "rows": [
+            {
+              "DATE": "2025-12-23",
+              "AWND": "7.83",
+              "STATION": "USW00014732",
+              "SNOW": "0.0",
+              "TMAX": "41",
+              "TMIN": "34",
+              "PRCP": "0.19"
+            },
+            {
+              "DATE": "2025-12-24",
+              "AWND": "13.20",
+              "STATION": "USW00014732",
+              "SNOW": "0.0",
+              "TMAX": "46",
+              "TMIN": "35",
+              "PRCP": "0.00"
+            },
+            {
+              "DATE": "2025-12-25",
+              "AWND": "13.42",
+              "STATION": "USW00014732",
+              "SNOW": "0.0",
+              "TMAX": "48",
+              "TMIN": "29",
+              "PRCP": "0.00"
+            },
+            {
+              "DATE": "2025-12-26",
+              "AWND": "10.07",
+              "STATION": "USW00014732",
+              "SNOW": "1.6",
+              "TMAX": "28",
+              "TMIN": "21",
+              "PRCP": "0.26"
+            }
+          ]
+        }
+      ]
+    },
+    "CENTRAL_PARK": {
+      "station": "USW00094728",
+      "samples": [
+        {
+          "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=USW00094728&startDate=2022-12-23&endDate=2022-12-26&dataTypes=TMAX%2CTMIN%2CPRCP%2CSNOW%2CAWND&format=json&units=standard",
+          "rows": [
+            {
+              "DATE": "2022-12-23",
+              "AWND": "10.07",
+              "STATION": "USW00094728",
+              "SNOW": "0.0",
+              "TMAX": "58",
+              "TMIN": "8",
+              "PRCP": "1.83"
+            },
+            {
+              "DATE": "2022-12-24",
+              "AWND": "11.41",
+              "STATION": "USW00094728",
+              "SNOW": "0.0",
+              "TMAX": "15",
+              "TMIN": "7",
+              "PRCP": "0.00"
+            },
+            {
+              "DATE": "2022-12-25",
+              "AWND": "8.50",
+              "STATION": "USW00094728",
+              "SNOW": "0.0",
+              "TMAX": "28",
+              "TMIN": "14",
+              "PRCP": "0.00"
+            },
+            {
+              "DATE": "2022-12-26",
+              "AWND": "7.16",
+              "STATION": "USW00094728",
+              "SNOW": "0.0",
+              "TMAX": "29",
+              "TMIN": "18",
+              "PRCP": "0.00"
+            }
+          ]
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=USW00094728&startDate=2025-12-23&endDate=2025-12-26&dataTypes=TMAX%2CTMIN%2CPRCP%2CSNOW%2CAWND&format=json&units=standard",
+          "rows": [
+            {
+              "DATE": "2025-12-23",
+              "AWND": "4.03",
+              "STATION": "USW00094728",
+              "SNOW": "0.0",
+              "TMAX": "40",
+              "TMIN": "35",
+              "PRCP": "0.22"
+            },
+            {
+              "DATE": "2025-12-24",
+              "AWND": "8.05",
+              "STATION": "USW00094728",
+              "SNOW": "0.0",
+              "TMAX": "46",
+              "TMIN": "35",
+              "PRCP": "0.00"
+            },
+            {
+              "DATE": "2025-12-25",
+              "AWND": "6.26",
+              "STATION": "USW00094728",
+              "SNOW": "0.0",
+              "TMAX": "49",
+              "TMIN": "29",
+              "PRCP": "0.00"
+            },
+            {
+              "DATE": "2025-12-26",
+              "AWND": "4.92",
+              "STATION": "USW00094728",
+              "SNOW": "1.7",
+              "TMAX": "29",
+              "TMIN": "20",
+              "PRCP": "0.27"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "bts": {
+    "url": "https://www.transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_11.zip",
+    "local_path": "data\\raw\\bts\\reporting_carrier_2024_11.zip",
+    "bytes": 28149354,
+    "sha256": "26b6e89e7c1f66163a412380c743c648eb470a9017074de4efbd209f1e09860a",
+    "csv_name": "On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2024_11.csv",
+    "fields": [
+      "Year",
+      "Quarter",
+      "Month",
+      "DayofMonth",
+      "DayOfWeek",
+      "FlightDate",
+      "Reporting_Airline",
+      "DOT_ID_Reporting_Airline",
+      "IATA_CODE_Reporting_Airline",
+      "Tail_Number",
+      "Flight_Number_Reporting_Airline",
+      "OriginAirportID",
+      "OriginAirportSeqID",
+      "OriginCityMarketID",
+      "Origin",
+      "OriginCityName",
+      "OriginState",
+      "OriginStateFips",
+      "OriginStateName",
+      "OriginWac",
+      "DestAirportID",
+      "DestAirportSeqID",
+      "DestCityMarketID",
+      "Dest",
+      "DestCityName",
+      "DestState",
+      "DestStateFips",
+      "DestStateName",
+      "DestWac",
+      "CRSDepTime",
+      "DepTime",
+      "DepDelay",
+      "DepDelayMinutes",
+      "DepDel15",
+      "DepartureDelayGroups",
+      "DepTimeBlk",
+      "TaxiOut",
+      "WheelsOff",
+      "WheelsOn",
+      "TaxiIn",
+      "CRSArrTime",
+      "ArrTime",
+      "ArrDelay",
+      "ArrDelayMinutes",
+      "ArrDel15",
+      "ArrivalDelayGroups",
+      "ArrTimeBlk",
+      "Cancelled",
+      "CancellationCode",
+      "Diverted",
+      "CRSElapsedTime",
+      "ActualElapsedTime",
+      "AirTime",
+      "Flights",
+      "Distance",
+      "DistanceGroup",
+      "CarrierDelay",
+      "WeatherDelay",
+      "NASDelay",
+      "SecurityDelay",
+      "LateAircraftDelay",
+      "FirstDepTime",
+      "TotalAddGTime",
+      "LongestAddGTime",
+      "DivAirportLandings",
+      "DivReachedDest",
+      "DivActualElapsedTime",
+      "DivArrDelay",
+      "DivDistance",
+      "Div1Airport",
+      "Div1AirportID",
+      "Div1AirportSeqID",
+      "Div1WheelsOn",
+      "Div1TotalGTime",
+      "Div1LongestGTime",
+      "Div1WheelsOff",
+      "Div1TailNum",
+      "Div2Airport",
+      "Div2AirportID",
+      "Div2AirportSeqID",
+      "Div2WheelsOn",
+      "Div2TotalGTime",
+      "Div2LongestGTime",
+      "Div2WheelsOff",
+      "Div2TailNum",
+      "Div3Airport",
+      "Div3AirportID",
+      "Div3AirportSeqID",
+      "Div3WheelsOn",
+      "Div3TotalGTime",
+      "Div3LongestGTime",
+      "Div3WheelsOff",
+      "Div3TailNum",
+      "Div4Airport",
+      "Div4AirportID",
+      "Div4AirportSeqID",
+      "Div4WheelsOn",
+      "Div4TotalGTime",
+      "Div4LongestGTime",
+      "Div4WheelsOff",
+      "Div4TailNum",
+      "Div5Airport",
+      "Div5AirportID",
+      "Div5AirportSeqID",
+      "Div5WheelsOn",
+      "Div5TotalGTime",
+      "Div5LongestGTime",
+      "Div5WheelsOff",
+      "Div5TailNum",
+      ""
+    ],
+    "total_rows": 575404,
+    "airport_row_counts": {
+      "JFK_origin": 10140,
+      "JFK_dest": 10141,
+      "LGA_origin": 13365,
+      "LGA_dest": 13366
+    },
+    "sample_rows": [
+      {
+        "FlightDate": "2024-11-21",
+        "Origin": "SYR",
+        "Dest": "LGA",
+        "CRSArrTime": "0759",
+        "ArrTime": "0756",
+        "Cancelled": "0.00",
+        "Diverted": "0.00",
+        "ArrDelay": "-3.00",
+        "Flights": "1.00"
+      },
+      {
+        "FlightDate": "2024-11-21",
+        "Origin": "LGA",
+        "Dest": "SYR",
+        "CRSArrTime": "1652",
+        "ArrTime": "1635",
+        "Cancelled": "0.00",
+        "Diverted": "0.00",
+        "ArrDelay": "-17.00",
+        "Flights": "1.00"
+      },
+      {
+        "FlightDate": "2024-11-21",
+        "Origin": "RDU",
+        "Dest": "LGA",
+        "CRSArrTime": "1651",
+        "ArrTime": "1645",
+        "Cancelled": "0.00",
+        "Diverted": "0.00",
+        "ArrDelay": "-6.00",
+        "Flights": "1.00"
+      },
+      {
+        "FlightDate": "2024-11-21",
+        "Origin": "LGA",
+        "Dest": "SYR",
+        "CRSArrTime": "2314",
+        "ArrTime": "0032",
+        "Cancelled": "0.00",
+        "Diverted": "0.00",
+        "ArrDelay": "78.00",
+        "Flights": "1.00"
+      },
+      {
+        "FlightDate": "2024-11-21",
+        "Origin": "JFK",
+        "Dest": "ORD",
+        "CRSArrTime": "2136",
+        "ArrTime": "2239",
+        "Cancelled": "0.00",
+        "Diverted": "0.00",
+        "ArrDelay": "63.00",
+        "Flights": "1.00"
+      },
+      {
+        "FlightDate": "2024-11-21",
+        "Origin": "JFK",
+        "Dest": "MKE",
+        "CRSArrTime": "1904",
+        "ArrTime": "1826",
+        "Cancelled": "0.00",
+        "Diverted": "0.00",
+        "ArrDelay": "-38.00",
+        "Flights": "1.00"
+      }
+    ]
+  }
+}

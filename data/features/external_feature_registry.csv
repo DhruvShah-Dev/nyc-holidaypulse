@@ -1,0 +1,8 @@
+candidate,historical_grain,geography,publication_timing,known_ahead,archive_status,leakage_risk,included_phase4
+NOAA observed weather,station-day,JFK/LGA/Central Park,after observation,No,only small Phase 2 samples verified,actual future weather,No
+Archived weather forecast,forecast issue and valid time,NYC point or grid,at forecast issue,Yes if vintage is archived,issue-time point extraction not validated,using revised forecast or later run,No
+BTS completed flight activity,flight/month,JFK/LGA domestic subset,after completion with reporting lag,No,one Nov 2024 national ZIP sampled,completed flights after issue,No
+Scheduled arrivals and departures,flight schedule vintage,JFK/LGA,possibly ahead if archived,Potentially,pre-issue vintage not validated,current schedule may include revisions,No
+Port Authority passenger statistics,airport-month,JFK/LGA,after month with possible revisions,No,CSV and release vintages unverified,using revised future month,No
+Historical event schedules,event-date and announcement,NYC,at organizer announcement,Only when preannounced,no complete announcement archive,post-hoc event selection,No
+School holiday calendar,school calendar date,NYC region,published ahead if archived,Potentially,calendar vintage not validated,revised or unsourced dates,No

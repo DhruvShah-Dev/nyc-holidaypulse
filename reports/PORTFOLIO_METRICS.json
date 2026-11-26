@@ -1,0 +1,265 @@
+{
+  "version": "phase10_v1",
+  "source_interval_policy": "availability_v2",
+  "source_interval_policy_sha256": "dd0cebeeabe4918e1ba443b7bcdbc20d757cf3c2d15ee2df00bc6878300b15f4",
+  "frozen_champion_sha256": "fca9abca2d28e15b9902b8a939118b9bd61e1ac79ffc2018ba118ff754251591",
+  "metrics": [
+    {
+      "name": "target_series",
+      "value": 8.0,
+      "unit": "series",
+      "source_table": "dim_series.parquet",
+      "filters": {},
+      "numerator": 8.0,
+      "denominator": null,
+      "population": "4 airport trip flows and 4 station complexes",
+      "computation_version": "phase10_v1_reporting_availability_v2"
+    },
+    {
+      "name": "wape_recent_data_airport_yellow_taxi_all_rows_h7_2025",
+      "value": 10.10202529,
+      "unit": "percent",
+      "source_table": "fact_historical_forecasts.parquet",
+      "filters": {
+        "protocol": "recent_data",
+        "target_split": "test",
+        "year": 2025,
+        "horizon": 7,
+        "source_category": "airport_yellow_taxi",
+        "point_issue_feasible": false
+      },
+      "numerator": 432913.0,
+      "denominator": 4285408.0,
+      "population": "1460 forecasts; one forecast per series and target date; all_rows",
+      "computation_version": "phase10_v1_reporting_availability_v2"
+    },
+    {
+      "name": "wape_recent_data_airport_yellow_taxi_eligible_h7_2025",
+      "value": 10.10202529,
+      "unit": "percent",
+      "source_table": "fact_historical_forecasts.parquet",
+      "filters": {
+        "protocol": "recent_data",
+        "target_split": "test",
+        "year": 2025,
+        "horizon": 7,
+        "source_category": "airport_yellow_taxi",
+        "point_issue_feasible": true
+      },
+      "numerator": 432913.0,
+      "denominator": 4285408.0,
+      "population": "1460 forecasts; one forecast per series and target date; eligible",
+      "computation_version": "phase10_v1_reporting_availability_v2"
+    },
+    {
+      "name": "coverage90_recent_data_airport_yellow_taxi_eligible_h7_2025",
+      "value": 91.36490251,
+      "unit": "percent",
+      "source_table": "fact_historical_forecasts.parquet + fact_forecast_uncertainty.parquet",
+      "filters": {
+        "protocol": "recent_data",
+        "target_split": "test",
+        "year": 2025,
+        "horizon": 7,
+        "source_category": "airport_yellow_taxi",
+        "point_issue_feasible": true,
+        "bounds": "available"
+      },
+      "numerator": 1312.0,
+      "denominator": 1436.0,
+      "population": "1436 issue-feasible forecasts with available corrected 90% bounds",
+      "computation_version": "phase10_v1_reporting_availability_v2"
+    },
+    {
+      "name": "wape_recent_data_subway_station_all_rows_h7_2025",
+      "value": 6.74373477,
+      "unit": "percent",
+      "source_table": "fact_historical_forecasts.parquet",
+      "filters": {
+        "protocol": "recent_data",
+        "target_split": "test",
+        "year": 2025,
+        "horizon": 7,
+        "source_category": "subway_station",
+        "point_issue_feasible": false
+      },
+      "numerator": 8425033.43120018,
+      "denominator": 124931269.0,
+      "population": "1460 forecasts; one forecast per series and target date; all_rows",
+      "computation_version": "phase10_v1_reporting_availability_v2"
+    },
+    {
+      "name": "wape_recent_data_subway_station_eligible_h7_2025",
+      "value": 6.64636542,
+      "unit": "percent",
+      "source_table": "fact_historical_forecasts.parquet",
+      "filters": {
+        "protocol": "recent_data",
+        "target_split": "test",
+        "year": 2025,
+        "horizon": 7,
+        "source_category": "subway_station",
+        "point_issue_feasible": true
+      },
+      "numerator": 8208798.19149772,
+      "denominator": 123508078.0,
+      "population": "1442 forecasts; one forecast per series and target date; eligible",
+      "computation_version": "phase10_v1_reporting_availability_v2"
+    },
+    {
+      "name": "coverage90_recent_data_subway_station_eligible_h7_2025",
+      "value": 91.36490251,
+      "unit": "percent",
+      "source_table": "fact_historical_forecasts.parquet + fact_forecast_uncertainty.parquet",
+      "filters": {
+        "protocol": "recent_data",
+        "target_split": "test",
+        "year": 2025,
+        "horizon": 7,
+        "source_category": "subway_station",
+        "point_issue_feasible": true,
+        "bounds": "available"
+      },
+      "numerator": 1312.0,
+      "denominator": 1436.0,
+      "population": "1436 issue-feasible forecasts with available corrected 90% bounds",
+      "computation_version": "phase10_v1_reporting_availability_v2"
+    },
+    {
+      "name": "wape_publication_aware_airport_yellow_taxi_all_rows_h7_2025",
+      "value": 8.66965292,
+      "unit": "percent",
+      "source_table": "fact_historical_forecasts.parquet",
+      "filters": {
+        "protocol": "publication_aware",
+        "target_split": "test",
+        "year": 2025,
+        "horizon": 7,
+        "source_category": "airport_yellow_taxi",
+        "point_issue_feasible": false
+      },
+      "numerator": 371530.0,
+      "denominator": 4285408.0,
+      "population": "1460 forecasts; one forecast per series and target date; all_rows",
+      "computation_version": "phase10_v1_reporting_availability_v2"
+    },
+    {
+      "name": "wape_publication_aware_airport_yellow_taxi_eligible_h7_2025",
+      "value": 8.66965292,
+      "unit": "percent",
+      "source_table": "fact_historical_forecasts.parquet",
+      "filters": {
+        "protocol": "publication_aware",
+        "target_split": "test",
+        "year": 2025,
+        "horizon": 7,
+        "source_category": "airport_yellow_taxi",
+        "point_issue_feasible": true
+      },
+      "numerator": 371530.0,
+      "denominator": 4285408.0,
+      "population": "1460 forecasts; one forecast per series and target date; eligible",
+      "computation_version": "phase10_v1_reporting_availability_v2"
+    },
+    {
+      "name": "coverage90_publication_aware_airport_yellow_taxi_eligible_h7_2025",
+      "value": 88.9275766,
+      "unit": "percent",
+      "source_table": "fact_historical_forecasts.parquet + fact_forecast_uncertainty.parquet",
+      "filters": {
+        "protocol": "publication_aware",
+        "target_split": "test",
+        "year": 2025,
+        "horizon": 7,
+        "source_category": "airport_yellow_taxi",
+        "point_issue_feasible": true,
+        "bounds": "available"
+      },
+      "numerator": 1277.0,
+      "denominator": 1436.0,
+      "population": "1436 issue-feasible forecasts with available corrected 90% bounds",
+      "computation_version": "phase10_v1_reporting_availability_v2"
+    },
+    {
+      "name": "wape_publication_aware_subway_station_all_rows_h7_2025",
+      "value": 6.46633668,
+      "unit": "percent",
+      "source_table": "fact_historical_forecasts.parquet",
+      "filters": {
+        "protocol": "publication_aware",
+        "target_split": "test",
+        "year": 2025,
+        "horizon": 7,
+        "source_category": "subway_station",
+        "point_issue_feasible": false
+      },
+      "numerator": 8078476.46744023,
+      "denominator": 124931269.0,
+      "population": "1460 forecasts; one forecast per series and target date; all_rows",
+      "computation_version": "phase10_v1_reporting_availability_v2"
+    },
+    {
+      "name": "wape_publication_aware_subway_station_eligible_h7_2025",
+      "value": 6.36035387,
+      "unit": "percent",
+      "source_table": "fact_historical_forecasts.parquet",
+      "filters": {
+        "protocol": "publication_aware",
+        "target_split": "test",
+        "year": 2025,
+        "horizon": 7,
+        "source_category": "subway_station",
+        "point_issue_feasible": true
+      },
+      "numerator": 7844397.36483121,
+      "denominator": 123332719.0,
+      "population": "1436 forecasts; one forecast per series and target date; eligible",
+      "computation_version": "phase10_v1_reporting_availability_v2"
+    },
+    {
+      "name": "coverage90_publication_aware_subway_station_eligible_h7_2025",
+      "value": 88.85793872,
+      "unit": "percent",
+      "source_table": "fact_historical_forecasts.parquet + fact_forecast_uncertainty.parquet",
+      "filters": {
+        "protocol": "publication_aware",
+        "target_split": "test",
+        "year": 2025,
+        "horizon": 7,
+        "source_category": "subway_station",
+        "point_issue_feasible": true,
+        "bounds": "available"
+      },
+      "numerator": 1276.0,
+      "denominator": 1436.0,
+      "population": "1436 issue-feasible forecasts with available corrected 90% bounds",
+      "computation_version": "phase10_v1_reporting_availability_v2"
+    },
+    {
+      "name": "test_issue_infeasible",
+      "value": 147.0,
+      "unit": "forecast rows",
+      "source_table": "fact_historical_forecasts.parquet",
+      "filters": {
+        "target_split": "test"
+      },
+      "numerator": 147.0,
+      "denominator": null,
+      "population": "all 2025 horizons",
+      "computation_version": "phase10_v1_reporting_availability_v2"
+    },
+    {
+      "name": "test_missing_intervals",
+      "value": 336.0,
+      "unit": "forecast rows",
+      "source_table": "fact_forecast_uncertainty.parquet",
+      "filters": {
+        "target_split": "test"
+      },
+      "numerator": 336.0,
+      "denominator": null,
+      "population": "all 2025 horizons",
+      "computation_version": "phase10_v1_reporting_availability_v2"
+    }
+  ]
+}
