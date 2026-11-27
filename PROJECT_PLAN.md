@@ -27,3 +27,21 @@ Use local Parquet partitions and DuckDB to filter/aggregate TLC records without 
 ## Open decisions
 
 Yellow-only counts describe one service segment. An all-service airport total would require independently validating yellow, green, and HVFHV comparability and excluding standard FHV where fields/coverage are insufficient. No observed flight count, actual weather, or revised monthly airport count may enter a future-dated forecast as if it were known when issued.
+
+## 2026 extension: Phase 11A audit and proposed Phase 11B
+
+**Phase 11A completed 2026-11-27:** audited the official 2026 TLC/MTA source snapshot, reviewed existing cleaning, station-day quality, canonical target schema, issue-time validity and repeated-label training design. The audit found nine accessible 2026 yellow partitions through September, MTA observations through November 19, and no Thanksgiving November 26 actuals. See [source audit](docs/2026_DATA_SOURCE_AUDIT.md), [cleaning rules](docs/2026_TLC_CLEANING_RULES.md), [MTA contract](docs/2026_MTA_QUALITY_CONTRACT.md), [target schema](docs/2026_CANONICAL_TARGET_SCHEMA.md), [forecast validity](docs/2026_FORECAST_VALIDITY_AUDIT.md), [evaluation design](docs/2026_EVALUATION_DESIGN.md), [roadmap](docs/2026_IMPLEMENTATION_ROADMAP.md) and [validation](data/validation/PHASE11A_VALIDATION_SUMMARY.md). This phase did not ingest full 2026 data, retrain or publish forecasts.
+
+**Phase 11B scope was authorized and completed November 27, 2026:** immutable 2026 source snapshots, row-level profiles, v2026 daily targets and source-aware quality gates. The original roadmap also listed issue-time repair, repeated-label training sensitivity and forecasting work; those items were outside the authorized data-engineering scope and remain for Phase 12 or later. The ordered implementation and holiday issue dates are in the roadmap.
+
+
+## 2026 extension: Phase 11B data acquisition and transformation
+
+**Completed November 27, 2026:** captured the nine verified 2026 TLC files and bounded MTA station-hour responses through November 19; produced 2,388 versioned canonical rows with source lineage and quality gates. See [ingestion](docs/2026_INGESTION_AND_TRANSFORMATION.md), [quality](docs/2026_DATA_QUALITY_REPORT.md), [coverage](docs/2026_TARGET_COVERAGE.md), [compatibility](docs/2026_CROSS_YEAR_COMPATIBILITY.md) and [validation](data/validation/PHASE11B_VALIDATION_SUMMARY.md). Phase 12 forecasting-validity work requires separate authorization.
+
+## 2026 extension: Phase 12 forecast integrity
+
+**Completed November 27, 2026:** added a versioned artifact contract and fail-closed issue preflight, recomputed the frozen 2025 boundary defects, verified 2026 source checksums and target eligibility, and documented the next repair/readiness gates. See [artifact contract](docs/FORECAST_ARTIFACT_CONTRACT.md), [preflight](docs/FORECAST_ISSUE_PREFLIGHT.md), [boundary audit](docs/2025_BOUNDARY_FORECAST_AUDIT.md), [2026 provenance](docs/2026_SOURCE_PROVENANCE_REVIEW.md), [readiness](docs/2026_MODEL_READINESS.md) and [validation](data/validation/PHASE12_VALIDATION_SUMMARY.md). No model was trained, no forecast was generated, and no frozen policy or target was changed. Phase 13 requires separate authorization.
+# Phase 13 update — November 27, 2026
+
+The 2026 historical-simulation evaluation is implemented in `data/forecasts/evaluation_2026/v1/` under a policy frozen before scoring. The original Phase 5/6 champion and benchmark policies and all 2025 outputs remain unchanged. Track A scores saved estimators and frozen deterministic rules; a separate hypothetical January 2026 refit and target-date weighting sensitivity are exploratory. See `reports/2026_FORECAST_GENERALIZATION.md` and `docs/2026_FORECAST_EVALUATION_PROTOCOL.md`. The prospective dry run is blocked by missing real issue-time model/feature lineage; no future forecast was issued. Phase 14 should establish actual captured snapshots, timestamped fits, immutable model/preprocessing manifests, eligible calibration if used, and a successful real prospective preflight before any December 19 opportunity.

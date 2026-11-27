@@ -1,0 +1,23 @@
+# Phase 13 frozen 2026 evaluation protocol
+
+The controlling, machine-readable policy is [`evaluation_policy.json`](../data/forecasts/evaluation_2026/v1/evaluation_policy.json), frozen before scoring with SHA-256 `3b8074bfe12c8120806f0ece24e9bed765c02a831614c93bb886e145cc011ab2`. Reproduce or amend this evaluation only in a new output version. The experiment is a **2026 out-of-time historical simulation using currently captured source vintages and explicit availability assumptions**. It is not a blind, real-time, or genuinely prospective test.
+
+## Scope
+
+Eight fixed series: four JFK/LGA yellow taxi pickup/drop-off counts and station complexes 225, 607, 610, 611. TLC complete labels cover January 1 through September 30, 2026; MTA observed full-hour labels extend through November 19, 2026, excluding the nine partial-hour and four ambiguous fall-DST station-days. The four TLC October boundary keys are excluded. No absent label is zero-filled or interpolated. Simulated midnight New York issues start January 1, 2026, and horizons 1–7 target the issue date plus `horizon - 1` civil days. The primary summary uses horizon 7 and one forecast per target date; all horizons remain diagnostic. A 2026 actual is scored only after its captured observation and quality gate, never used as a predictor before assumed availability.
+
+Protocol A assumes complete daily source availability D+1. Protocol B assumes TLC availability 150 calendar days after the latest required reporting month end and MTA D+28. These are scenario assumptions, distinct from the files' November 27 project capture times. Historical features use only labels with assumed availability by each simulated origin. The original validated 2022–2025 targets and versioned 2026 canonical targets are joined read-only; January 2027 calendar dates are known ahead for future feature compatibility, without issuing forecasts for them.
+
+## Models, comparisons, and accuracy
+
+Track A uses the frozen Phase 6 selected policy and its saved January 1, 2025 station estimators, with deterministic selected airport/station references resolved at each origin. No 2026 fitting or champion reselection occurs. The frozen Phase 5 benchmark recipe and B0–B3 references are comparison candidates. The B4 monthly Ridge recipe is reconstructed as a distinct saved diagnostic artifact where it is the frozen benchmark; first-of-month midnight issues are rejected because fitting is assumed to complete after midnight. Missing or incompatible model artifacts remain unscored.
+
+Track B is a separate hypothetical January 1, 2026 refit of the previously chosen station configurations using 2022–2025 labels available under each scenario. Its first midnight issue is rejected. The current project has no archived January 2026 source or model capture; the refit cannot be described as an actual model from that date. Row-weighted and target-date-balanced fits use the same eligible training rows. For each `(series_id,target_date)`, balanced raw weight is `1 / count(eligible origin/horizon rows for that label)`, divided by the mean raw weight within the fit family. Both HistGradientBoosting and LightGBM accept these weights directly. Series normalization medians and any fitted estimator state use training data only.
+
+Every generated row runs the Phase 12 preflight in historical-simulation mode. The row records status and reasons. Only `issue_feasible` rows with eligible actuals and finite predictions enter accuracy. WAPE is `100 × sum(abs(actual - prediction)) / sum(actual)`; MAE, RMSE, signed forecast bias, prediction coverage, eligible counts, and rejected counts accompany it. Taxi trips and station entries are aggregated separately. Baseline differences use exact matched forecast keys. Calendar-week resampling, never independent row resampling, supplies descriptive intervals where there are enough blocks. No 2026 outcome tunes the frozen policy.
+
+The Phase 8 corrected U1 interval policy cannot pass the current residual-level and artifact chronology requirements for inherited 2026 intervals. Point forecasts remain evaluable; 2026 intervals are unavailable. A new calibration policy requires its own independent, available residuals and versioned dependency lineage.
+
+## Prospective readiness
+
+A future issuer needs actual source capture timestamps and hashes, a completed timestamped model fit, matching saved preprocessing and feature schema, source-quality checks, optional independently eligible calibration, fail-closed preflight, and immutable forecast records. A dry-run readiness check must issue no predictions. Horizon-7 opportunities begin December 19 for Christmas Day, December 25 for New Year's Eve, and December 26 for January 1, 2027. These dates do not imply readiness.

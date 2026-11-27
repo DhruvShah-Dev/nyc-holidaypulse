@@ -1,0 +1,5 @@
+protocol,source_category,horizon,calendar_week_blocks,wape_ci_low,wape_ci_high
+publication_aware,airport_yellow_taxi,7,39,16.61465005217384,20.93571625227306
+publication_aware,subway_station,7,46,8.233428597351958,9.984592704062337
+recent_data,airport_yellow_taxi,7,39,13.519293611345008,17.244593832923464
+recent_data,subway_station,7,46,7.822412395692303,9.54322332534451

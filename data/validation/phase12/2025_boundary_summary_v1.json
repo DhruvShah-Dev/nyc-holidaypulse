@@ -1,0 +1,61 @@
+{
+  "selected_rows": 40544,
+  "proven_timing_violation_rows": 147,
+  "horizon7_station_violations": 42,
+  "model_fit_after_issue_rows": 147,
+  "training_cutoff_after_issue_rows": 45,
+  "reference_after_issue_rows": 0,
+  "affected_origins": [
+    "2024-12-26",
+    "2024-12-27",
+    "2024-12-28",
+    "2024-12-29",
+    "2024-12-30",
+    "2024-12-31"
+  ],
+  "affected_series": [
+    "mta_225",
+    "mta_607",
+    "mta_610",
+    "mta_611"
+  ],
+  "affected_protocols": [
+    "publication_aware",
+    "recent_data"
+  ],
+  "metrics": [
+    {
+      "protocol": "publication_aware",
+      "source_category": "airport_yellow_taxi",
+      "rows": 10136,
+      "proven_timing_violations": 0,
+      "wape_all": 0.086443700788261,
+      "wape_without_proven_violations": 0.086443700788261
+    },
+    {
+      "protocol": "publication_aware",
+      "source_category": "subway_station",
+      "rows": 10136,
+      "proven_timing_violations": 84,
+      "wape_all": 0.06431582139082523,
+      "wape_without_proven_violations": 0.06348731863043151
+    },
+    {
+      "protocol": "recent_data",
+      "source_category": "airport_yellow_taxi",
+      "rows": 10136,
+      "proven_timing_violations": 0,
+      "wape_all": 0.10010332040862693,
+      "wape_without_proven_violations": 0.10010332040862693
+    },
+    {
+      "protocol": "recent_data",
+      "source_category": "subway_station",
+      "rows": 10136,
+      "proven_timing_violations": 63,
+      "wape_all": 0.0671431875356402,
+      "wape_without_proven_violations": 0.0664477119990696
+    }
+  ],
+  "limitation": "Rows without a proven violation still lack complete historic source and artifact creation provenance."
+}

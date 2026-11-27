@@ -1,0 +1,12 @@
+{
+  "as_of_issue_date_ny": "2026-11-27",
+  "protocol_a": {
+    "TLC_YELLOW": 1092,
+    "MTA_SUBWAY": 1279
+  },
+  "protocol_b": {
+    "TLC_YELLOW": 724,
+    "MTA_SUBWAY": 1203
+  },
+  "scope": "label availability under scenario assumptions; not actual historical capture or forecast feasibility"
+}

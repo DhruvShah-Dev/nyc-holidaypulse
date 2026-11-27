@@ -1,0 +1,418 @@
+{
+  "passed": 80,
+  "failed": [],
+  "checks": [
+    {
+      "name": "MTA current maximum from observed timestamp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact approved TLC inventory",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "TLC checksum and footer 2026-01",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "immutable TLC path 2026-01",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "TLC snapshot identity 2026-01",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "TLC checksum and footer 2026-02",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "immutable TLC path 2026-02",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "TLC snapshot identity 2026-02",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "TLC checksum and footer 2026-03",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "immutable TLC path 2026-03",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "TLC snapshot identity 2026-03",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "TLC checksum and footer 2026-04",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "immutable TLC path 2026-04",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "TLC snapshot identity 2026-04",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "TLC checksum and footer 2026-05",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "immutable TLC path 2026-05",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "TLC snapshot identity 2026-05",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "TLC checksum and footer 2026-06",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "immutable TLC path 2026-06",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "TLC snapshot identity 2026-06",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "TLC checksum and footer 2026-07",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "immutable TLC path 2026-07",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "TLC snapshot identity 2026-07",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "TLC checksum and footer 2026-08",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "immutable TLC path 2026-08",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "TLC snapshot identity 2026-08",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "TLC checksum and footer 2026-09",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "immutable TLC path 2026-09",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "TLC snapshot identity 2026-09",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MTA complete page count 2026-01",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MTA snapshot identity 2026-01",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MTA checksum 2026-01/0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MTA complete page count 2026-02",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MTA snapshot identity 2026-02",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MTA checksum 2026-02/0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MTA complete page count 2026-03",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MTA snapshot identity 2026-03",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MTA checksum 2026-03/0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MTA complete page count 2026-04",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MTA snapshot identity 2026-04",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MTA checksum 2026-04/0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MTA complete page count 2026-05",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MTA snapshot identity 2026-05",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MTA checksum 2026-05/0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MTA complete page count 2026-06",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MTA snapshot identity 2026-06",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MTA checksum 2026-06/0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MTA complete page count 2026-07",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MTA snapshot identity 2026-07",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MTA checksum 2026-07/0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MTA complete page count 2026-08",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MTA snapshot identity 2026-08",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MTA checksum 2026-08/0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MTA complete page count 2026-09",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MTA snapshot identity 2026-09",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MTA checksum 2026-09/0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MTA complete page count 2026-10",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MTA snapshot identity 2026-10",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MTA checksum 2026-10/0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MTA complete page count 2026-11",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MTA snapshot identity 2026-11",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MTA checksum 2026-11/0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "taxi zone mapping",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "taxi lineage reconciliation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "January boundary requires December 2025",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "October is not complete",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "taxi expected calendar",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "station IDs and day uniqueness",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "station DST expected hours",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fall DST unresolved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "missing hours not zero-filled",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no duplicate source keys certified",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no transfer double count",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "independent MTA API daily reconciliation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Thanksgiving actual unavailable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "canonical keys unique",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "eight stable series",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unit and source aligned",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "eligible labels have value and quality",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "frozen historical hashes",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "rows": {
+    "tlc": 1096,
+    "mta": 1292,
+    "canonical": 2388,
+    "lineage": 1105
+  },
+  "canonical_quality": {
+    "TLC_YELLOW:pass": 1092,
+    "TLC_YELLOW:review": 4,
+    "MTA_SUBWAY:pass": 1279,
+    "MTA_SUBWAY:review": 13
+  }
+}

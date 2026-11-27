@@ -1,0 +1,17 @@
+source,series_id,coverage_status,label_eligible,days
+MTA,mta_225,observed_full_hours,True,314
+MTA,mta_225,partial,False,9
+MTA,mta_607,observed_full_hours,True,322
+MTA,mta_607,partial,False,1
+MTA,mta_610,observed_full_hours,True,321
+MTA,mta_610,partial,False,2
+MTA,mta_611,observed_full_hours,True,322
+MTA,mta_611,partial,False,1
+TLC,jfk_dropoff,complete_required_files,True,273
+TLC,jfk_dropoff,partial,False,1
+TLC,jfk_pickup,complete_required_files,True,273
+TLC,jfk_pickup,partial,False,1
+TLC,lga_dropoff,complete_required_files,True,273
+TLC,lga_dropoff,partial,False,1
+TLC,lga_pickup,complete_required_files,True,273
+TLC,lga_pickup,partial,False,1

@@ -1,0 +1,29 @@
+{
+  "policy_sha256": "3b8074bfe12c8120806f0ece24e9bed765c02a831614c93bb886e145cc011ab2",
+  "training_reconstruction": {
+    "recent_data": {
+      "rows": 30604,
+      "max_target": "2024-12-31",
+      "max_available": "2025-01-01",
+      "sha256": "6a26be7756b784c8c072768dafdf507868e2e50b4c9ac653c0dc0ce7916d2a1b"
+    },
+    "publication_aware": {
+      "rows": 29848,
+      "max_target": "2024-12-04",
+      "max_available": "2025-01-01",
+      "sha256": "87b500c60379e6646febdc6aa34e70f800de261fe14d00086b0df34f10763b9f"
+    }
+  },
+  "row_counts": {
+    "scored": 149030,
+    "label_ineligible": 12110,
+    "preflight_rejected": 76,
+    "prediction_unavailable": 64
+  },
+  "preflight_status_counts": {
+    "issue_feasible": 161203,
+    "issue_infeasible": 77
+  },
+  "interval_status": "unavailable: Phase 8 v2 residual and model artifact chronology not certified for 2026 simulation",
+  "track_b_status": "separate hypothetical January 1 2026 refit; see refit_model_metadata.json; not an archived January model"
+}

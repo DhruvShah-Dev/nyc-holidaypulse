@@ -1,0 +1,9 @@
+# Forecast issue preflight v12.1
+
+Call `preflight` before generating or writing a forecast. Inputs are an aware issue instant, target series, horizons, protocol, source/model/preprocessing/feature manifests, optional calibration manifest, target dates, and mode. The result has `status`, machine-readable `reasons`, UTC and New York issue instants. Statuses are `issue_feasible`, `issue_infeasible`, `provenance_unverified`, and `missing_required_artifact`. An explicit violation takes precedence over incomplete evidence.
+
+The New York civil issue date anchors horizons 1–7: horizon 1 targets the issue date; horizon 7 targets issue date plus six calendar days. The gate rejects non-midnight local issue times. Dates are computed locally across DST. A naive timestamp raises `ManifestError`.
+
+Historical simulation accepts an explicit assumed source-availability date and nominal fitting date, but still checks model fit date, training-label cutoff, source availability, features, schema and dependencies. Prospective mode requires actual UTC creation and availability instants for every dependency, actual fit completion for fitted artifacts, and a prospective provenance marker. A historical-mode result or legacy historical artifact cannot be relabeled as prospective issuance. The gate is fail-closed: missing dependencies or unknown provenance cannot return `issue_feasible`.
+
+Intervals require an issue-available calibration artifact. Its residuals must have labels available by calibration fit and predictions feasible at their own issues. An interval may be unavailable while a point forecast passes. A downstream issuer must save the preflight result and immutable hashes alongside the forecast output; Phase 12 does not connect this gate to forecast generation because issuance is out of scope.

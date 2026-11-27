@@ -1,0 +1,85 @@
+{
+  "aggregation": "separate airport/station units; sum absolute errors / sum actual for WAPE; one horizon-7 prediction per series/date/protocol for primary; complete horizon grid diagnostic; paired exact forecast keys for comparisons; week-block resampling for uncertainty",
+  "comparators": [
+    "frozen_selected_benchmark",
+    "B0_last_available",
+    "B1_same_weekday",
+    "B2_weekday_median",
+    "B3_prior_year_reference",
+    "B4_calendar_ridge"
+  ],
+  "eligible_target": "canonical label_eligible=true; positive finite observed_demand; complete source-specific coverage; scored only after captured November 27 evidence; no missing-hour, ambiguous DST, or TLC October keys",
+  "exclusion": "predeclared missing/partial/ambiguous label, absent prediction, preflight non-feasible, source reference unavailable; never error-based",
+  "experiment_label": "2026 out-of-time historical simulation using currently captured source vintages and explicit availability assumptions.",
+  "frozen_inputs_sha256": {
+    "baseline_policy": "f9fdb1f56ecbb272ab4b67b89cd01161f913a4969d93c57f84448906e965979d",
+    "canonical_2026_targets": "9c4fa78e244db82869a89e5f791b143eb048d0bd041e8a882548e2a9a9bc92fc",
+    "champion_policy": "4a8db2dac3b5c7dbdb2fee32958a3989e1cfc6ce9d9ab1751bbfba29b08b3953",
+    "feature_availability_policy": "27de83be527a7cf9b4083d374c5522f190b6b5b28143c89897e42e458958a786",
+    "model_artifacts": {
+      "publication_aware_station_M2_hist_gradient_boosting_pooled_A4_c0.joblib": "79f97e7a22ef78792d33c9dcf351df253b912c703395433bb381dabe2795a4f2",
+      "publication_aware_station_M3_lightgbm_pooled_A4_c0.joblib": "6abf7416abd7a924229783850670ae69dbbf58f99248a853ae5384b12d9ae29f",
+      "publication_aware_station_M3_lightgbm_pooled_A4_c1.joblib": "077ca9c38abf97c496853f769dd8fac2be4fee261886d362c5cbf54218f96686",
+      "recent_data_station_M2_hist_gradient_boosting_pooled_A4_c0.joblib": "d8bf9adc97809a01b865c69668a242ea454b22c075fcd4b14a3cd680f600e05f",
+      "recent_data_station_M2_hist_gradient_boosting_pooled_A4_c1.joblib": "63bcf90e74ee56a1cc63e004080d5c9faeccadeff5f750edaef8a4324930c009"
+    }
+  },
+  "horizons": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "intervals": "only inherited Phase 8 v2 U1 if artifact and residual lineage compatible and preflight feasible; otherwise unavailable",
+  "issue_feasibility": "call Phase 12 preflight on each row in historical_simulation mode; only issue_feasible rows enter headline accuracy; physically captured source date retained separately from assumed publication date",
+  "metrics": [
+    "WAPE",
+    "MAE",
+    "RMSE",
+    "bias",
+    "prediction_coverage",
+    "eligible_n",
+    "preflight_rejected_n"
+  ],
+  "model_fit_dates": {
+    "track_a": "2025-01-01",
+    "track_b": "2026-01-01 hypothetical"
+  },
+  "origin": "00:00 America/New_York; target = origin civil date + horizon - 1; origin >= 2026-01-01 and target <= 2026-11-19",
+  "period": {
+    "airport": [
+      "2026-01-01",
+      "2026-09-30"
+    ],
+    "station": [
+      "2026-01-01",
+      "2026-11-19"
+    ]
+  },
+  "planning_date_ny": "2026-11-27",
+  "primary_horizon": 7,
+  "protocols": {
+    "publication_aware": "TLC latest required month end +150 calendar days; MTA D+28; assumed release, current captured vintage",
+    "recent_data": "D+1 assumed complete local observation; hypothetical timely feed"
+  },
+  "series": [
+    "jfk_dropoff",
+    "jfk_pickup",
+    "lga_dropoff",
+    "lga_pickup",
+    "mta_225",
+    "mta_607",
+    "mta_610",
+    "mta_611"
+  ],
+  "track_a": "Phase 6 selected policy, saved January 1 2025 station estimators and deterministic chosen baselines; no retraining or reselection",
+  "track_b": "separate hypothetical January 1 2026 refit with frozen choices, hyperparameters and feature groups; block if reconstruction cannot certify training labels and schema",
+  "training_caps": {
+    "track_a": "2024-12-31",
+    "track_b": "2025-12-31"
+  },
+  "version": "phase13-v1"
+}

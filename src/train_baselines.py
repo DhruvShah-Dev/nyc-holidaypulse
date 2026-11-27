@@ -23,9 +23,9 @@ def design(calendar: pd.DataFrame) -> pd.DataFrame:
     return x[CATEGORICAL + NUMERIC].astype(float)
 
 
-def fit_calendar_ridge(series: pd.DataFrame, protocol: str, fit_date: pd.Timestamp, target_split: str, policy: dict | None = None):
+def fit_calendar_ridge(series: pd.DataFrame, protocol: str, fit_date: pd.Timestamp, target_split: str, policy: dict | None = None, training_cap: pd.Timestamp | None = None):
     policy = policy or policy_config()
-    cap = pd.Timestamp("2023-12-31") if target_split == "validation" else pd.Timestamp("2024-12-31")
+    cap = training_cap if training_cap is not None else (pd.Timestamp("2023-12-31") if target_split == "validation" else pd.Timestamp("2024-12-31"))
     rows = series.copy()
     rows["available_on"] = rows.apply(available_on,axis=1,args=(protocol,policy))
     rows = rows.loc[(rows.service_date.le(cap)) & (rows.available_on.le(fit_date)) & (rows.coverage_status.ne("partial"))].copy()

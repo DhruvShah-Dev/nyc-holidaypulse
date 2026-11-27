@@ -1,0 +1,19 @@
+# MTA station-day quality contract, proposal v2026.1
+
+The current [`download_mta.py`](../src/download_mta.py) requests server-side `sum(ridership)` and `count(*)` for four IDs after `transit_mode='subway'`, by `date_trunc_ymd(transit_timestamp)`. It persists daily totals, not the hourly/fare/payment rows needed to certify hour coverage. Source JSON is preserved for the old monthly aggregates. `transfers` is a subset of `ridership`; never add it. Existing 2022–2025 daily data and semantics remain frozen.
+
+## Row and day rules
+
+Use source row grain `(dataset_id, transit_timestamp, station_complex_id, transit_mode, payment_method, fare_class_category)` as a *candidate* key. Check duplicates before summing. Preserve the source timestamp as reported New York local clock, its civil `service_date`, and the extraction request/response checksum. Match IDs 225, 607, 610, 611, not mutable station names. Version each observed ID-to-name/coordinate mapping and flag unexpected changes. Sum `ridership` once per accepted category row; do not add transfers or mix modes. Compare local and server-side sums using identical predicates.
+
+Required station-day fields: `service_date`, `station_complex_id`, `estimated_entries`, `observed_hour_count`, `expected_hour_count`, `missing_hour_count`, `source_row_count`, `duplicate_candidate_count`, `zero_hour_count`, `station_metadata_version`, `source_dataset_id`, `source_query_id`, `response_sha256`, `retrieved_at_utc`, `quality_status`, `coverage_status`, `label_eligible`, and `source_snapshot_version`. Keep expected-hour identifiers as `(local hour, UTC offset)` or equivalent when offset is available; preserve ambiguity when it is not.
+
+For ordinary local days expect 24 hourly slots; spring DST day has 23 and fall DST day has 25 elapsed hourly slots. A naive local timestamp can show only 24 distinct clock labels on fall day, so `count(distinct transit_timestamp)=24` cannot prove both 01:00 folds were recorded. If the publisher does not expose offsets or distinct fold markers, mark the fall day `dst_ambiguous`, not complete. Compare expected slots using `zoneinfo` in `America/New_York`, not a fixed 24. The November 15–19 sample showed 24 distinct timestamps for every selected station-day, but that is analyst-observed timestamp coverage only.
+
+`coverage_status`: `observed_full_hours`, `missing_hours`, `dst_ambiguous`, `no_rows`, `extract_incomplete`, or `unverified`. `quality_status`: `pass`, `review`, `fail`; `pass` requires complete, paginated extraction, valid categories and measures, no unresolved duplicate keys, stable metadata or approved version, expected hour slots, and successful aggregate reconciliation. This is an **analyst quality class**, not publisher-certified completeness. `label_eligible=true` only for `pass`, or a versioned exception with documented evidence. A zero-ridership hour is `observed_zero` only when an actual source row exists with zero; missing hour means no row; a failed or capped API extract is `extract_incomplete`. No zero fill is permitted.
+
+Record the full SoQL filter, selected columns, order, limit/offset, response hashes, returned row counts and response time. Re-query recent days and compare snapshot hashes/aggregates to detect revisions. Dataset `rowsUpdatedAt` is an update clock, not a station-day completion certificate or first-seen time. A prospective first-seen log per day/snapshot is needed for issue-time use.
+
+## Validation gates
+
+Profile each of the four IDs for every 2026 day; report missing/partial days, hourly gaps, duplicate category keys, invalid/negative/null ridership, metadata changes, and DST ambiguity. Compare 2024, 2025 and 2026 category distributions and station mapping. Verify November 26 only when source maximum reaches that date and its four station-days pass the contract.

@@ -1,0 +1,11 @@
+{
+  "query_url": "https://data.ny.gov/resource/5wq4-mkjj.json?%24select=date_trunc_ymd%28transit_timestamp%29+as+service_date%2Cstation_complex_id%2Csum%28ridership%29+as+entries%2Ccount%28%2A%29+as+source_rows&%24where=transit_timestamp+%3E%3D+%272025-12-30T00%3A00%3A00%27+AND+transit_timestamp+%3C+%272026-11-19T23%3A59%3A59.999%27+AND+transit_mode%3D%27subway%27+AND+station_complex_id+in+%28%27225%27%2C%27607%27%2C%27610%27%2C%27611%27%29&%24group=service_date%2Cstation_complex_id&%24order=service_date%2Cstation_complex_id&%24limit=5000",
+  "response_sha256": "d0d926ff9a9eac6c1f5d89b25efec834bb0de9c6bbfee2b8d70b2946d2bb3d73",
+  "local_path": "data/raw/2026/mta/aggregate_reconciliation/d0d926ff9a9eac6c1f5d89b25efec834bb0de9c6bbfee2b8d70b2946d2bb3d73/daily.json",
+  "retrieved_at_utc": "2026-11-27T20:35:19.160329+00:00",
+  "rows": 1300,
+  "compared": 1300,
+  "mismatch_count": 0,
+  "mismatches": [],
+  "comparison_scope": "2025-12-30 through latest 2026 service date"
+}

@@ -63,8 +63,8 @@ def load_targets() -> pd.DataFrame:
 
 
 @lru_cache(maxsize=1)
-def calendar_features() -> pd.DataFrame:
-    c = build_calendar()
+def calendar_features(end="2025-12-31") -> pd.DataFrame:
+    c = build_calendar(end=end)
     t = c.service_date
     result = pd.DataFrame({"target_date": t})
     result["year"] = c.year.astype("int16")
@@ -144,7 +144,7 @@ def origin_history(series: pd.DataFrame, issue_dates: pd.DatetimeIndex, protocol
     return pd.DataFrame(rows)
 
 
-def weekday_history(series: pd.DataFrame, origins: pd.DataFrame, policy: dict) -> pd.DataFrame:
+def weekday_history(series: pd.DataFrame, origins: pd.DataFrame, policy: dict, calendar: pd.DataFrame | None = None) -> pd.DataFrame:
     """Target-weekday summaries computed from each origin's available prefix."""
     s = series.sort_values("service_date").reset_index(drop=True).copy()
     protocol = origins.protocol.iloc[0]
@@ -154,7 +154,7 @@ def weekday_history(series: pd.DataFrame, origins: pd.DataFrame, policy: dict) -
     values = valid.target_value.to_numpy(dtype=float)
     releases = valid.available_on.to_numpy(dtype="datetime64[ns]")
     weekdays = valid.service_date.dt.dayofweek.to_numpy()
-    holiday_calendar = calendar_features().set_index("target_date")
+    holiday_calendar = (calendar if calendar is not None else calendar_features()).set_index("target_date")
     event_names = []
     event_relatives = []
     for day in valid.service_date:

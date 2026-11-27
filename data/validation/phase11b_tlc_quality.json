@@ -1,0 +1,2103 @@
+{
+  "source_snapshot_version": "v2026-dffc2fda84a06e53175e",
+  "months": [
+    {
+      "total_rows": 4305006,
+      "pickup_min": "2025-11-30T20:48:56",
+      "pickup_max": "2025-12-31T23:59:59",
+      "dropoff_min": "2025-11-30T20:57:48",
+      "dropoff_max": "2026-01-05T13:00:34",
+      "jfk_pickup_matches": 164489,
+      "jfk_dropoff_matches": 38376,
+      "lga_pickup_matches": 111755,
+      "lga_dropoff_matches": 39836,
+      "missing_pickup_zone": 0,
+      "missing_dropoff_zone": 0,
+      "invalid_pickup_zone": 0,
+      "invalid_dropoff_zone": 0,
+      "missing_pickup_time": 0,
+      "missing_dropoff_time": 0,
+      "reversed_time": 2,
+      "zero_duration": 58019,
+      "over_24h": 44,
+      "pickup_outside_partition": 9,
+      "cross_midnight": 48784,
+      "cross_month": 779,
+      "jfk_same_zone": 8692,
+      "lga_same_zone": 2472,
+      "accepted_airport_rows": 340575,
+      "excluded_airport_rows": 8,
+      "airport_outside_partition": 3,
+      "airport_over_24h": 5,
+      "request_source_null": 4305006,
+      "duration_12_to_24h": 1020,
+      "airport_pickup_spring_dst_day": 0,
+      "pickup_nonexistent_spring_2am": 0,
+      "dropoff_nonexistent_spring_2am": 0,
+      "partition": "2025-12",
+      "sha256": "eaba7ff61ebb6453fc6f673fda43d621380307f869b768b124992e8486c785e1",
+      "schema_fingerprint": "2293765a7d867065583ccebe33fca40448ccaea4304ed15d6ed1f199c2f635b7",
+      "candidate_duplicate_extra_rows": 10225
+    },
+    {
+      "total_rows": 3724889,
+      "pickup_min": "2025-12-31T23:57:29",
+      "pickup_max": "2026-02-01T00:45:01",
+      "dropoff_min": "2025-12-31T23:57:32",
+      "dropoff_max": "2026-02-01T23:35:31",
+      "jfk_pickup_matches": 152589,
+      "jfk_dropoff_matches": 26967,
+      "lga_pickup_matches": 85190,
+      "lga_dropoff_matches": 27340,
+      "missing_pickup_zone": 0,
+      "missing_dropoff_zone": 0,
+      "invalid_pickup_zone": 0,
+      "invalid_dropoff_zone": 0,
+      "missing_pickup_time": 0,
+      "missing_dropoff_time": 0,
+      "reversed_time": 1,
+      "zero_duration": 45069,
+      "over_24h": 35,
+      "pickup_outside_partition": 7,
+      "cross_midnight": 35582,
+      "cross_month": 2285,
+      "jfk_same_zone": 7061,
+      "lga_same_zone": 1641,
+      "accepted_airport_rows": 280502,
+      "excluded_airport_rows": 15,
+      "airport_outside_partition": 3,
+      "airport_over_24h": 12,
+      "request_source_null": 3724889,
+      "duration_12_to_24h": 901,
+      "airport_pickup_spring_dst_day": 0,
+      "pickup_nonexistent_spring_2am": 0,
+      "dropoff_nonexistent_spring_2am": 0,
+      "partition": "2026-01",
+      "sha256": "8b3933fe6f0d7b6d8826613c0dd724edc680ff7c49e2bd4c7635c05102728637",
+      "schema_fingerprint": "2293765a7d867065583ccebe33fca40448ccaea4304ed15d6ed1f199c2f635b7",
+      "candidate_duplicate_extra_rows": 8974
+    },
+    {
+      "total_rows": 3399866,
+      "pickup_min": "2026-01-31T23:31:23",
+      "pickup_max": "2026-03-01T00:51:48",
+      "dropoff_min": "2026-01-31T23:36:52",
+      "dropoff_max": "2026-03-01T23:11:29",
+      "jfk_pickup_matches": 124659,
+      "jfk_dropoff_matches": 23768,
+      "lga_pickup_matches": 76503,
+      "lga_dropoff_matches": 25753,
+      "missing_pickup_zone": 0,
+      "missing_dropoff_zone": 0,
+      "invalid_pickup_zone": 0,
+      "invalid_dropoff_zone": 0,
+      "missing_pickup_time": 0,
+      "missing_dropoff_time": 0,
+      "reversed_time": 2,
+      "zero_duration": 40596,
+      "over_24h": 37,
+      "pickup_outside_partition": 16,
+      "cross_midnight": 33287,
+      "cross_month": 2342,
+      "jfk_same_zone": 5720,
+      "lga_same_zone": 1503,
+      "accepted_airport_rows": 241517,
+      "excluded_airport_rows": 10,
+      "airport_outside_partition": 0,
+      "airport_over_24h": 10,
+      "request_source_null": 3399866,
+      "duration_12_to_24h": 741,
+      "airport_pickup_spring_dst_day": 0,
+      "pickup_nonexistent_spring_2am": 0,
+      "dropoff_nonexistent_spring_2am": 0,
+      "partition": "2026-02",
+      "sha256": "5352ca800f29c40a221ed5b0c6392c451fde7fcd236a73651bd5aea74713a26c",
+      "schema_fingerprint": "2293765a7d867065583ccebe33fca40448ccaea4304ed15d6ed1f199c2f635b7",
+      "candidate_duplicate_extra_rows": 5383
+    },
+    {
+      "total_rows": 3952451,
+      "pickup_min": "2008-12-31T23:03:20",
+      "pickup_max": "2026-04-01T00:06:25",
+      "dropoff_min": "2009-01-01T00:07:36",
+      "dropoff_max": "2026-04-02T16:03:47",
+      "jfk_pickup_matches": 153791,
+      "jfk_dropoff_matches": 32143,
+      "lga_pickup_matches": 96067,
+      "lga_dropoff_matches": 35115,
+      "missing_pickup_zone": 0,
+      "missing_dropoff_zone": 0,
+      "invalid_pickup_zone": 0,
+      "invalid_dropoff_zone": 0,
+      "missing_pickup_time": 0,
+      "missing_dropoff_time": 0,
+      "reversed_time": 2,
+      "zero_duration": 49131,
+      "over_24h": 28,
+      "pickup_outside_partition": 19,
+      "cross_midnight": 37873,
+      "cross_month": 856,
+      "jfk_same_zone": 7046,
+      "lga_same_zone": 1891,
+      "accepted_airport_rows": 305336,
+      "excluded_airport_rows": 11,
+      "airport_outside_partition": 0,
+      "airport_over_24h": 11,
+      "request_source_null": 3952451,
+      "duration_12_to_24h": 639,
+      "airport_pickup_spring_dst_day": 12159,
+      "pickup_nonexistent_spring_2am": 0,
+      "dropoff_nonexistent_spring_2am": 2,
+      "partition": "2026-03",
+      "sha256": "d7af794a7ac06cbbb5afb4d1df9e86d84f2e878584de708ff2ffca4bd7d234d9",
+      "schema_fingerprint": "2293765a7d867065583ccebe33fca40448ccaea4304ed15d6ed1f199c2f635b7",
+      "candidate_duplicate_extra_rows": 3638
+    },
+    {
+      "total_rows": 3831240,
+      "pickup_min": "2001-01-01T09:23:58",
+      "pickup_max": "2026-05-01T00:01:28",
+      "dropoff_min": "2001-01-01T16:09:38",
+      "dropoff_max": "2026-05-02T12:06:09",
+      "jfk_pickup_matches": 148684,
+      "jfk_dropoff_matches": 31779,
+      "lga_pickup_matches": 99059,
+      "lga_dropoff_matches": 34749,
+      "missing_pickup_zone": 0,
+      "missing_dropoff_zone": 0,
+      "invalid_pickup_zone": 0,
+      "invalid_dropoff_zone": 0,
+      "missing_pickup_time": 0,
+      "missing_dropoff_time": 0,
+      "reversed_time": 0,
+      "zero_duration": 49511,
+      "over_24h": 21,
+      "pickup_outside_partition": 12,
+      "cross_midnight": 39623,
+      "cross_month": 1428,
+      "jfk_same_zone": 7176,
+      "lga_same_zone": 1730,
+      "accepted_airport_rows": 303004,
+      "excluded_airport_rows": 13,
+      "airport_outside_partition": 3,
+      "airport_over_24h": 10,
+      "request_source_null": 3831240,
+      "duration_12_to_24h": 700,
+      "airport_pickup_spring_dst_day": 0,
+      "pickup_nonexistent_spring_2am": 0,
+      "dropoff_nonexistent_spring_2am": 0,
+      "partition": "2026-04",
+      "sha256": "e03b82d5722a6b21d4fbce011afd8837495202c0b5db77ff0d8d15dd80834ba8",
+      "schema_fingerprint": "2293765a7d867065583ccebe33fca40448ccaea4304ed15d6ed1f199c2f635b7",
+      "candidate_duplicate_extra_rows": 2350
+    },
+    {
+      "total_rows": 4090836,
+      "pickup_min": "2008-12-31T23:05:53",
+      "pickup_max": "2026-06-01T00:20:35",
+      "dropoff_min": "2009-01-01T17:08:07",
+      "dropoff_max": "2026-06-02T12:53:42",
+      "jfk_pickup_matches": 149312,
+      "jfk_dropoff_matches": 36900,
+      "lga_pickup_matches": 106388,
+      "lga_dropoff_matches": 39127,
+      "missing_pickup_zone": 0,
+      "missing_dropoff_zone": 0,
+      "invalid_pickup_zone": 0,
+      "invalid_dropoff_zone": 0,
+      "missing_pickup_time": 0,
+      "missing_dropoff_time": 0,
+      "reversed_time": 0,
+      "zero_duration": 52063,
+      "over_24h": 32,
+      "pickup_outside_partition": 14,
+      "cross_midnight": 46047,
+      "cross_month": 794,
+      "jfk_same_zone": 7889,
+      "lga_same_zone": 2090,
+      "accepted_airport_rows": 319112,
+      "excluded_airport_rows": 17,
+      "airport_outside_partition": 4,
+      "airport_over_24h": 13,
+      "request_source_null": 4090836,
+      "duration_12_to_24h": 774,
+      "airport_pickup_spring_dst_day": 0,
+      "pickup_nonexistent_spring_2am": 0,
+      "dropoff_nonexistent_spring_2am": 0,
+      "partition": "2026-05",
+      "sha256": "9aa5a1609e2bf07d9051b7d530de05b1019e12a560ecb2c59c137c8b3a8b6750",
+      "schema_fingerprint": "2293765a7d867065583ccebe33fca40448ccaea4304ed15d6ed1f199c2f635b7",
+      "candidate_duplicate_extra_rows": 2354
+    },
+    {
+      "total_rows": 3837248,
+      "pickup_min": "2008-12-31T23:03:25",
+      "pickup_max": "2026-06-30T23:59:59",
+      "dropoff_min": "2009-01-01T14:28:05",
+      "dropoff_max": "2026-07-01T22:33:25",
+      "jfk_pickup_matches": 148172,
+      "jfk_dropoff_matches": 34452,
+      "lga_pickup_matches": 100818,
+      "lga_dropoff_matches": 38210,
+      "missing_pickup_zone": 0,
+      "missing_dropoff_zone": 0,
+      "invalid_pickup_zone": 0,
+      "invalid_dropoff_zone": 0,
+      "missing_pickup_time": 0,
+      "missing_dropoff_time": 0,
+      "reversed_time": 1,
+      "zero_duration": 49806,
+      "over_24h": 31,
+      "pickup_outside_partition": 17,
+      "cross_midnight": 48881,
+      "cross_month": 899,
+      "jfk_same_zone": 7367,
+      "lga_same_zone": 2095,
+      "accepted_airport_rows": 308768,
+      "excluded_airport_rows": 11,
+      "airport_outside_partition": 3,
+      "airport_over_24h": 8,
+      "request_source_null": 2824068,
+      "duration_12_to_24h": 717,
+      "airport_pickup_spring_dst_day": 0,
+      "pickup_nonexistent_spring_2am": 0,
+      "dropoff_nonexistent_spring_2am": 0,
+      "partition": "2026-06",
+      "sha256": "f340c62a18885c56176433c9db28e97d0a8a14e6e49869276ad8afb20ebf088b",
+      "schema_fingerprint": "acc35a8f7dfc3429a941ea666a5e88e2d6495cc4aef3b3098a307ef6356d17e6",
+      "candidate_duplicate_extra_rows": 2235,
+      "request_source_values": {
+        "<NULL>": 2824068,
+        "A": 76711,
+        "CC": 664,
+        "EH0004": 8107,
+        "HV0003": 927698
+      },
+      "request_source_airport_values": {
+        "<NULL>": 299462,
+        "A": 8301,
+        "CC": 3,
+        "EH0004": 899,
+        "HV0003": 114
+      }
+    },
+    {
+      "total_rows": 3530109,
+      "pickup_min": "2008-12-30T23:06:00",
+      "pickup_max": "2026-08-05T20:54:00",
+      "dropoff_min": "2008-12-30T23:15:45",
+      "dropoff_max": "2026-08-05T21:04:08",
+      "jfk_pickup_matches": 151817,
+      "jfk_dropoff_matches": 33268,
+      "lga_pickup_matches": 88648,
+      "lga_dropoff_matches": 35507,
+      "missing_pickup_zone": 0,
+      "missing_dropoff_zone": 0,
+      "invalid_pickup_zone": 0,
+      "invalid_dropoff_zone": 0,
+      "missing_pickup_time": 0,
+      "missing_dropoff_time": 0,
+      "reversed_time": 1,
+      "zero_duration": 42315,
+      "over_24h": 37,
+      "pickup_outside_partition": 46,
+      "cross_midnight": 41997,
+      "cross_month": 2140,
+      "jfk_same_zone": 7446,
+      "lga_same_zone": 1911,
+      "accepted_airport_rows": 296102,
+      "excluded_airport_rows": 15,
+      "airport_outside_partition": 5,
+      "airport_over_24h": 10,
+      "request_source_null": 2560692,
+      "duration_12_to_24h": 589,
+      "airport_pickup_spring_dst_day": 0,
+      "pickup_nonexistent_spring_2am": 0,
+      "dropoff_nonexistent_spring_2am": 0,
+      "partition": "2026-07",
+      "sha256": "3260bb629c2f334055f8a566cbb02c15476b15120c45d7ad0aae46fc4bb06612",
+      "schema_fingerprint": "acc35a8f7dfc3429a941ea666a5e88e2d6495cc4aef3b3098a307ef6356d17e6",
+      "candidate_duplicate_extra_rows": 3651,
+      "request_source_values": {
+        "<NULL>": 2560692,
+        "A": 223309,
+        "CC": 642,
+        "EH0004": 6409,
+        "EH0010": 9,
+        "HV0003": 739048
+      },
+      "request_source_airport_values": {
+        "<NULL>": 284237,
+        "A": 11042,
+        "EH0004": 734,
+        "HV0003": 104
+      }
+    },
+    {
+      "total_rows": 3336716,
+      "pickup_min": "2009-01-01T14:39:49",
+      "pickup_max": "2026-08-31T23:59:59",
+      "dropoff_min": "2009-01-01T15:03:32",
+      "dropoff_max": "2026-09-01T20:16:00",
+      "jfk_pickup_matches": 152581,
+      "jfk_dropoff_matches": 32491,
+      "lga_pickup_matches": 87871,
+      "lga_dropoff_matches": 35187,
+      "missing_pickup_zone": 0,
+      "missing_dropoff_zone": 0,
+      "invalid_pickup_zone": 0,
+      "invalid_dropoff_zone": 0,
+      "missing_pickup_time": 0,
+      "missing_dropoff_time": 0,
+      "reversed_time": 3,
+      "zero_duration": 43182,
+      "over_24h": 42,
+      "pickup_outside_partition": 15,
+      "cross_midnight": 39215,
+      "cross_month": 860,
+      "jfk_same_zone": 6873,
+      "lga_same_zone": 1729,
+      "accepted_airport_rows": 296275,
+      "excluded_airport_rows": 13,
+      "airport_outside_partition": 1,
+      "airport_over_24h": 12,
+      "request_source_null": 2415867,
+      "duration_12_to_24h": 477,
+      "airport_pickup_spring_dst_day": 0,
+      "pickup_nonexistent_spring_2am": 0,
+      "dropoff_nonexistent_spring_2am": 0,
+      "partition": "2026-08",
+      "sha256": "6683a025443afcbb28ac4f238fcbb6334767dc69fab4a16b1eb16a78dcd013cd",
+      "schema_fingerprint": "acc35a8f7dfc3429a941ea666a5e88e2d6495cc4aef3b3098a307ef6356d17e6",
+      "candidate_duplicate_extra_rows": 4264,
+      "request_source_values": {
+        "<NULL>": 2415867,
+        "A": 103753,
+        "CC": 573,
+        "EH0004": 6253,
+        "EH0010": 263,
+        "HV0003": 628774,
+        "HV0005": 181233
+      },
+      "request_source_airport_values": {
+        "<NULL>": 282002,
+        "A": 8405,
+        "CC": 2,
+        "EH0004": 619,
+        "HV0003": 82,
+        "HV0005": 5178
+      }
+    },
+    {
+      "total_rows": 3876044,
+      "pickup_min": "2009-01-01T09:32:44",
+      "pickup_max": "2026-10-07T07:40:40",
+      "dropoff_min": "2009-01-01T10:22:44",
+      "dropoff_max": "2026-10-07T07:59:16",
+      "jfk_pickup_matches": 151619,
+      "jfk_dropoff_matches": 34566,
+      "lga_pickup_matches": 100040,
+      "lga_dropoff_matches": 40189,
+      "missing_pickup_zone": 0,
+      "missing_dropoff_zone": 0,
+      "invalid_pickup_zone": 0,
+      "invalid_dropoff_zone": 0,
+      "missing_pickup_time": 0,
+      "missing_dropoff_time": 0,
+      "reversed_time": 0,
+      "zero_duration": 48202,
+      "over_24h": 18,
+      "pickup_outside_partition": 22,
+      "cross_midnight": 50189,
+      "cross_month": 1458,
+      "jfk_same_zone": 6488,
+      "lga_same_zone": 1674,
+      "accepted_airport_rows": 315486,
+      "excluded_airport_rows": 14,
+      "airport_outside_partition": 2,
+      "airport_over_24h": 12,
+      "request_source_null": 2685952,
+      "duration_12_to_24h": 459,
+      "airport_pickup_spring_dst_day": 0,
+      "pickup_nonexistent_spring_2am": 0,
+      "dropoff_nonexistent_spring_2am": 0,
+      "partition": "2026-09",
+      "sha256": "32d8d883e3fb9c0d681f4d47b205afe0fcb2a4830739673b4dd3bafbac9b0086",
+      "schema_fingerprint": "acc35a8f7dfc3429a941ea666a5e88e2d6495cc4aef3b3098a307ef6356d17e6",
+      "candidate_duplicate_extra_rows": 4181,
+      "request_source_values": {
+        "<NULL>": 2685952,
+        "A": 63426,
+        "CC": 580,
+        "EH0004": 8733,
+        "EH0010": 309,
+        "HV0003": 709010,
+        "HV0005": 408034
+      },
+      "request_source_airport_values": {
+        "<NULL>": 296680,
+        "A": 7494,
+        "CC": 2,
+        "EH0004": 415,
+        "HV0003": 86,
+        "HV0005": 10823
+      }
+    }
+  ],
+  "sensitivity": [
+    {
+      "partition": "2025-12",
+      "direction": "pickup",
+      "airport": "jfk",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 164489,
+      "accepted_airport_directional_rows": 164485,
+      "excluded_airport_directional_rows": 4,
+      "candidate_near_midnight_rows": 16814,
+      "accepted_near_midnight_rows": 16812,
+      "excluded_near_midnight_rows": 2
+    },
+    {
+      "partition": "2025-12",
+      "direction": "pickup",
+      "airport": "lga",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 111755,
+      "accepted_airport_directional_rows": 111754,
+      "excluded_airport_directional_rows": 1,
+      "candidate_near_midnight_rows": 10952,
+      "accepted_near_midnight_rows": 10951,
+      "excluded_near_midnight_rows": 1
+    },
+    {
+      "partition": "2025-12",
+      "direction": "pickup",
+      "scenario": "primary",
+      "accepted_airport_directional_rows": 276239,
+      "accepted_near_midnight_rows": 27763
+    },
+    {
+      "partition": "2025-12",
+      "direction": "pickup",
+      "scenario": "include_out_of_partition",
+      "accepted_airport_directional_rows": 276242,
+      "accepted_near_midnight_rows": 27766
+    },
+    {
+      "partition": "2025-12",
+      "direction": "pickup",
+      "scenario": "duration_48h",
+      "accepted_airport_directional_rows": 276241,
+      "accepted_near_midnight_rows": 27763
+    },
+    {
+      "partition": "2025-12",
+      "direction": "dropoff",
+      "airport": "jfk",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 38376,
+      "accepted_airport_directional_rows": 38374,
+      "excluded_airport_directional_rows": 2,
+      "candidate_near_midnight_rows": 775,
+      "accepted_near_midnight_rows": 775,
+      "excluded_near_midnight_rows": 0
+    },
+    {
+      "partition": "2025-12",
+      "direction": "dropoff",
+      "airport": "lga",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 39836,
+      "accepted_airport_directional_rows": 39835,
+      "excluded_airport_directional_rows": 1,
+      "candidate_near_midnight_rows": 269,
+      "accepted_near_midnight_rows": 269,
+      "excluded_near_midnight_rows": 0
+    },
+    {
+      "partition": "2025-12",
+      "direction": "dropoff",
+      "scenario": "primary",
+      "accepted_airport_directional_rows": 78209,
+      "accepted_near_midnight_rows": 1044
+    },
+    {
+      "partition": "2025-12",
+      "direction": "dropoff",
+      "scenario": "include_out_of_partition",
+      "accepted_airport_directional_rows": 78209,
+      "accepted_near_midnight_rows": 1044
+    },
+    {
+      "partition": "2025-12",
+      "direction": "dropoff",
+      "scenario": "duration_48h",
+      "accepted_airport_directional_rows": 78211,
+      "accepted_near_midnight_rows": 1044
+    },
+    {
+      "partition": "2026-01",
+      "direction": "pickup",
+      "airport": "jfk",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 152589,
+      "accepted_airport_directional_rows": 152579,
+      "excluded_airport_directional_rows": 10,
+      "candidate_near_midnight_rows": 15739,
+      "accepted_near_midnight_rows": 15734,
+      "excluded_near_midnight_rows": 5
+    },
+    {
+      "partition": "2026-01",
+      "direction": "pickup",
+      "airport": "lga",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 85190,
+      "accepted_airport_directional_rows": 85188,
+      "excluded_airport_directional_rows": 2,
+      "candidate_near_midnight_rows": 8284,
+      "accepted_near_midnight_rows": 8284,
+      "excluded_near_midnight_rows": 0
+    },
+    {
+      "partition": "2026-01",
+      "direction": "pickup",
+      "scenario": "primary",
+      "accepted_airport_directional_rows": 237767,
+      "accepted_near_midnight_rows": 24018
+    },
+    {
+      "partition": "2026-01",
+      "direction": "pickup",
+      "scenario": "include_out_of_partition",
+      "accepted_airport_directional_rows": 237770,
+      "accepted_near_midnight_rows": 24021
+    },
+    {
+      "partition": "2026-01",
+      "direction": "pickup",
+      "scenario": "duration_48h",
+      "accepted_airport_directional_rows": 237772,
+      "accepted_near_midnight_rows": 24019
+    },
+    {
+      "partition": "2026-01",
+      "direction": "dropoff",
+      "airport": "jfk",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 26967,
+      "accepted_airport_directional_rows": 26964,
+      "excluded_airport_directional_rows": 3,
+      "candidate_near_midnight_rows": 581,
+      "accepted_near_midnight_rows": 581,
+      "excluded_near_midnight_rows": 0
+    },
+    {
+      "partition": "2026-01",
+      "direction": "dropoff",
+      "airport": "lga",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 27340,
+      "accepted_airport_directional_rows": 27339,
+      "excluded_airport_directional_rows": 1,
+      "candidate_near_midnight_rows": 205,
+      "accepted_near_midnight_rows": 205,
+      "excluded_near_midnight_rows": 0
+    },
+    {
+      "partition": "2026-01",
+      "direction": "dropoff",
+      "scenario": "primary",
+      "accepted_airport_directional_rows": 54303,
+      "accepted_near_midnight_rows": 786
+    },
+    {
+      "partition": "2026-01",
+      "direction": "dropoff",
+      "scenario": "include_out_of_partition",
+      "accepted_airport_directional_rows": 54303,
+      "accepted_near_midnight_rows": 786
+    },
+    {
+      "partition": "2026-01",
+      "direction": "dropoff",
+      "scenario": "duration_48h",
+      "accepted_airport_directional_rows": 54305,
+      "accepted_near_midnight_rows": 786
+    },
+    {
+      "partition": "2026-02",
+      "direction": "pickup",
+      "airport": "jfk",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 124659,
+      "accepted_airport_directional_rows": 124653,
+      "excluded_airport_directional_rows": 6,
+      "candidate_near_midnight_rows": 11968,
+      "accepted_near_midnight_rows": 11967,
+      "excluded_near_midnight_rows": 1
+    },
+    {
+      "partition": "2026-02",
+      "direction": "pickup",
+      "airport": "lga",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 76503,
+      "accepted_airport_directional_rows": 76503,
+      "excluded_airport_directional_rows": 0,
+      "candidate_near_midnight_rows": 7618,
+      "accepted_near_midnight_rows": 7618,
+      "excluded_near_midnight_rows": 0
+    },
+    {
+      "partition": "2026-02",
+      "direction": "pickup",
+      "scenario": "primary",
+      "accepted_airport_directional_rows": 201156,
+      "accepted_near_midnight_rows": 19585
+    },
+    {
+      "partition": "2026-02",
+      "direction": "pickup",
+      "scenario": "include_out_of_partition",
+      "accepted_airport_directional_rows": 201156,
+      "accepted_near_midnight_rows": 19585
+    },
+    {
+      "partition": "2026-02",
+      "direction": "pickup",
+      "scenario": "duration_48h",
+      "accepted_airport_directional_rows": 201160,
+      "accepted_near_midnight_rows": 19585
+    },
+    {
+      "partition": "2026-02",
+      "direction": "dropoff",
+      "airport": "jfk",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 23768,
+      "accepted_airport_directional_rows": 23764,
+      "excluded_airport_directional_rows": 4,
+      "candidate_near_midnight_rows": 525,
+      "accepted_near_midnight_rows": 525,
+      "excluded_near_midnight_rows": 0
+    },
+    {
+      "partition": "2026-02",
+      "direction": "dropoff",
+      "airport": "lga",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 25753,
+      "accepted_airport_directional_rows": 25752,
+      "excluded_airport_directional_rows": 1,
+      "candidate_near_midnight_rows": 198,
+      "accepted_near_midnight_rows": 198,
+      "excluded_near_midnight_rows": 0
+    },
+    {
+      "partition": "2026-02",
+      "direction": "dropoff",
+      "scenario": "primary",
+      "accepted_airport_directional_rows": 49516,
+      "accepted_near_midnight_rows": 723
+    },
+    {
+      "partition": "2026-02",
+      "direction": "dropoff",
+      "scenario": "include_out_of_partition",
+      "accepted_airport_directional_rows": 49516,
+      "accepted_near_midnight_rows": 723
+    },
+    {
+      "partition": "2026-02",
+      "direction": "dropoff",
+      "scenario": "duration_48h",
+      "accepted_airport_directional_rows": 49520,
+      "accepted_near_midnight_rows": 723
+    },
+    {
+      "partition": "2026-03",
+      "direction": "pickup",
+      "airport": "jfk",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 153791,
+      "accepted_airport_directional_rows": 153782,
+      "excluded_airport_directional_rows": 9,
+      "candidate_near_midnight_rows": 16931,
+      "accepted_near_midnight_rows": 16931,
+      "excluded_near_midnight_rows": 0
+    },
+    {
+      "partition": "2026-03",
+      "direction": "pickup",
+      "airport": "lga",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 96067,
+      "accepted_airport_directional_rows": 96066,
+      "excluded_airport_directional_rows": 1,
+      "candidate_near_midnight_rows": 9867,
+      "accepted_near_midnight_rows": 9866,
+      "excluded_near_midnight_rows": 1
+    },
+    {
+      "partition": "2026-03",
+      "direction": "pickup",
+      "scenario": "primary",
+      "accepted_airport_directional_rows": 249848,
+      "accepted_near_midnight_rows": 26797
+    },
+    {
+      "partition": "2026-03",
+      "direction": "pickup",
+      "scenario": "include_out_of_partition",
+      "accepted_airport_directional_rows": 249848,
+      "accepted_near_midnight_rows": 26797
+    },
+    {
+      "partition": "2026-03",
+      "direction": "pickup",
+      "scenario": "duration_48h",
+      "accepted_airport_directional_rows": 249853,
+      "accepted_near_midnight_rows": 26797
+    },
+    {
+      "partition": "2026-03",
+      "direction": "dropoff",
+      "airport": "jfk",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 32143,
+      "accepted_airport_directional_rows": 32142,
+      "excluded_airport_directional_rows": 1,
+      "candidate_near_midnight_rows": 743,
+      "accepted_near_midnight_rows": 743,
+      "excluded_near_midnight_rows": 0
+    },
+    {
+      "partition": "2026-03",
+      "direction": "dropoff",
+      "airport": "lga",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 35115,
+      "accepted_airport_directional_rows": 35114,
+      "excluded_airport_directional_rows": 1,
+      "candidate_near_midnight_rows": 260,
+      "accepted_near_midnight_rows": 260,
+      "excluded_near_midnight_rows": 0
+    },
+    {
+      "partition": "2026-03",
+      "direction": "dropoff",
+      "scenario": "primary",
+      "accepted_airport_directional_rows": 67256,
+      "accepted_near_midnight_rows": 1003
+    },
+    {
+      "partition": "2026-03",
+      "direction": "dropoff",
+      "scenario": "include_out_of_partition",
+      "accepted_airport_directional_rows": 67256,
+      "accepted_near_midnight_rows": 1003
+    },
+    {
+      "partition": "2026-03",
+      "direction": "dropoff",
+      "scenario": "duration_48h",
+      "accepted_airport_directional_rows": 67258,
+      "accepted_near_midnight_rows": 1003
+    },
+    {
+      "partition": "2026-04",
+      "direction": "pickup",
+      "airport": "jfk",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 148684,
+      "accepted_airport_directional_rows": 148675,
+      "excluded_airport_directional_rows": 9,
+      "candidate_near_midnight_rows": 15376,
+      "accepted_near_midnight_rows": 15374,
+      "excluded_near_midnight_rows": 2
+    },
+    {
+      "partition": "2026-04",
+      "direction": "pickup",
+      "airport": "lga",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 99059,
+      "accepted_airport_directional_rows": 99056,
+      "excluded_airport_directional_rows": 3,
+      "candidate_near_midnight_rows": 10245,
+      "accepted_near_midnight_rows": 10244,
+      "excluded_near_midnight_rows": 1
+    },
+    {
+      "partition": "2026-04",
+      "direction": "pickup",
+      "scenario": "primary",
+      "accepted_airport_directional_rows": 247731,
+      "accepted_near_midnight_rows": 25618
+    },
+    {
+      "partition": "2026-04",
+      "direction": "pickup",
+      "scenario": "include_out_of_partition",
+      "accepted_airport_directional_rows": 247734,
+      "accepted_near_midnight_rows": 25620
+    },
+    {
+      "partition": "2026-04",
+      "direction": "pickup",
+      "scenario": "duration_48h",
+      "accepted_airport_directional_rows": 247739,
+      "accepted_near_midnight_rows": 25619
+    },
+    {
+      "partition": "2026-04",
+      "direction": "dropoff",
+      "airport": "jfk",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 31779,
+      "accepted_airport_directional_rows": 31775,
+      "excluded_airport_directional_rows": 4,
+      "candidate_near_midnight_rows": 743,
+      "accepted_near_midnight_rows": 743,
+      "excluded_near_midnight_rows": 0
+    },
+    {
+      "partition": "2026-04",
+      "direction": "dropoff",
+      "airport": "lga",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 34749,
+      "accepted_airport_directional_rows": 34748,
+      "excluded_airport_directional_rows": 1,
+      "candidate_near_midnight_rows": 177,
+      "accepted_near_midnight_rows": 177,
+      "excluded_near_midnight_rows": 0
+    },
+    {
+      "partition": "2026-04",
+      "direction": "dropoff",
+      "scenario": "primary",
+      "accepted_airport_directional_rows": 66523,
+      "accepted_near_midnight_rows": 920
+    },
+    {
+      "partition": "2026-04",
+      "direction": "dropoff",
+      "scenario": "include_out_of_partition",
+      "accepted_airport_directional_rows": 66523,
+      "accepted_near_midnight_rows": 920
+    },
+    {
+      "partition": "2026-04",
+      "direction": "dropoff",
+      "scenario": "duration_48h",
+      "accepted_airport_directional_rows": 66526,
+      "accepted_near_midnight_rows": 920
+    },
+    {
+      "partition": "2026-05",
+      "direction": "pickup",
+      "airport": "jfk",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 149312,
+      "accepted_airport_directional_rows": 149301,
+      "excluded_airport_directional_rows": 11,
+      "candidate_near_midnight_rows": 15639,
+      "accepted_near_midnight_rows": 15638,
+      "excluded_near_midnight_rows": 1
+    },
+    {
+      "partition": "2026-05",
+      "direction": "pickup",
+      "airport": "lga",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 106388,
+      "accepted_airport_directional_rows": 106385,
+      "excluded_airport_directional_rows": 3,
+      "candidate_near_midnight_rows": 10262,
+      "accepted_near_midnight_rows": 10260,
+      "excluded_near_midnight_rows": 2
+    },
+    {
+      "partition": "2026-05",
+      "direction": "pickup",
+      "scenario": "primary",
+      "accepted_airport_directional_rows": 255686,
+      "accepted_near_midnight_rows": 25898
+    },
+    {
+      "partition": "2026-05",
+      "direction": "pickup",
+      "scenario": "include_out_of_partition",
+      "accepted_airport_directional_rows": 255690,
+      "accepted_near_midnight_rows": 25901
+    },
+    {
+      "partition": "2026-05",
+      "direction": "pickup",
+      "scenario": "duration_48h",
+      "accepted_airport_directional_rows": 255695,
+      "accepted_near_midnight_rows": 25898
+    },
+    {
+      "partition": "2026-05",
+      "direction": "dropoff",
+      "airport": "jfk",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 36900,
+      "accepted_airport_directional_rows": 36898,
+      "excluded_airport_directional_rows": 2,
+      "candidate_near_midnight_rows": 878,
+      "accepted_near_midnight_rows": 878,
+      "excluded_near_midnight_rows": 0
+    },
+    {
+      "partition": "2026-05",
+      "direction": "dropoff",
+      "airport": "lga",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 39127,
+      "accepted_airport_directional_rows": 39124,
+      "excluded_airport_directional_rows": 3,
+      "candidate_near_midnight_rows": 217,
+      "accepted_near_midnight_rows": 217,
+      "excluded_near_midnight_rows": 0
+    },
+    {
+      "partition": "2026-05",
+      "direction": "dropoff",
+      "scenario": "primary",
+      "accepted_airport_directional_rows": 76022,
+      "accepted_near_midnight_rows": 1095
+    },
+    {
+      "partition": "2026-05",
+      "direction": "dropoff",
+      "scenario": "include_out_of_partition",
+      "accepted_airport_directional_rows": 76022,
+      "accepted_near_midnight_rows": 1095
+    },
+    {
+      "partition": "2026-05",
+      "direction": "dropoff",
+      "scenario": "duration_48h",
+      "accepted_airport_directional_rows": 76024,
+      "accepted_near_midnight_rows": 1095
+    },
+    {
+      "partition": "2026-06",
+      "direction": "pickup",
+      "airport": "jfk",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 148172,
+      "accepted_airport_directional_rows": 148163,
+      "excluded_airport_directional_rows": 9,
+      "candidate_near_midnight_rows": 15634,
+      "accepted_near_midnight_rows": 15634,
+      "excluded_near_midnight_rows": 0
+    },
+    {
+      "partition": "2026-06",
+      "direction": "pickup",
+      "airport": "lga",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 100818,
+      "accepted_airport_directional_rows": 100818,
+      "excluded_airport_directional_rows": 0,
+      "candidate_near_midnight_rows": 9890,
+      "accepted_near_midnight_rows": 9890,
+      "excluded_near_midnight_rows": 0
+    },
+    {
+      "partition": "2026-06",
+      "direction": "pickup",
+      "scenario": "primary",
+      "accepted_airport_directional_rows": 248981,
+      "accepted_near_midnight_rows": 25524
+    },
+    {
+      "partition": "2026-06",
+      "direction": "pickup",
+      "scenario": "include_out_of_partition",
+      "accepted_airport_directional_rows": 248984,
+      "accepted_near_midnight_rows": 25524
+    },
+    {
+      "partition": "2026-06",
+      "direction": "pickup",
+      "scenario": "duration_48h",
+      "accepted_airport_directional_rows": 248985,
+      "accepted_near_midnight_rows": 25524
+    },
+    {
+      "partition": "2026-06",
+      "direction": "dropoff",
+      "airport": "jfk",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 34452,
+      "accepted_airport_directional_rows": 34447,
+      "excluded_airport_directional_rows": 5,
+      "candidate_near_midnight_rows": 753,
+      "accepted_near_midnight_rows": 753,
+      "excluded_near_midnight_rows": 0
+    },
+    {
+      "partition": "2026-06",
+      "direction": "dropoff",
+      "airport": "lga",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 38210,
+      "accepted_airport_directional_rows": 38210,
+      "excluded_airport_directional_rows": 0,
+      "candidate_near_midnight_rows": 237,
+      "accepted_near_midnight_rows": 237,
+      "excluded_near_midnight_rows": 0
+    },
+    {
+      "partition": "2026-06",
+      "direction": "dropoff",
+      "scenario": "primary",
+      "accepted_airport_directional_rows": 72657,
+      "accepted_near_midnight_rows": 990
+    },
+    {
+      "partition": "2026-06",
+      "direction": "dropoff",
+      "scenario": "include_out_of_partition",
+      "accepted_airport_directional_rows": 72657,
+      "accepted_near_midnight_rows": 990
+    },
+    {
+      "partition": "2026-06",
+      "direction": "dropoff",
+      "scenario": "duration_48h",
+      "accepted_airport_directional_rows": 72659,
+      "accepted_near_midnight_rows": 990
+    },
+    {
+      "partition": "2026-07",
+      "direction": "pickup",
+      "airport": "jfk",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 151817,
+      "accepted_airport_directional_rows": 151810,
+      "excluded_airport_directional_rows": 7,
+      "candidate_near_midnight_rows": 16847,
+      "accepted_near_midnight_rows": 16845,
+      "excluded_near_midnight_rows": 2
+    },
+    {
+      "partition": "2026-07",
+      "direction": "pickup",
+      "airport": "lga",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 88648,
+      "accepted_airport_directional_rows": 88644,
+      "excluded_airport_directional_rows": 4,
+      "candidate_near_midnight_rows": 9940,
+      "accepted_near_midnight_rows": 9939,
+      "excluded_near_midnight_rows": 1
+    },
+    {
+      "partition": "2026-07",
+      "direction": "pickup",
+      "scenario": "primary",
+      "accepted_airport_directional_rows": 240454,
+      "accepted_near_midnight_rows": 26784
+    },
+    {
+      "partition": "2026-07",
+      "direction": "pickup",
+      "scenario": "include_out_of_partition",
+      "accepted_airport_directional_rows": 240458,
+      "accepted_near_midnight_rows": 26786
+    },
+    {
+      "partition": "2026-07",
+      "direction": "pickup",
+      "scenario": "duration_48h",
+      "accepted_airport_directional_rows": 240459,
+      "accepted_near_midnight_rows": 26785
+    },
+    {
+      "partition": "2026-07",
+      "direction": "dropoff",
+      "airport": "jfk",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 33268,
+      "accepted_airport_directional_rows": 33265,
+      "excluded_airport_directional_rows": 3,
+      "candidate_near_midnight_rows": 822,
+      "accepted_near_midnight_rows": 822,
+      "excluded_near_midnight_rows": 0
+    },
+    {
+      "partition": "2026-07",
+      "direction": "dropoff",
+      "airport": "lga",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 35507,
+      "accepted_airport_directional_rows": 35504,
+      "excluded_airport_directional_rows": 3,
+      "candidate_near_midnight_rows": 262,
+      "accepted_near_midnight_rows": 262,
+      "excluded_near_midnight_rows": 0
+    },
+    {
+      "partition": "2026-07",
+      "direction": "dropoff",
+      "scenario": "primary",
+      "accepted_airport_directional_rows": 68769,
+      "accepted_near_midnight_rows": 1084
+    },
+    {
+      "partition": "2026-07",
+      "direction": "dropoff",
+      "scenario": "include_out_of_partition",
+      "accepted_airport_directional_rows": 68770,
+      "accepted_near_midnight_rows": 1084
+    },
+    {
+      "partition": "2026-07",
+      "direction": "dropoff",
+      "scenario": "duration_48h",
+      "accepted_airport_directional_rows": 68773,
+      "accepted_near_midnight_rows": 1084
+    },
+    {
+      "partition": "2026-08",
+      "direction": "pickup",
+      "airport": "jfk",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 152581,
+      "accepted_airport_directional_rows": 152571,
+      "excluded_airport_directional_rows": 10,
+      "candidate_near_midnight_rows": 16639,
+      "accepted_near_midnight_rows": 16636,
+      "excluded_near_midnight_rows": 3
+    },
+    {
+      "partition": "2026-08",
+      "direction": "pickup",
+      "airport": "lga",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 87871,
+      "accepted_airport_directional_rows": 87869,
+      "excluded_airport_directional_rows": 2,
+      "candidate_near_midnight_rows": 9804,
+      "accepted_near_midnight_rows": 9803,
+      "excluded_near_midnight_rows": 1
+    },
+    {
+      "partition": "2026-08",
+      "direction": "pickup",
+      "scenario": "primary",
+      "accepted_airport_directional_rows": 240440,
+      "accepted_near_midnight_rows": 26439
+    },
+    {
+      "partition": "2026-08",
+      "direction": "pickup",
+      "scenario": "include_out_of_partition",
+      "accepted_airport_directional_rows": 240441,
+      "accepted_near_midnight_rows": 26440
+    },
+    {
+      "partition": "2026-08",
+      "direction": "pickup",
+      "scenario": "duration_48h",
+      "accepted_airport_directional_rows": 240448,
+      "accepted_near_midnight_rows": 26442
+    },
+    {
+      "partition": "2026-08",
+      "direction": "dropoff",
+      "airport": "jfk",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 32491,
+      "accepted_airport_directional_rows": 32489,
+      "excluded_airport_directional_rows": 2,
+      "candidate_near_midnight_rows": 752,
+      "accepted_near_midnight_rows": 752,
+      "excluded_near_midnight_rows": 0
+    },
+    {
+      "partition": "2026-08",
+      "direction": "dropoff",
+      "airport": "lga",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 35187,
+      "accepted_airport_directional_rows": 35186,
+      "excluded_airport_directional_rows": 1,
+      "candidate_near_midnight_rows": 219,
+      "accepted_near_midnight_rows": 219,
+      "excluded_near_midnight_rows": 0
+    },
+    {
+      "partition": "2026-08",
+      "direction": "dropoff",
+      "scenario": "primary",
+      "accepted_airport_directional_rows": 67675,
+      "accepted_near_midnight_rows": 971
+    },
+    {
+      "partition": "2026-08",
+      "direction": "dropoff",
+      "scenario": "include_out_of_partition",
+      "accepted_airport_directional_rows": 67675,
+      "accepted_near_midnight_rows": 971
+    },
+    {
+      "partition": "2026-08",
+      "direction": "dropoff",
+      "scenario": "duration_48h",
+      "accepted_airport_directional_rows": 67678,
+      "accepted_near_midnight_rows": 971
+    },
+    {
+      "partition": "2026-09",
+      "direction": "pickup",
+      "airport": "jfk",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 151619,
+      "accepted_airport_directional_rows": 151607,
+      "excluded_airport_directional_rows": 12,
+      "candidate_near_midnight_rows": 15759,
+      "accepted_near_midnight_rows": 15756,
+      "excluded_near_midnight_rows": 3
+    },
+    {
+      "partition": "2026-09",
+      "direction": "pickup",
+      "airport": "lga",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 100040,
+      "accepted_airport_directional_rows": 100038,
+      "excluded_airport_directional_rows": 2,
+      "candidate_near_midnight_rows": 9119,
+      "accepted_near_midnight_rows": 9119,
+      "excluded_near_midnight_rows": 0
+    },
+    {
+      "partition": "2026-09",
+      "direction": "pickup",
+      "scenario": "primary",
+      "accepted_airport_directional_rows": 251645,
+      "accepted_near_midnight_rows": 24875
+    },
+    {
+      "partition": "2026-09",
+      "direction": "pickup",
+      "scenario": "include_out_of_partition",
+      "accepted_airport_directional_rows": 251647,
+      "accepted_near_midnight_rows": 24876
+    },
+    {
+      "partition": "2026-09",
+      "direction": "pickup",
+      "scenario": "duration_48h",
+      "accepted_airport_directional_rows": 251655,
+      "accepted_near_midnight_rows": 24877
+    },
+    {
+      "partition": "2026-09",
+      "direction": "dropoff",
+      "airport": "jfk",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 34566,
+      "accepted_airport_directional_rows": 34564,
+      "excluded_airport_directional_rows": 2,
+      "candidate_near_midnight_rows": 734,
+      "accepted_near_midnight_rows": 734,
+      "excluded_near_midnight_rows": 0
+    },
+    {
+      "partition": "2026-09",
+      "direction": "dropoff",
+      "airport": "lga",
+      "scenario": "primary_reconciliation",
+      "candidate_airport_directional_rows": 40189,
+      "accepted_airport_directional_rows": 40189,
+      "excluded_airport_directional_rows": 0,
+      "candidate_near_midnight_rows": 195,
+      "accepted_near_midnight_rows": 195,
+      "excluded_near_midnight_rows": 0
+    },
+    {
+      "partition": "2026-09",
+      "direction": "dropoff",
+      "scenario": "primary",
+      "accepted_airport_directional_rows": 74753,
+      "accepted_near_midnight_rows": 929
+    },
+    {
+      "partition": "2026-09",
+      "direction": "dropoff",
+      "scenario": "include_out_of_partition",
+      "accepted_airport_directional_rows": 74753,
+      "accepted_near_midnight_rows": 929
+    },
+    {
+      "partition": "2026-09",
+      "direction": "dropoff",
+      "scenario": "duration_48h",
+      "accepted_airport_directional_rows": 74755,
+      "accepted_near_midnight_rows": 929
+    }
+  ],
+  "sensitivity_daily_deltas": [
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-01-04",
+      "series_id": "jfk_pickup",
+      "primary_count": 7140,
+      "alternative_count": 7141,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-01-12",
+      "series_id": "jfk_pickup",
+      "primary_count": 4659,
+      "alternative_count": 4660,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-01-12",
+      "series_id": "lga_pickup",
+      "primary_count": 3247,
+      "alternative_count": 3248,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-01-18",
+      "series_id": "lga_dropoff",
+      "primary_count": 968,
+      "alternative_count": 969,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-01-19",
+      "series_id": "jfk_dropoff",
+      "primary_count": 1027,
+      "alternative_count": 1028,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-01-21",
+      "series_id": "lga_pickup",
+      "primary_count": 2971,
+      "alternative_count": 2972,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-01-25",
+      "series_id": "jfk_pickup",
+      "primary_count": 879,
+      "alternative_count": 880,
+      "delta": 1
+    },
+    {
+      "scenario": "omit_adjacent_previous_partition",
+      "service_date": "2026-02-01",
+      "series_id": "lga_dropoff",
+      "primary_count": 913,
+      "alternative_count": 909,
+      "delta": -4
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-02-04",
+      "series_id": "jfk_dropoff",
+      "primary_count": 815,
+      "alternative_count": 816,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-02-10",
+      "series_id": "jfk_pickup",
+      "primary_count": 3741,
+      "alternative_count": 3742,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-02-12",
+      "series_id": "jfk_dropoff",
+      "primary_count": 1181,
+      "alternative_count": 1182,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-02-15",
+      "series_id": "jfk_pickup",
+      "primary_count": 4546,
+      "alternative_count": 4547,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-02-17",
+      "series_id": "jfk_dropoff",
+      "primary_count": 915,
+      "alternative_count": 916,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-02-20",
+      "series_id": "lga_dropoff",
+      "primary_count": 944,
+      "alternative_count": 945,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-02-22",
+      "series_id": "jfk_pickup",
+      "primary_count": 2987,
+      "alternative_count": 2988,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-02-27",
+      "series_id": "jfk_pickup",
+      "primary_count": 4817,
+      "alternative_count": 4818,
+      "delta": 1
+    },
+    {
+      "scenario": "omit_adjacent_previous_partition",
+      "service_date": "2026-03-01",
+      "series_id": "jfk_dropoff",
+      "primary_count": 976,
+      "alternative_count": 971,
+      "delta": -5
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-03-04",
+      "series_id": "jfk_pickup",
+      "primary_count": 4059,
+      "alternative_count": 4060,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-03-16",
+      "series_id": "jfk_dropoff",
+      "primary_count": 1035,
+      "alternative_count": 1036,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-03-16",
+      "series_id": "jfk_pickup",
+      "primary_count": 5451,
+      "alternative_count": 5453,
+      "delta": 2
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-03-17",
+      "series_id": "lga_dropoff",
+      "primary_count": 1147,
+      "alternative_count": 1148,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-03-26",
+      "series_id": "jfk_pickup",
+      "primary_count": 4785,
+      "alternative_count": 4786,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-03-30",
+      "series_id": "jfk_pickup",
+      "primary_count": 5360,
+      "alternative_count": 5361,
+      "delta": 1
+    },
+    {
+      "scenario": "include_out_of_partition",
+      "service_date": "2026-03-31",
+      "series_id": "jfk_pickup",
+      "primary_count": 4652,
+      "alternative_count": 4653,
+      "delta": 1
+    },
+    {
+      "scenario": "include_out_of_partition",
+      "service_date": "2026-03-31",
+      "series_id": "lga_pickup",
+      "primary_count": 2612,
+      "alternative_count": 2613,
+      "delta": 1
+    },
+    {
+      "scenario": "omit_adjacent_previous_partition",
+      "service_date": "2026-04-01",
+      "series_id": "jfk_dropoff",
+      "primary_count": 976,
+      "alternative_count": 974,
+      "delta": -2
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-04-03",
+      "series_id": "jfk_pickup",
+      "primary_count": 4255,
+      "alternative_count": 4256,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-04-04",
+      "series_id": "jfk_pickup",
+      "primary_count": 4008,
+      "alternative_count": 4009,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-04-05",
+      "series_id": "jfk_dropoff",
+      "primary_count": 1174,
+      "alternative_count": 1175,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-04-07",
+      "series_id": "jfk_pickup",
+      "primary_count": 5114,
+      "alternative_count": 5115,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-04-07",
+      "series_id": "lga_pickup",
+      "primary_count": 3476,
+      "alternative_count": 3477,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-04-12",
+      "series_id": "jfk_pickup",
+      "primary_count": 6682,
+      "alternative_count": 6684,
+      "delta": 2
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-04-14",
+      "series_id": "jfk_dropoff",
+      "primary_count": 883,
+      "alternative_count": 885,
+      "delta": 2
+    },
+    {
+      "scenario": "include_out_of_partition",
+      "service_date": "2026-04-16",
+      "series_id": "jfk_pickup",
+      "primary_count": 4684,
+      "alternative_count": 4685,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-04-17",
+      "series_id": "jfk_pickup",
+      "primary_count": 4499,
+      "alternative_count": 4500,
+      "delta": 1
+    },
+    {
+      "scenario": "include_out_of_partition",
+      "service_date": "2026-04-17",
+      "series_id": "jfk_pickup",
+      "primary_count": 4499,
+      "alternative_count": 4500,
+      "delta": 1
+    },
+    {
+      "scenario": "include_out_of_partition",
+      "service_date": "2026-04-18",
+      "series_id": "jfk_pickup",
+      "primary_count": 4196,
+      "alternative_count": 4197,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-04-25",
+      "series_id": "jfk_pickup",
+      "primary_count": 4201,
+      "alternative_count": 4202,
+      "delta": 1
+    },
+    {
+      "scenario": "include_out_of_partition",
+      "service_date": "2026-04-30",
+      "series_id": "lga_pickup",
+      "primary_count": 3731,
+      "alternative_count": 3733,
+      "delta": 2
+    },
+    {
+      "scenario": "omit_adjacent_previous_partition",
+      "service_date": "2026-05-01",
+      "series_id": "jfk_dropoff",
+      "primary_count": 1082,
+      "alternative_count": 1079,
+      "delta": -3
+    },
+    {
+      "scenario": "omit_adjacent_previous_partition",
+      "service_date": "2026-05-01",
+      "series_id": "lga_dropoff",
+      "primary_count": 1386,
+      "alternative_count": 1384,
+      "delta": -2
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-05-07",
+      "series_id": "jfk_pickup",
+      "primary_count": 4308,
+      "alternative_count": 4310,
+      "delta": 2
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-05-08",
+      "series_id": "jfk_dropoff",
+      "primary_count": 1236,
+      "alternative_count": 1237,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-05-16",
+      "series_id": "jfk_pickup",
+      "primary_count": 4312,
+      "alternative_count": 4313,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-05-19",
+      "series_id": "jfk_pickup",
+      "primary_count": 4432,
+      "alternative_count": 4434,
+      "delta": 2
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-05-24",
+      "series_id": "jfk_pickup",
+      "primary_count": 4495,
+      "alternative_count": 4497,
+      "delta": 2
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-05-25",
+      "series_id": "jfk_pickup",
+      "primary_count": 5958,
+      "alternative_count": 5959,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-05-27",
+      "series_id": "jfk_pickup",
+      "primary_count": 4608,
+      "alternative_count": 4609,
+      "delta": 1
+    },
+    {
+      "scenario": "omit_adjacent_previous_partition",
+      "service_date": "2026-06-01",
+      "series_id": "jfk_dropoff",
+      "primary_count": 1125,
+      "alternative_count": 1122,
+      "delta": -3
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-06-01",
+      "series_id": "jfk_pickup",
+      "primary_count": 5806,
+      "alternative_count": 5807,
+      "delta": 1
+    },
+    {
+      "scenario": "include_out_of_partition",
+      "service_date": "2026-06-01",
+      "series_id": "jfk_pickup",
+      "primary_count": 5806,
+      "alternative_count": 5807,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-06-01",
+      "series_id": "lga_dropoff",
+      "primary_count": 1151,
+      "alternative_count": 1152,
+      "delta": 1
+    },
+    {
+      "scenario": "omit_adjacent_previous_partition",
+      "service_date": "2026-06-01",
+      "series_id": "lga_dropoff",
+      "primary_count": 1151,
+      "alternative_count": 1149,
+      "delta": -2
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-06-04",
+      "series_id": "jfk_pickup",
+      "primary_count": 4418,
+      "alternative_count": 4419,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-06-05",
+      "series_id": "jfk_dropoff",
+      "primary_count": 1161,
+      "alternative_count": 1162,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-06-07",
+      "series_id": "jfk_pickup",
+      "primary_count": 6026,
+      "alternative_count": 6027,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-06-15",
+      "series_id": "jfk_pickup",
+      "primary_count": 5788,
+      "alternative_count": 5789,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-06-16",
+      "series_id": "jfk_dropoff",
+      "primary_count": 984,
+      "alternative_count": 985,
+      "delta": 1
+    },
+    {
+      "scenario": "include_out_of_partition",
+      "service_date": "2026-06-30",
+      "series_id": "lga_pickup",
+      "primary_count": 2324,
+      "alternative_count": 2325,
+      "delta": 1
+    },
+    {
+      "scenario": "omit_adjacent_previous_partition",
+      "service_date": "2026-07-01",
+      "series_id": "jfk_dropoff",
+      "primary_count": 1095,
+      "alternative_count": 1092,
+      "delta": -3
+    },
+    {
+      "scenario": "omit_adjacent_previous_partition",
+      "service_date": "2026-07-01",
+      "series_id": "lga_dropoff",
+      "primary_count": 1236,
+      "alternative_count": 1235,
+      "delta": -1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-07-05",
+      "series_id": "lga_pickup",
+      "primary_count": 2837,
+      "alternative_count": 2838,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-07-09",
+      "series_id": "jfk_dropoff",
+      "primary_count": 969,
+      "alternative_count": 970,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-07-21",
+      "series_id": "jfk_pickup",
+      "primary_count": 4504,
+      "alternative_count": 4505,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-07-22",
+      "series_id": "jfk_dropoff",
+      "primary_count": 1063,
+      "alternative_count": 1064,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-07-24",
+      "series_id": "lga_dropoff",
+      "primary_count": 1272,
+      "alternative_count": 1274,
+      "delta": 2
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-07-26",
+      "series_id": "jfk_pickup",
+      "primary_count": 5712,
+      "alternative_count": 5713,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-07-28",
+      "series_id": "jfk_pickup",
+      "primary_count": 4442,
+      "alternative_count": 4443,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-07-31",
+      "series_id": "jfk_pickup",
+      "primary_count": 4818,
+      "alternative_count": 4819,
+      "delta": 1
+    },
+    {
+      "scenario": "include_out_of_partition",
+      "service_date": "2026-07-31",
+      "series_id": "lga_pickup",
+      "primary_count": 2905,
+      "alternative_count": 2906,
+      "delta": 1
+    },
+    {
+      "scenario": "omit_adjacent_previous_partition",
+      "service_date": "2026-08-01",
+      "series_id": "jfk_dropoff",
+      "primary_count": 1068,
+      "alternative_count": 1064,
+      "delta": -4
+    },
+    {
+      "scenario": "include_out_of_partition",
+      "service_date": "2026-08-01",
+      "series_id": "lga_dropoff",
+      "primary_count": 858,
+      "alternative_count": 859,
+      "delta": 1
+    },
+    {
+      "scenario": "omit_adjacent_previous_partition",
+      "service_date": "2026-08-01",
+      "series_id": "lga_dropoff",
+      "primary_count": 858,
+      "alternative_count": 857,
+      "delta": -1
+    },
+    {
+      "scenario": "include_out_of_partition",
+      "service_date": "2026-08-01",
+      "series_id": "lga_pickup",
+      "primary_count": 2072,
+      "alternative_count": 2074,
+      "delta": 2
+    },
+    {
+      "scenario": "include_out_of_partition",
+      "service_date": "2026-08-02",
+      "series_id": "jfk_pickup",
+      "primary_count": 5092,
+      "alternative_count": 5093,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-08-03",
+      "series_id": "jfk_pickup",
+      "primary_count": 5195,
+      "alternative_count": 5196,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-08-07",
+      "series_id": "lga_dropoff",
+      "primary_count": 1171,
+      "alternative_count": 1172,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-08-16",
+      "series_id": "jfk_pickup",
+      "primary_count": 5202,
+      "alternative_count": 5203,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-08-17",
+      "series_id": "jfk_pickup",
+      "primary_count": 5600,
+      "alternative_count": 5601,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-08-19",
+      "series_id": "jfk_dropoff",
+      "primary_count": 910,
+      "alternative_count": 911,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-08-20",
+      "series_id": "jfk_pickup",
+      "primary_count": 4610,
+      "alternative_count": 4611,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-08-23",
+      "series_id": "jfk_pickup",
+      "primary_count": 5643,
+      "alternative_count": 5644,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-08-24",
+      "series_id": "jfk_dropoff",
+      "primary_count": 955,
+      "alternative_count": 956,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-08-24",
+      "series_id": "jfk_pickup",
+      "primary_count": 5558,
+      "alternative_count": 5560,
+      "delta": 2
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-08-30",
+      "series_id": "jfk_pickup",
+      "primary_count": 5991,
+      "alternative_count": 5992,
+      "delta": 1
+    },
+    {
+      "scenario": "include_out_of_partition",
+      "service_date": "2026-08-31",
+      "series_id": "jfk_pickup",
+      "primary_count": 5790,
+      "alternative_count": 5791,
+      "delta": 1
+    },
+    {
+      "scenario": "omit_adjacent_previous_partition",
+      "service_date": "2026-09-01",
+      "series_id": "jfk_dropoff",
+      "primary_count": 989,
+      "alternative_count": 987,
+      "delta": -2
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-09-05",
+      "series_id": "jfk_pickup",
+      "primary_count": 4722,
+      "alternative_count": 4724,
+      "delta": 2
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-09-07",
+      "series_id": "jfk_pickup",
+      "primary_count": 6795,
+      "alternative_count": 6796,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-09-14",
+      "series_id": "jfk_pickup",
+      "primary_count": 5757,
+      "alternative_count": 5759,
+      "delta": 2
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-09-15",
+      "series_id": "jfk_pickup",
+      "primary_count": 4539,
+      "alternative_count": 4543,
+      "delta": 4
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-09-16",
+      "series_id": "jfk_dropoff",
+      "primary_count": 1050,
+      "alternative_count": 1051,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-09-27",
+      "series_id": "jfk_pickup",
+      "primary_count": 5619,
+      "alternative_count": 5620,
+      "delta": 1
+    },
+    {
+      "scenario": "duration_48h",
+      "service_date": "2026-09-29",
+      "series_id": "jfk_dropoff",
+      "primary_count": 970,
+      "alternative_count": 971,
+      "delta": 1
+    }
+  ]
+}

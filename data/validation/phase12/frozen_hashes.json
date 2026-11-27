@@ -1,0 +1,7 @@
+{
+  "data/forecasts/advanced/selected_comparison_predictions.parquet": "fca9abca2d28e15b9902b8a939118b9bd61e1ac79ffc2018ba118ff754251591",
+  "data/forecasts/advanced/champion_model_policy.json": "4a8db2dac3b5c7dbdb2fee32958a3989e1cfc6ce9d9ab1751bbfba29b08b3953",
+  "data/forecasts/reliability_availability_v2/calibration_policy_v2.json": "dd0cebeeabe4918e1ba443b7bcdbc20d757cf3c2d15ee2df00bc6878300b15f4",
+  "data/forecasts/reliability_availability_v2/forecast_intervals_v2.parquet": "00215c8a82aaf04cc4ea729110310b6d9bbaade8977763196972b41695776a7d",
+  "data/processed/v2026/canonical_daily_targets.parquet": "9c4fa78e244db82869a89e5f791b143eb048d0bd041e8a882548e2a9a9bc92fc"
+}

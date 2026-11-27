@@ -1427,5 +1427,26 @@
       "total_rows": 575404
     },
     "noaa_sample_evidence": "data/validation/predictor_samples.json"
+  },
+  "phase11b_2026": {
+    "latest_mta_observation": "2026-11-19",
+    "mta_manifest": "data/raw/2026/mta_manifest.json",
+    "mta_snapshot_version": "v2026-3de36cc1393addb953af",
+    "publisher_first_publication_dates": "unknown",
+    "status": "captured_and_validated",
+    "target_schema_version": "v2026.1",
+    "tlc_2026_months": [
+      "2026-01",
+      "2026-02",
+      "2026-03",
+      "2026-04",
+      "2026-05",
+      "2026-06",
+      "2026-07",
+      "2026-08",
+      "2026-09"
+    ],
+    "tlc_manifest": "data/raw/2026/tlc_manifest.json",
+    "tlc_snapshot_version": "v2026-dffc2fda84a06e53175e"
   }
 }

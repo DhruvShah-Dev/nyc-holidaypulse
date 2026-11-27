@@ -40,6 +40,12 @@ data/forecasts/**
 !data/forecasts/reliability/reliability_metadata.json
 !data/forecasts/reliability_availability_v2/
 !data/forecasts/reliability_availability_v2/calibration_policy_v2.json
+!data/forecasts/evaluation_2026/
+!data/forecasts/evaluation_2026/v1/
+data/forecasts/evaluation_2026/v1/**
+!data/forecasts/evaluation_2026/v1/*.json
+!data/forecasts/evaluation_2026/v1/*.sha256
+!data/forecasts/evaluation_2026/v1/*.csv
 !data/**/.gitkeep
 models/**
 !models/.gitkeep

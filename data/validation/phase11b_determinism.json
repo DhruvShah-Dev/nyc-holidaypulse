@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "before": {
+    "data/processed/v2026/canonical_daily_targets.parquet": "9c4fa78e244db82869a89e5f791b143eb048d0bd041e8a882548e2a9a9bc92fc",
+    "data/processed/v2026/mta_station_daily.parquet": "8be92861366c5a22726ca3b4ea161e15e5587e27a9b98daefd149b243b235150",
+    "data/processed/v2026/tlc_airport_daily.parquet": "a243c4065073a3c7160dd25370011c8f5b7219388c6ddaf057c73ff1af729037",
+    "data/processed/v2026/tlc_airport_daily_by_partition.parquet": "dda3aa0244cba649ee64a784323efafdd0369b9423e71551bdede96538c51d1a",
+    "data/processed/v2026/tlc_cleaning_sensitivity_daily.parquet": "982626754a952588bc5ce773e65279a097d460faee44582316fc1d20da425037"
+  },
+  "after": {
+    "data/processed/v2026/canonical_daily_targets.parquet": "9c4fa78e244db82869a89e5f791b143eb048d0bd041e8a882548e2a9a9bc92fc",
+    "data/processed/v2026/mta_station_daily.parquet": "8be92861366c5a22726ca3b4ea161e15e5587e27a9b98daefd149b243b235150",
+    "data/processed/v2026/tlc_airport_daily.parquet": "a243c4065073a3c7160dd25370011c8f5b7219388c6ddaf057c73ff1af729037",
+    "data/processed/v2026/tlc_airport_daily_by_partition.parquet": "dda3aa0244cba649ee64a784323efafdd0369b9423e71551bdede96538c51d1a",
+    "data/processed/v2026/tlc_cleaning_sensitivity_daily.parquet": "982626754a952588bc5ce773e65279a097d460faee44582316fc1d20da425037"
+  }
+}

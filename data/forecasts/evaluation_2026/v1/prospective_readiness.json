@@ -1,0 +1,36 @@
+{
+  "dry_run_only": true,
+  "forecast_generated": false,
+  "opportunities_horizon_7": {
+    "christmas_day": "2026-12-19",
+    "new_years_eve": "2026-12-25",
+    "new_years_day": "2026-12-26"
+  },
+  "status": "blocked",
+  "sample_preflight": {
+    "status": "missing_required_artifact",
+    "issue_mode": "prospective",
+    "issue_at_utc": "2026-12-19T05:00:00Z",
+    "issue_at_ny": "2026-12-19T00:00:00-05:00",
+    "target_series": "mta_607",
+    "horizons": [
+      7
+    ],
+    "expected_target_dates": [
+      "2026-12-25"
+    ],
+    "reasons": [
+      "ambiguous_provenance",
+      "fit_completion_unknown",
+      "missing_required_artifact:feature_snapshot",
+      "training_label_provenance_unknown"
+    ]
+  },
+  "blockers": [
+    "legacy model and embedded preprocessing have no actual fit-completion or creation timestamps",
+    "no current matching feature snapshot with actual issue-time source lineage",
+    "no certified independent calibration artifact",
+    "source quality and actual capture must be rechecked at the real issue time",
+    "2026 TLC request_source population meaning unresolved"
+  ]
+}

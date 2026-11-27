@@ -16,6 +16,17 @@
 
 See [forecasting problem](FORECASTING_PROBLEM.md) for the operational issue-time decision. Severity describes potential effect if uncontrolled, not a measured defect in the underlying source.
 
+## Phase 12 artifact availability controls
+
+| Risk | Evidence | Control / remaining work |
+|---|---|---|
+| Model fitted after historical issue | 147 frozen 2025 station rows; 45 also have a later training cutoff | New preflight rejects future fit; preserve frozen rows and exclude them from eligible metrics. |
+| Legacy artifact creation unknown | Phase 6 joblib metadata has nominal fit date but no actual completion/creation instant | Legacy adapter marks unknown; prospective issuance cannot pass without new timestamped artifacts. |
+| Preprocessing and normalization lineage | ElasticNet imputer/scaler fit inside pipeline; per-series medians fit from training labels; HistGradientBoosting/LightGBM fitted estimators and scales saved together | Explicit preprocessing manifest and training-label vintage required; historical creation time remains unverified. |
+| Calibration residual availability | Phase 8 v2 removed 147 future-fit 2024 residuals per phase, but policy artifact creation and each residual's full source vintage are not proven | Keep v2 frozen; future calibration manifests must carry residual prediction and label provenance. |
+| 2026 capture used for earlier midnight | November 27 afternoon UTC source snapshots postdate November 27 New York midnight | Prospective gate compares actual retrieval and availability instants to issue. |
+| `request_source` population ambiguity | June–September field varies; TLC dictionary does not define it | Keep current targets and sensitivity; require publisher clarification before a new target rule. |
+
 ## Phase 4 implemented controls
 
 - At midnight issue date T, all seven horizons share one history snapshot. No target-date or intermediate forecast-day observed value enters that snapshot. Future-data perturbation tests verify this for both protocols.

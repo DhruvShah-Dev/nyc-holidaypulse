@@ -70,4 +70,11 @@ def test_publication_document_links_and_figures_exist():
             if target.startswith(("http://", "https://", "#")):
                 continue
             assert (path.parent / target.split("#", 1)[0]).exists(), (path, target)
-    assert len(list((ROOT / "reports/portfolio_figures").glob("*.png"))) == 5
+    figures = {path.name for path in (ROOT / "reports/portfolio_figures").glob("*.png")}
+    assert {
+        "baseline_champion.png",
+        "protocol_comparison.png",
+        "rockefeller_december.png",
+        "rockefeller_forecast_miss.png",
+        "thanksgiving_demand.png",
+    } <= figures

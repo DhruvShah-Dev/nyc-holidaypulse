@@ -1,0 +1,362 @@
+{
+  "source_snapshot_version": "v2026-3de36cc1393addb953af",
+  "latest_observed_service_date": "2026-11-19",
+  "station_days": 1292,
+  "quality_classes": {
+    "complete_by_observed_hour_coverage": 1279,
+    "partial_hour_coverage": 9,
+    "ambiguous_dst": 4
+  },
+  "metadata_variants": {
+    "225": [
+      {
+        "station_complex": "47-50 Sts-Rockefeller Ctr (B,D,F,M)",
+        "latitude": "40.758663",
+        "longitude": "-73.98133",
+        "rows": 51930
+      }
+    ],
+    "607": [
+      {
+        "station_complex": "34 St-Herald Sq (B,D,F,M,N,Q,R,W)",
+        "latitude": "40.74964",
+        "longitude": "-73.987885",
+        "rows": 58801
+      }
+    ],
+    "610": [
+      {
+        "station_complex": "Grand Central-42 St (4,5,6,7,S)",
+        "latitude": "40.75199",
+        "longitude": "-73.977356",
+        "rows": 57374
+      }
+    ],
+    "611": [
+      {
+        "station_complex": "Times Sq-42 St/Port Authority Bus Terminal (1,2,3,7,A,C,E,N,Q,R,W,S)",
+        "latitude": "40.755745",
+        "longitude": "-73.98758",
+        "rows": 62111
+      }
+    ]
+  },
+  "category_variants": 44,
+  "payment_breakdown": [
+    {
+      "station_complex_id": "225",
+      "payment_method": "metrocard",
+      "source_rows": 14419,
+      "estimated_entries": 62729.0
+    },
+    {
+      "station_complex_id": "225",
+      "payment_method": "omny",
+      "source_rows": 37511,
+      "estimated_entries": 12277599.0
+    },
+    {
+      "station_complex_id": "607",
+      "payment_method": "metrocard",
+      "source_rows": 20204,
+      "estimated_entries": 150031.0
+    },
+    {
+      "station_complex_id": "607",
+      "payment_method": "omny",
+      "source_rows": 38597,
+      "estimated_entries": 23841783.0
+    },
+    {
+      "station_complex_id": "610",
+      "payment_method": "metrocard",
+      "source_rows": 19091,
+      "estimated_entries": 245125.0
+    },
+    {
+      "station_complex_id": "610",
+      "payment_method": "omny",
+      "source_rows": 38283,
+      "estimated_entries": 33361962.0
+    },
+    {
+      "station_complex_id": "611",
+      "payment_method": "metrocard",
+      "source_rows": 23401,
+      "estimated_entries": 328723.0
+    },
+    {
+      "station_complex_id": "611",
+      "payment_method": "omny",
+      "source_rows": 38710,
+      "estimated_entries": 43250046.0
+    }
+  ],
+  "fare_breakdown": [
+    {
+      "station_complex_id": "225",
+      "fare_class_category": "Metrocard - Fair Fare",
+      "source_rows": 30,
+      "estimated_entries": 31.0
+    },
+    {
+      "station_complex_id": "225",
+      "fare_class_category": "Metrocard - Full Fare",
+      "source_rows": 1786,
+      "estimated_entries": 4569.0
+    },
+    {
+      "station_complex_id": "225",
+      "fare_class_category": "Metrocard - Other",
+      "source_rows": 6668,
+      "estimated_entries": 39322.0
+    },
+    {
+      "station_complex_id": "225",
+      "fare_class_category": "Metrocard - Seniors & Disability",
+      "source_rows": 1146,
+      "estimated_entries": 1714.0
+    },
+    {
+      "station_complex_id": "225",
+      "fare_class_category": "Metrocard - Unlimited 30-Day",
+      "source_rows": 3330,
+      "estimated_entries": 12188.0
+    },
+    {
+      "station_complex_id": "225",
+      "fare_class_category": "Metrocard - Unlimited 7-Day",
+      "source_rows": 1459,
+      "estimated_entries": 4905.0
+    },
+    {
+      "station_complex_id": "225",
+      "fare_class_category": "OMNY - Fair Fare",
+      "source_rows": 7634,
+      "estimated_entries": 332061.0
+    },
+    {
+      "station_complex_id": "225",
+      "fare_class_category": "OMNY - Full Fare",
+      "source_rows": 7717,
+      "estimated_entries": 10966246.0
+    },
+    {
+      "station_complex_id": "225",
+      "fare_class_category": "OMNY - Other",
+      "source_rows": 7447,
+      "estimated_entries": 133475.0
+    },
+    {
+      "station_complex_id": "225",
+      "fare_class_category": "OMNY - Seniors & Disability",
+      "source_rows": 7355,
+      "estimated_entries": 588305.0
+    },
+    {
+      "station_complex_id": "225",
+      "fare_class_category": "OMNY - Students",
+      "source_rows": 7358,
+      "estimated_entries": 257512.0
+    },
+    {
+      "station_complex_id": "607",
+      "fare_class_category": "Metrocard - Fair Fare",
+      "source_rows": 59,
+      "estimated_entries": 60.0
+    },
+    {
+      "station_complex_id": "607",
+      "fare_class_category": "Metrocard - Full Fare",
+      "source_rows": 3134,
+      "estimated_entries": 11171.0
+    },
+    {
+      "station_complex_id": "607",
+      "fare_class_category": "Metrocard - Other",
+      "source_rows": 7527,
+      "estimated_entries": 96455.0
+    },
+    {
+      "station_complex_id": "607",
+      "fare_class_category": "Metrocard - Seniors & Disability",
+      "source_rows": 2190,
+      "estimated_entries": 4039.0
+    },
+    {
+      "station_complex_id": "607",
+      "fare_class_category": "Metrocard - Unlimited 30-Day",
+      "source_rows": 4336,
+      "estimated_entries": 29045.0
+    },
+    {
+      "station_complex_id": "607",
+      "fare_class_category": "Metrocard - Unlimited 7-Day",
+      "source_rows": 2958,
+      "estimated_entries": 9261.0
+    },
+    {
+      "station_complex_id": "607",
+      "fare_class_category": "OMNY - Fair Fare",
+      "source_rows": 7740,
+      "estimated_entries": 729933.0
+    },
+    {
+      "station_complex_id": "607",
+      "fare_class_category": "OMNY - Full Fare",
+      "source_rows": 7747,
+      "estimated_entries": 20971538.0
+    },
+    {
+      "station_complex_id": "607",
+      "fare_class_category": "OMNY - Other",
+      "source_rows": 7734,
+      "estimated_entries": 360592.0
+    },
+    {
+      "station_complex_id": "607",
+      "fare_class_category": "OMNY - Seniors & Disability",
+      "source_rows": 7711,
+      "estimated_entries": 1084983.0
+    },
+    {
+      "station_complex_id": "607",
+      "fare_class_category": "OMNY - Students",
+      "source_rows": 7665,
+      "estimated_entries": 694737.0
+    },
+    {
+      "station_complex_id": "610",
+      "fare_class_category": "Metrocard - Fair Fare",
+      "source_rows": 30,
+      "estimated_entries": 31.0
+    },
+    {
+      "station_complex_id": "610",
+      "fare_class_category": "Metrocard - Full Fare",
+      "source_rows": 3317,
+      "estimated_entries": 14747.0
+    },
+    {
+      "station_complex_id": "610",
+      "fare_class_category": "Metrocard - Other",
+      "source_rows": 7608,
+      "estimated_entries": 200684.0
+    },
+    {
+      "station_complex_id": "610",
+      "fare_class_category": "Metrocard - Seniors & Disability",
+      "source_rows": 1888,
+      "estimated_entries": 3542.0
+    },
+    {
+      "station_complex_id": "610",
+      "fare_class_category": "Metrocard - Unlimited 30-Day",
+      "source_rows": 3962,
+      "estimated_entries": 19221.0
+    },
+    {
+      "station_complex_id": "610",
+      "fare_class_category": "Metrocard - Unlimited 7-Day",
+      "source_rows": 2286,
+      "estimated_entries": 6900.0
+    },
+    {
+      "station_complex_id": "610",
+      "fare_class_category": "OMNY - Fair Fare",
+      "source_rows": 7664,
+      "estimated_entries": 617328.0
+    },
+    {
+      "station_complex_id": "610",
+      "fare_class_category": "OMNY - Full Fare",
+      "source_rows": 7747,
+      "estimated_entries": 30119187.0
+    },
+    {
+      "station_complex_id": "610",
+      "fare_class_category": "OMNY - Other",
+      "source_rows": 7726,
+      "estimated_entries": 686103.0
+    },
+    {
+      "station_complex_id": "610",
+      "fare_class_category": "OMNY - Seniors & Disability",
+      "source_rows": 7630,
+      "estimated_entries": 1394094.0
+    },
+    {
+      "station_complex_id": "610",
+      "fare_class_category": "OMNY - Students",
+      "source_rows": 7516,
+      "estimated_entries": 545250.0
+    },
+    {
+      "station_complex_id": "611",
+      "fare_class_category": "Metrocard - Fair Fare",
+      "source_rows": 107,
+      "estimated_entries": 128.0
+    },
+    {
+      "station_complex_id": "611",
+      "fare_class_category": "Metrocard - Full Fare",
+      "source_rows": 4277,
+      "estimated_entries": 19111.0
+    },
+    {
+      "station_complex_id": "611",
+      "fare_class_category": "Metrocard - Other",
+      "source_rows": 7732,
+      "estimated_entries": 234739.0
+    },
+    {
+      "station_complex_id": "611",
+      "fare_class_category": "Metrocard - Seniors & Disability",
+      "source_rows": 2977,
+      "estimated_entries": 5904.0
+    },
+    {
+      "station_complex_id": "611",
+      "fare_class_category": "Metrocard - Unlimited 30-Day",
+      "source_rows": 4697,
+      "estimated_entries": 46512.0
+    },
+    {
+      "station_complex_id": "611",
+      "fare_class_category": "Metrocard - Unlimited 7-Day",
+      "source_rows": 3611,
+      "estimated_entries": 22329.0
+    },
+    {
+      "station_complex_id": "611",
+      "fare_class_category": "OMNY - Fair Fare",
+      "source_rows": 7747,
+      "estimated_entries": 1068738.0
+    },
+    {
+      "station_complex_id": "611",
+      "fare_class_category": "OMNY - Full Fare",
+      "source_rows": 7747,
+      "estimated_entries": 38259025.0
+    },
+    {
+      "station_complex_id": "611",
+      "fare_class_category": "OMNY - Other",
+      "source_rows": 7746,
+      "estimated_entries": 877970.0
+    },
+    {
+      "station_complex_id": "611",
+      "fare_class_category": "OMNY - Seniors & Disability",
+      "source_rows": 7746,
+      "estimated_entries": 1953378.0
+    },
+    {
+      "station_complex_id": "611",
+      "fare_class_category": "OMNY - Students",
+      "source_rows": 7724,
+      "estimated_entries": 1090935.0
+    }
+  ],
+  "thanksgiving_observed": false
+}

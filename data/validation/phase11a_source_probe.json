@@ -1,0 +1,458 @@
+{
+  "retrieved_at_utc": "2026-11-27T18:27:15.295954+00:00",
+  "tlc": [
+    {
+      "month": "2026-01",
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2026-01.parquet",
+      "head_status": 200,
+      "content_length": "64165080",
+      "last_modified": "Wed, 25 Mar 2026 15:46:09 GMT",
+      "etag": "\"715f1a37bbf83f6ec7b8d21038e8dc22-13\"",
+      "accept_ranges": "bytes",
+      "footer_range_status": 206,
+      "metadata_range_status": 206,
+      "row_count": 3724889,
+      "row_groups": 4,
+      "schema": "<pyarrow._parquet.ParquetSchema object at 0x0000016909A8F580>\nrequired group field_id=-1 schema {\n  optional int32 field_id=-1 VendorID;\n  optional int64 field_id=-1 tpep_pickup_datetime (Timestamp(isAdjustedToUTC=false, timeUnit=microseconds, is_from_converted_type=false, force_set_converted_type=false));\n  optional int64 field_id=-1 tpep_dropoff_datetime (Timestamp(isAdjustedToUTC=false, timeUnit=microseconds, is_from_converted_type=false, force_set_converted_type=false));\n  optional int64 field_id=-1 passenger_count;\n  optional double field_id=-1 trip_distance;\n  optional int64 field_id=-1 RatecodeID;\n  optional binary field_id=-1 store_and_fwd_flag (String);\n  optional int32 field_id=-1 PULocationID;\n  optional int32 field_id=-1 DOLocationID;\n  optional int64 field_id=-1 payment_type;\n  optional double field_id=-1 fare_amount;\n  optional double field_id=-1 extra;\n  optional double field_id=-1 mta_tax;\n  optional double field_id=-1 tip_amount;\n  optional double field_id=-1 tolls_amount;\n  optional double field_id=-1 improvement_surcharge;\n  optional double field_id=-1 total_amount;\n  optional double field_id=-1 congestion_surcharge;\n  optional double field_id=-1 Airport_fee;\n  optional double field_id=-1 cbd_congestion_fee;\n}\n",
+      "metadata_bytes": 11217
+    },
+    {
+      "month": "2026-02",
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2026-02.parquet",
+      "head_status": 200,
+      "content_length": "58683353",
+      "last_modified": "Wed, 25 Mar 2026 15:46:31 GMT",
+      "etag": "\"41497120d17df99f437634b60f5b9d75-12\"",
+      "accept_ranges": "bytes",
+      "footer_range_status": 206,
+      "metadata_range_status": 206,
+      "row_count": 3399866,
+      "row_groups": 4,
+      "schema": "<pyarrow._parquet.ParquetSchema object at 0x00000169095CAA40>\nrequired group field_id=-1 schema {\n  optional int32 field_id=-1 VendorID;\n  optional int64 field_id=-1 tpep_pickup_datetime (Timestamp(isAdjustedToUTC=false, timeUnit=microseconds, is_from_converted_type=false, force_set_converted_type=false));\n  optional int64 field_id=-1 tpep_dropoff_datetime (Timestamp(isAdjustedToUTC=false, timeUnit=microseconds, is_from_converted_type=false, force_set_converted_type=false));\n  optional int64 field_id=-1 passenger_count;\n  optional double field_id=-1 trip_distance;\n  optional int64 field_id=-1 RatecodeID;\n  optional binary field_id=-1 store_and_fwd_flag (String);\n  optional int32 field_id=-1 PULocationID;\n  optional int32 field_id=-1 DOLocationID;\n  optional int64 field_id=-1 payment_type;\n  optional double field_id=-1 fare_amount;\n  optional double field_id=-1 extra;\n  optional double field_id=-1 mta_tax;\n  optional double field_id=-1 tip_amount;\n  optional double field_id=-1 tolls_amount;\n  optional double field_id=-1 improvement_surcharge;\n  optional double field_id=-1 total_amount;\n  optional double field_id=-1 congestion_surcharge;\n  optional double field_id=-1 Airport_fee;\n  optional double field_id=-1 cbd_congestion_fee;\n}\n",
+      "metadata_bytes": 11214
+    },
+    {
+      "month": "2026-03",
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2026-03.parquet",
+      "head_status": 200,
+      "content_length": "67891249",
+      "last_modified": "Tue, 28 Apr 2026 18:56:26 GMT",
+      "etag": "\"7c9bd1bcac249e15858f8b1731c2039c-4\"",
+      "accept_ranges": "bytes",
+      "footer_range_status": 206,
+      "metadata_range_status": 206,
+      "row_count": 3952451,
+      "row_groups": 4,
+      "schema": "<pyarrow._parquet.ParquetSchema object at 0x0000016908A295C0>\nrequired group field_id=-1 schema {\n  optional int32 field_id=-1 VendorID;\n  optional int64 field_id=-1 tpep_pickup_datetime (Timestamp(isAdjustedToUTC=false, timeUnit=microseconds, is_from_converted_type=false, force_set_converted_type=false));\n  optional int64 field_id=-1 tpep_dropoff_datetime (Timestamp(isAdjustedToUTC=false, timeUnit=microseconds, is_from_converted_type=false, force_set_converted_type=false));\n  optional int64 field_id=-1 passenger_count;\n  optional double field_id=-1 trip_distance;\n  optional int64 field_id=-1 RatecodeID;\n  optional binary field_id=-1 store_and_fwd_flag (String);\n  optional int32 field_id=-1 PULocationID;\n  optional int32 field_id=-1 DOLocationID;\n  optional int64 field_id=-1 payment_type;\n  optional double field_id=-1 fare_amount;\n  optional double field_id=-1 extra;\n  optional double field_id=-1 mta_tax;\n  optional double field_id=-1 tip_amount;\n  optional double field_id=-1 tolls_amount;\n  optional double field_id=-1 improvement_surcharge;\n  optional double field_id=-1 total_amount;\n  optional double field_id=-1 congestion_surcharge;\n  optional double field_id=-1 Airport_fee;\n  optional double field_id=-1 cbd_congestion_fee;\n}\n",
+      "metadata_bytes": 11226
+    },
+    {
+      "month": "2026-04",
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2026-04.parquet",
+      "head_status": 200,
+      "content_length": "64818115",
+      "last_modified": "Fri, 05 Jun 2026 20:44:34 GMT",
+      "etag": "\"39887281adfc4e33d959ff78c7cab632-4\"",
+      "accept_ranges": "bytes",
+      "footer_range_status": 206,
+      "metadata_range_status": 206,
+      "row_count": 3831240,
+      "row_groups": 4,
+      "schema": "<pyarrow._parquet.ParquetSchema object at 0x0000016909707380>\nrequired group field_id=-1 schema {\n  optional int32 field_id=-1 VendorID;\n  optional int64 field_id=-1 tpep_pickup_datetime (Timestamp(isAdjustedToUTC=false, timeUnit=microseconds, is_from_converted_type=false, force_set_converted_type=false));\n  optional int64 field_id=-1 tpep_dropoff_datetime (Timestamp(isAdjustedToUTC=false, timeUnit=microseconds, is_from_converted_type=false, force_set_converted_type=false));\n  optional int64 field_id=-1 passenger_count;\n  optional double field_id=-1 trip_distance;\n  optional int64 field_id=-1 RatecodeID;\n  optional binary field_id=-1 store_and_fwd_flag (String);\n  optional int32 field_id=-1 PULocationID;\n  optional int32 field_id=-1 DOLocationID;\n  optional int64 field_id=-1 payment_type;\n  optional double field_id=-1 fare_amount;\n  optional double field_id=-1 extra;\n  optional double field_id=-1 mta_tax;\n  optional double field_id=-1 tip_amount;\n  optional double field_id=-1 tolls_amount;\n  optional double field_id=-1 improvement_surcharge;\n  optional double field_id=-1 total_amount;\n  optional double field_id=-1 congestion_surcharge;\n  optional double field_id=-1 Airport_fee;\n  optional double field_id=-1 cbd_congestion_fee;\n}\n",
+      "metadata_bytes": 12011
+    },
+    {
+      "month": "2026-05",
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2026-05.parquet",
+      "head_status": 200,
+      "content_length": "69699174",
+      "last_modified": "Fri, 26 Jun 2026 21:07:20 GMT",
+      "etag": "\"88babcd4eea8fabf135efb5b2b8cfc5c-5\"",
+      "accept_ranges": "bytes",
+      "footer_range_status": 206,
+      "metadata_range_status": 206,
+      "row_count": 4090836,
+      "row_groups": 4,
+      "schema": "<pyarrow._parquet.ParquetSchema object at 0x00000169094488C0>\nrequired group field_id=-1 schema {\n  optional int32 field_id=-1 VendorID;\n  optional int64 field_id=-1 tpep_pickup_datetime (Timestamp(isAdjustedToUTC=false, timeUnit=microseconds, is_from_converted_type=false, force_set_converted_type=false));\n  optional int64 field_id=-1 tpep_dropoff_datetime (Timestamp(isAdjustedToUTC=false, timeUnit=microseconds, is_from_converted_type=false, force_set_converted_type=false));\n  optional int64 field_id=-1 passenger_count;\n  optional double field_id=-1 trip_distance;\n  optional int64 field_id=-1 RatecodeID;\n  optional binary field_id=-1 store_and_fwd_flag (String);\n  optional int32 field_id=-1 PULocationID;\n  optional int32 field_id=-1 DOLocationID;\n  optional int64 field_id=-1 payment_type;\n  optional double field_id=-1 fare_amount;\n  optional double field_id=-1 extra;\n  optional double field_id=-1 mta_tax;\n  optional double field_id=-1 tip_amount;\n  optional double field_id=-1 tolls_amount;\n  optional double field_id=-1 improvement_surcharge;\n  optional double field_id=-1 total_amount;\n  optional double field_id=-1 congestion_surcharge;\n  optional double field_id=-1 Airport_fee;\n  optional double field_id=-1 cbd_congestion_fee;\n}\n",
+      "metadata_bytes": 11228
+    },
+    {
+      "month": "2026-06",
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2026-06.parquet",
+      "head_status": 200,
+      "content_length": "65465637",
+      "last_modified": "Thu, 17 Sep 2026 18:34:43 GMT",
+      "etag": "\"91b7716b26443cce54f6225273edf8e8-4\"",
+      "accept_ranges": "bytes",
+      "footer_range_status": 206,
+      "metadata_range_status": 206,
+      "row_count": 3837248,
+      "row_groups": 4,
+      "schema": "<pyarrow._parquet.ParquetSchema object at 0x0000016909229140>\nrequired group field_id=-1 schema {\n  optional int32 field_id=-1 VendorID;\n  optional int64 field_id=-1 tpep_pickup_datetime (Timestamp(isAdjustedToUTC=false, timeUnit=microseconds, is_from_converted_type=false, force_set_converted_type=false));\n  optional int64 field_id=-1 tpep_dropoff_datetime (Timestamp(isAdjustedToUTC=false, timeUnit=microseconds, is_from_converted_type=false, force_set_converted_type=false));\n  optional int64 field_id=-1 passenger_count;\n  optional double field_id=-1 trip_distance;\n  optional int64 field_id=-1 RatecodeID;\n  optional binary field_id=-1 store_and_fwd_flag (String);\n  optional int32 field_id=-1 PULocationID;\n  optional int32 field_id=-1 DOLocationID;\n  optional int64 field_id=-1 payment_type;\n  optional double field_id=-1 fare_amount;\n  optional double field_id=-1 extra;\n  optional double field_id=-1 mta_tax;\n  optional double field_id=-1 tip_amount;\n  optional double field_id=-1 tolls_amount;\n  optional double field_id=-1 improvement_surcharge;\n  optional double field_id=-1 total_amount;\n  optional double field_id=-1 congestion_surcharge;\n  optional double field_id=-1 Airport_fee;\n  optional double field_id=-1 cbd_congestion_fee;\n  optional binary field_id=-1 request_source (String);\n}\n",
+      "metadata_bytes": 12341
+    },
+    {
+      "month": "2026-07",
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2026-07.parquet",
+      "head_status": 200,
+      "content_length": "61685033",
+      "last_modified": "Thu, 17 Sep 2026 21:03:03 GMT",
+      "etag": "\"2ff2995562ee9e1af375eea6020fdef1-4\"",
+      "accept_ranges": "bytes",
+      "footer_range_status": 206,
+      "metadata_range_status": 206,
+      "row_count": 3530109,
+      "row_groups": 4,
+      "schema": "<pyarrow._parquet.ParquetSchema object at 0x0000016909979BC0>\nrequired group field_id=-1 schema {\n  optional int32 field_id=-1 VendorID;\n  optional int64 field_id=-1 tpep_pickup_datetime (Timestamp(isAdjustedToUTC=false, timeUnit=microseconds, is_from_converted_type=false, force_set_converted_type=false));\n  optional int64 field_id=-1 tpep_dropoff_datetime (Timestamp(isAdjustedToUTC=false, timeUnit=microseconds, is_from_converted_type=false, force_set_converted_type=false));\n  optional int64 field_id=-1 passenger_count;\n  optional double field_id=-1 trip_distance;\n  optional int64 field_id=-1 RatecodeID;\n  optional binary field_id=-1 store_and_fwd_flag (String);\n  optional int32 field_id=-1 PULocationID;\n  optional int32 field_id=-1 DOLocationID;\n  optional int64 field_id=-1 payment_type;\n  optional double field_id=-1 fare_amount;\n  optional double field_id=-1 extra;\n  optional double field_id=-1 mta_tax;\n  optional double field_id=-1 tip_amount;\n  optional double field_id=-1 tolls_amount;\n  optional double field_id=-1 improvement_surcharge;\n  optional double field_id=-1 total_amount;\n  optional double field_id=-1 congestion_surcharge;\n  optional double field_id=-1 Airport_fee;\n  optional double field_id=-1 cbd_congestion_fee;\n  optional binary field_id=-1 request_source (String);\n}\n",
+      "metadata_bytes": 12336
+    },
+    {
+      "month": "2026-08",
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2026-08.parquet",
+      "head_status": 200,
+      "content_length": "59043961",
+      "last_modified": "Thu, 01 Oct 2026 13:38:15 GMT",
+      "etag": "\"29cbf7399f1d6ffc4b505639ccbb0c8d-4\"",
+      "accept_ranges": "bytes",
+      "footer_range_status": 206,
+      "metadata_range_status": 206,
+      "row_count": 3336716,
+      "row_groups": 4,
+      "schema": "<pyarrow._parquet.ParquetSchema object at 0x000001690923DCC0>\nrequired group field_id=-1 schema {\n  optional int32 field_id=-1 VendorID;\n  optional int64 field_id=-1 tpep_pickup_datetime (Timestamp(isAdjustedToUTC=false, timeUnit=microseconds, is_from_converted_type=false, force_set_converted_type=false));\n  optional int64 field_id=-1 tpep_dropoff_datetime (Timestamp(isAdjustedToUTC=false, timeUnit=microseconds, is_from_converted_type=false, force_set_converted_type=false));\n  optional int64 field_id=-1 passenger_count;\n  optional double field_id=-1 trip_distance;\n  optional int64 field_id=-1 RatecodeID;\n  optional binary field_id=-1 store_and_fwd_flag (String);\n  optional int32 field_id=-1 PULocationID;\n  optional int32 field_id=-1 DOLocationID;\n  optional int64 field_id=-1 payment_type;\n  optional double field_id=-1 fare_amount;\n  optional double field_id=-1 extra;\n  optional double field_id=-1 mta_tax;\n  optional double field_id=-1 tip_amount;\n  optional double field_id=-1 tolls_amount;\n  optional double field_id=-1 improvement_surcharge;\n  optional double field_id=-1 total_amount;\n  optional double field_id=-1 congestion_surcharge;\n  optional double field_id=-1 Airport_fee;\n  optional double field_id=-1 cbd_congestion_fee;\n  optional binary field_id=-1 request_source (String);\n}\n",
+      "metadata_bytes": 12334
+    },
+    {
+      "month": "2026-09",
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2026-09.parquet",
+      "head_status": 200,
+      "content_length": "67374896",
+      "last_modified": "Thu, 29 Oct 2026 13:56:04 GMT",
+      "etag": "\"bb076c34e09314350f112e445a7ad37a-4\"",
+      "accept_ranges": "bytes",
+      "footer_range_status": 206,
+      "metadata_range_status": 206,
+      "row_count": 3876044,
+      "row_groups": 4,
+      "schema": "<pyarrow._parquet.ParquetSchema object at 0x0000016909994500>\nrequired group field_id=-1 schema {\n  optional int32 field_id=-1 VendorID;\n  optional int64 field_id=-1 tpep_pickup_datetime (Timestamp(isAdjustedToUTC=false, timeUnit=microseconds, is_from_converted_type=false, force_set_converted_type=false));\n  optional int64 field_id=-1 tpep_dropoff_datetime (Timestamp(isAdjustedToUTC=false, timeUnit=microseconds, is_from_converted_type=false, force_set_converted_type=false));\n  optional int64 field_id=-1 passenger_count;\n  optional double field_id=-1 trip_distance;\n  optional int64 field_id=-1 RatecodeID;\n  optional binary field_id=-1 store_and_fwd_flag (String);\n  optional int32 field_id=-1 PULocationID;\n  optional int32 field_id=-1 DOLocationID;\n  optional int64 field_id=-1 payment_type;\n  optional double field_id=-1 fare_amount;\n  optional double field_id=-1 extra;\n  optional double field_id=-1 mta_tax;\n  optional double field_id=-1 tip_amount;\n  optional double field_id=-1 tolls_amount;\n  optional double field_id=-1 improvement_surcharge;\n  optional double field_id=-1 total_amount;\n  optional double field_id=-1 congestion_surcharge;\n  optional double field_id=-1 Airport_fee;\n  optional double field_id=-1 cbd_congestion_fee;\n  optional binary field_id=-1 request_source (String);\n}\n",
+      "metadata_bytes": 12343
+    }
+  ],
+  "mta": {
+    "metadata": {
+      "rowsUpdatedAt": 1795621151,
+      "viewLastModified": 1795620337,
+      "columns": [
+        {
+          "fieldName": "transit_timestamp",
+          "dataTypeName": "calendar_date"
+        },
+        {
+          "fieldName": "transit_mode",
+          "dataTypeName": "text"
+        },
+        {
+          "fieldName": "station_complex_id",
+          "dataTypeName": "text"
+        },
+        {
+          "fieldName": "station_complex",
+          "dataTypeName": "text"
+        },
+        {
+          "fieldName": "borough",
+          "dataTypeName": "text"
+        },
+        {
+          "fieldName": "payment_method",
+          "dataTypeName": "text"
+        },
+        {
+          "fieldName": "fare_class_category",
+          "dataTypeName": "text"
+        },
+        {
+          "fieldName": "ridership",
+          "dataTypeName": "number"
+        },
+        {
+          "fieldName": "transfers",
+          "dataTypeName": "number"
+        },
+        {
+          "fieldName": "latitude",
+          "dataTypeName": "number"
+        },
+        {
+          "fieldName": "longitude",
+          "dataTypeName": "number"
+        },
+        {
+          "fieldName": "georeference",
+          "dataTypeName": "point"
+        }
+      ]
+    },
+    "max_timestamp": {
+      "query_url": "https://data.ny.gov/resource/5wq4-mkjj.json?%24select=max%28transit_timestamp%29+as+max_timestamp%2Ccount%28%2A%29+as+row_count",
+      "response_sha256": "661ceb5d103e89732eb23a6f11593c82d42d34412d4bf8b6d17bf1f7c043bd25",
+      "rows": [
+        {
+          "max_timestamp": "2026-11-19T23:00:00.000",
+          "row_count": "48456947"
+        }
+      ]
+    },
+    "daily_hour_profile": {
+      "query_url": "https://data.ny.gov/resource/5wq4-mkjj.json?%24select=date_trunc_ymd%28transit_timestamp%29+as+service_date%2Cstation_complex_id%2Ccount%28%2A%29+as+source_rows%2Ccount%28distinct+transit_timestamp%29+as+observed_hours%2Csum%28ridership%29+as+estimated_entries%2Cmin%28transit_timestamp%29+as+first_hour%2Cmax%28transit_timestamp%29+as+last_hour&%24where=transit_mode%3D%27subway%27+AND+station_complex_id+in+%28%27225%27%2C%27607%27%2C%27610%27%2C%27611%27%29+AND+transit_timestamp+%3E%3D+%272026-11-15T00%3A00%3A00%27&%24group=service_date%2Cstation_complex_id&%24order=service_date%2Cstation_complex_id&%24limit=5000",
+      "response_sha256": "f49f203def7d20a3df3e8d08b3dba2ec0a2e7d89828a321cddc0d844680e5310",
+      "rows": [
+        {
+          "service_date": "2026-11-15T00:00:00.000",
+          "station_complex_id": "225",
+          "source_rows": "129",
+          "observed_hours": "24",
+          "estimated_entries": "20234.0",
+          "first_hour": "2026-11-15T00:00:00.000",
+          "last_hour": "2026-11-15T23:00:00.000"
+        },
+        {
+          "service_date": "2026-11-15T00:00:00.000",
+          "station_complex_id": "607",
+          "source_rows": "141",
+          "observed_hours": "24",
+          "estimated_entries": "57060.0",
+          "first_hour": "2026-11-15T00:00:00.000",
+          "last_hour": "2026-11-15T23:00:00.000"
+        },
+        {
+          "service_date": "2026-11-15T00:00:00.000",
+          "station_complex_id": "610",
+          "source_rows": "142",
+          "observed_hours": "24",
+          "estimated_entries": "55284.0",
+          "first_hour": "2026-11-15T00:00:00.000",
+          "last_hour": "2026-11-15T23:00:00.000"
+        },
+        {
+          "service_date": "2026-11-15T00:00:00.000",
+          "station_complex_id": "611",
+          "source_rows": "147",
+          "observed_hours": "24",
+          "estimated_entries": "97708.0",
+          "first_hour": "2026-11-15T00:00:00.000",
+          "last_hour": "2026-11-15T23:00:00.000"
+        },
+        {
+          "service_date": "2026-11-16T00:00:00.000",
+          "station_complex_id": "225",
+          "source_rows": "137",
+          "observed_hours": "24",
+          "estimated_entries": "46803.0",
+          "first_hour": "2026-11-16T00:00:00.000",
+          "last_hour": "2026-11-16T23:00:00.000"
+        },
+        {
+          "service_date": "2026-11-16T00:00:00.000",
+          "station_complex_id": "607",
+          "source_rows": "142",
+          "observed_hours": "24",
+          "estimated_entries": "82488.0",
+          "first_hour": "2026-11-16T00:00:00.000",
+          "last_hour": "2026-11-16T23:00:00.000"
+        },
+        {
+          "service_date": "2026-11-16T00:00:00.000",
+          "station_complex_id": "610",
+          "source_rows": "143",
+          "observed_hours": "24",
+          "estimated_entries": "122596.0",
+          "first_hour": "2026-11-16T00:00:00.000",
+          "last_hour": "2026-11-16T23:00:00.000"
+        },
+        {
+          "service_date": "2026-11-16T00:00:00.000",
+          "station_complex_id": "611",
+          "source_rows": "146",
+          "observed_hours": "24",
+          "estimated_entries": "143016.0",
+          "first_hour": "2026-11-16T00:00:00.000",
+          "last_hour": "2026-11-16T23:00:00.000"
+        },
+        {
+          "service_date": "2026-11-17T00:00:00.000",
+          "station_complex_id": "225",
+          "source_rows": "140",
+          "observed_hours": "24",
+          "estimated_entries": "53162.0",
+          "first_hour": "2026-11-17T00:00:00.000",
+          "last_hour": "2026-11-17T23:00:00.000"
+        },
+        {
+          "service_date": "2026-11-17T00:00:00.000",
+          "station_complex_id": "607",
+          "source_rows": "146",
+          "observed_hours": "24",
+          "estimated_entries": "91484.0",
+          "first_hour": "2026-11-17T00:00:00.000",
+          "last_hour": "2026-11-17T23:00:00.000"
+        },
+        {
+          "service_date": "2026-11-17T00:00:00.000",
+          "station_complex_id": "610",
+          "source_rows": "142",
+          "observed_hours": "24",
+          "estimated_entries": "142723.0",
+          "first_hour": "2026-11-17T00:00:00.000",
+          "last_hour": "2026-11-17T23:00:00.000"
+        },
+        {
+          "service_date": "2026-11-17T00:00:00.000",
+          "station_complex_id": "611",
+          "source_rows": "149",
+          "observed_hours": "24",
+          "estimated_entries": "161578.0",
+          "first_hour": "2026-11-17T00:00:00.000",
+          "last_hour": "2026-11-17T23:00:00.000"
+        },
+        {
+          "service_date": "2026-11-18T00:00:00.000",
+          "station_complex_id": "225",
+          "source_rows": "141",
+          "observed_hours": "24",
+          "estimated_entries": "53890.0",
+          "first_hour": "2026-11-18T00:00:00.000",
+          "last_hour": "2026-11-18T23:00:00.000"
+        },
+        {
+          "service_date": "2026-11-18T00:00:00.000",
+          "station_complex_id": "607",
+          "source_rows": "145",
+          "observed_hours": "24",
+          "estimated_entries": "92271.0",
+          "first_hour": "2026-11-18T00:00:00.000",
+          "last_hour": "2026-11-18T23:00:00.000"
+        },
+        {
+          "service_date": "2026-11-18T00:00:00.000",
+          "station_complex_id": "610",
+          "source_rows": "146",
+          "observed_hours": "24",
+          "estimated_entries": "142861.0",
+          "first_hour": "2026-11-18T00:00:00.000",
+          "last_hour": "2026-11-18T23:00:00.000"
+        },
+        {
+          "service_date": "2026-11-18T00:00:00.000",
+          "station_complex_id": "611",
+          "source_rows": "149",
+          "observed_hours": "24",
+          "estimated_entries": "164294.0",
+          "first_hour": "2026-11-18T00:00:00.000",
+          "last_hour": "2026-11-18T23:00:00.000"
+        },
+        {
+          "service_date": "2026-11-19T00:00:00.000",
+          "station_complex_id": "225",
+          "source_rows": "139",
+          "observed_hours": "24",
+          "estimated_entries": "52839.0",
+          "first_hour": "2026-11-19T00:00:00.000",
+          "last_hour": "2026-11-19T23:00:00.000"
+        },
+        {
+          "service_date": "2026-11-19T00:00:00.000",
+          "station_complex_id": "607",
+          "source_rows": "144",
+          "observed_hours": "24",
+          "estimated_entries": "94572.0",
+          "first_hour": "2026-11-19T00:00:00.000",
+          "last_hour": "2026-11-19T23:00:00.000"
+        },
+        {
+          "service_date": "2026-11-19T00:00:00.000",
+          "station_complex_id": "610",
+          "source_rows": "142",
+          "observed_hours": "24",
+          "estimated_entries": "141554.0",
+          "first_hour": "2026-11-19T00:00:00.000",
+          "last_hour": "2026-11-19T23:00:00.000"
+        },
+        {
+          "service_date": "2026-11-19T00:00:00.000",
+          "station_complex_id": "611",
+          "source_rows": "149",
+          "observed_hours": "24",
+          "estimated_entries": "164352.0",
+          "first_hour": "2026-11-19T00:00:00.000",
+          "last_hour": "2026-11-19T23:00:00.000"
+        }
+      ]
+    },
+    "latest_by_station": {
+      "query_url": "https://data.ny.gov/resource/5wq4-mkjj.json?%24select=station_complex_id%2Cmax%28transit_timestamp%29+as+latest_hour%2Ccount%28%2A%29+as+rows_since_nov15&%24where=transit_mode%3D%27subway%27+AND+station_complex_id+in+%28%27225%27%2C%27607%27%2C%27610%27%2C%27611%27%29+AND+transit_timestamp+%3E%3D+%272026-11-15T00%3A00%3A00%27&%24group=station_complex_id&%24order=station_complex_id",
+      "response_sha256": "90b4043226f2e708cf26df03c215b91306ddea7ac0fbf4bd3f26fb8417656c95",
+      "rows": [
+        {
+          "station_complex_id": "225",
+          "latest_hour": "2026-11-19T23:00:00.000",
+          "rows_since_nov15": "686"
+        },
+        {
+          "station_complex_id": "607",
+          "latest_hour": "2026-11-19T23:00:00.000",
+          "rows_since_nov15": "718"
+        },
+        {
+          "station_complex_id": "610",
+          "latest_hour": "2026-11-19T23:00:00.000",
+          "rows_since_nov15": "715"
+        },
+        {
+          "station_complex_id": "611",
+          "latest_hour": "2026-11-19T23:00:00.000",
+          "rows_since_nov15": "740"
+        }
+      ]
+    },
+    "metadata_by_station": {
+      "query_url": "https://data.ny.gov/resource/5wq4-mkjj.json?%24select=station_complex_id%2Cstation_complex%2Clatitude%2Clongitude%2Ccount%28%2A%29+as+source_rows&%24where=transit_mode%3D%27subway%27+AND+station_complex_id+in+%28%27225%27%2C%27607%27%2C%27610%27%2C%27611%27%29+AND+transit_timestamp+%3E%3D+%272026-11-15T00%3A00%3A00%27&%24group=station_complex_id%2Cstation_complex%2Clatitude%2Clongitude&%24order=station_complex_id%2Csource_rows+DESC&%24limit=100",
+      "response_sha256": "7913a6919c54be1e25e2fdf2a6d93ea63f85da7e1eb2f346ba56193f59b16f88",
+      "rows": [
+        {
+          "station_complex_id": "225",
+          "station_complex": "47-50 Sts-Rockefeller Ctr (B,D,F,M)",
+          "latitude": "40.758663",
+          "longitude": "-73.98133",
+          "source_rows": "686"
+        },
+        {
+          "station_complex_id": "607",
+          "station_complex": "34 St-Herald Sq (B,D,F,M,N,Q,R,W)",
+          "latitude": "40.74964",
+          "longitude": "-73.987885",
+          "source_rows": "718"
+        },
+        {
+          "station_complex_id": "610",
+          "station_complex": "Grand Central-42 St (4,5,6,7,S)",
+          "latitude": "40.75199",
+          "longitude": "-73.977356",
+          "source_rows": "715"
+        },
+        {
+          "station_complex_id": "611",
+          "station_complex": "Times Sq-42 St/Port Authority Bus Terminal (1,2,3,7,A,C,E,N,Q,R,W,S)",
+          "latitude": "40.755745",
+          "longitude": "-73.98758",
+          "source_rows": "740"
+        }
+      ]
+    },
+    "duplicates": {
+      "query_url": "https://data.ny.gov/resource/5wq4-mkjj.json?%24select=station_complex_id%2Ctransit_timestamp%2Cpayment_method%2Cfare_class_category%2Ctransit_mode%2Ccount%28%2A%29+as+duplicate_rows&%24where=transit_mode%3D%27subway%27+AND+station_complex_id+in+%28%27225%27%2C%27607%27%2C%27610%27%2C%27611%27%29+AND+transit_timestamp+%3E%3D+%272026-11-15T00%3A00%3A00%27&%24group=station_complex_id%2Ctransit_timestamp%2Cpayment_method%2Cfare_class_category%2Ctransit_mode&%24having=count%28%2A%29+%3E+1&%24limit=1000",
+      "response_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "rows": []
+    }
+  },
+  "retrieved_complete_at_utc": "2026-11-27T18:27:39.758261+00:00"
+}
