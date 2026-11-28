@@ -1,5 +1,7 @@
 # Phase 15A dashboard redesign
 
+Phase 15A.1 adds a distinct 2026 Historical Simulation context, corrects matched-date and interval presentation, and loads a compact frozen Phase 13 reporting summary on the initial view. See [integration](PHASE15A1_DASHBOARD_INTEGRATION.md), [metric contract](2026_DASHBOARD_METRIC_CONTRACT.md), and [performance review](PHASE15A1_PERFORMANCE_REVIEW.md). The remainder of this page records the original Phase 15A design and validation state.
+
 The React dashboard in `dashboards/app` now separates three analytical contexts: **Retrospective Evaluation**, **Historical Demand**, and **Prospective Forecasts**. The five original analysis views remain under retrospective evaluation. Prospective Forecasts shows an empty state because no genuinely issued forecast is present in the dashboard export. It never reads rehearsal or authorization-request directories.
 
 ## Audit and response

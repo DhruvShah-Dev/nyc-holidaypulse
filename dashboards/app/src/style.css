@@ -17,3 +17,4 @@
 @media(max-width:380px){.filters .field,.secondary-filters .field{min-width:100%}.metrics{grid-template-columns:1fr}.top p{display:none}.method-button{font-size:0}.method-button svg{display:block}}
 @media(max-width:760px){.context-tabs{overflow:visible}.context-tabs button{flex:1;min-width:0;white-space:normal;line-height:1.2;padding:10px 5px;font-size:10px}}
 @media(min-width:761px) and (max-width:1100px){.grid{grid-template-columns:minmax(0,1fr)}}
+.simulation-coverage{margin-top:16px}.simulation-coverage h3{font:800 17px Manrope,sans-serif;margin:0 0 12px}.simulation-coverage p{font-size:12px;line-height:1.6}.simulation-coverage .caption{overflow-wrap:anywhere}.panel .table-scroll{max-width:100%}.panel .table-scroll th,.panel .table-scroll td{vertical-align:top}.panel .table-scroll td{max-width:190px;overflow-wrap:anywhere;white-space:normal}

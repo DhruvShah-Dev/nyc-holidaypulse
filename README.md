@@ -30,7 +30,9 @@
 
 The Phase 5/6 selected policy was frozen before scoring verified 2026 targets. This is an **out-of-time historical simulation using source files captured on November 27, 2026 and explicit availability assumptions**. It is not a blind or prospective test. Complete TLC airport labels end September 30; eligible MTA station labels reach November 19, with declared missing-hour and ambiguous DST days excluded. The original 2025 outputs and policy remain unchanged. [Evaluation protocol](docs/2026_FORECAST_EVALUATION_PROTOCOL.md) · [Full report](reports/2026_FORECAST_GENERALIZATION.md)
 
-At the primary horizon 7, the saved policy's WAPE is **15.25% for airport trips and 8.68% for station entries under Protocol A**, versus **18.82% and 9.07% under Protocol B**. These are separate demand units. Several frozen simple station benchmarks outperform the saved advanced models on matched forecast keys; the 2026 results did not reselect the champion policy. A hypothetical January 2026 refit and target-date weighting sensitivity are reported separately. Genuine prospective issuance remains blocked by missing real issue-time model and feature lineage.
+At the primary horizon 7, the saved policy's WAPE is **15.25% for airport trips and 8.68% for station entries under Protocol A**, versus **18.82% and 9.07% under Protocol B**. These are separate demand units. Several frozen simple station benchmarks outperform the saved advanced models on matched forecast keys; the 2026 results did not reselect the champion policy. A hypothetical January 2026 refit and target-date weighting sensitivity are reported separately. These historical simulations and rehearsals are not prospective evidence.
+
+The local Phase 14C prospective issuer implementation is complete, but its files are outside this dashboard release. Owner-bound authorization and the immutable registry were tested with isolated synthetic inputs; **187 repository tests passed** in that phase's local validation. A genuine forecast requires explicit owner approval and fresh, verified inputs. At the last reported Phase 14D boundary, no genuinely issued forecast was confirmed. The local Phase 15A.1 read-only check found an authorization request and rehearsals, but no issuance ledger or issued package directory. There is no live forecasting service.
 
 | Frozen policy by protocol | Selected station models versus frozen benchmarks |
 |---|---|
@@ -46,7 +48,7 @@ At each midnight New York issue, seven civil-date horizons use known-ahead calen
 
 ## Dashboard
 
-The Phase 15A interface separates observed historical demand, retrospective forecast evaluation, and a reserved prospective forecast view. [Redesign notes](docs/PHASE15A_UI_REDESIGN.md) · [design system](docs/PHASE15A_DESIGN_SYSTEM.md) · [validation](data/validation/PHASE15A_VALIDATION_SUMMARY.md)
+The Phase 15A.1 interface separates observed historical demand, 2025 forecast evaluation, the frozen 2026 historical simulation, and a reserved prospective forecast view. The initial simulation view loads a compact reporting export; 2025 row-level records load only when its evaluation is opened. [Integration](docs/PHASE15A1_DASHBOARD_INTEGRATION.md) · [metric contract](docs/2026_DASHBOARD_METRIC_CONTRACT.md) · [performance](docs/PHASE15A1_PERFORMANCE_REVIEW.md) · [design system](docs/PHASE15A_DESIGN_SYSTEM.md) · [validation](data/validation/PHASE15A1_VALIDATION_SUMMARY.md)
 
 Screenshots: [desktop overview](dashboards/screenshots/phase15a/after/executive-overview-desktop.png) · [mobile overview](dashboards/screenshots/phase15a/after/executive-overview-mobile.png) · [historical demand](dashboards/screenshots/phase15a/after/historical-demand-desktop.png) · [prospective empty state](dashboards/screenshots/phase15a/after/prospective-empty-desktop.png). The [Phase 15A screenshot set](dashboards/screenshots/phase15a/) includes before views and desktop, tablet, and mobile captures of every redesigned view.
 
