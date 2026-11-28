@@ -8,7 +8,7 @@
 
 **Tags:** `transportation-analytics` · `time-series-forecasting` · `holiday-demand` · `nyc-open-data` · `forecast-reliability` · `data-visualization`
 
-![NYC HolidayPulse dashboard executive overview, showing historical forecast accuracy, protocol controls and separate airport and station results.](dashboards/screenshots/executive-overview-desktop.png)
+![NYC HolidayPulse dashboard executive overview, showing historical forecast accuracy, protocol controls and separate airport and station results.](dashboards/screenshots/phase15a/after/executive-overview-desktop.png)
 
 <p align="center"><em>Executive dashboard: historical 2025 evaluation, with distinct airport and station measures.</em></p>
 
@@ -45,6 +45,10 @@ The original evaluation source period is **2022-01-01 through 2025-12-31**; the 
 At each midnight New York issue, seven civil-date horizons use known-ahead calendar features and availability-safe demand history. Protocol **A** assumes a hypothetical timely feed. Protocol **B** simulates TLC month-end +150 days and MTA +28 days; these are assumed delays, not recovered publication vintages. Frozen seasonal baselines are compared with ElasticNet, histogram gradient boosting and LightGBM candidates using 2024 validation. Corrected residual intervals and planning indicators are evaluated retrospectively. [Architecture](docs/PROJECT_ARCHITECTURE.md) · [leakage controls](docs/LEAKAGE_RISK_REGISTER.md)
 
 ## Dashboard
+
+The Phase 15A interface separates observed historical demand, retrospective forecast evaluation, and a reserved prospective forecast view. [Redesign notes](docs/PHASE15A_UI_REDESIGN.md) · [design system](docs/PHASE15A_DESIGN_SYSTEM.md) · [validation](data/validation/PHASE15A_VALIDATION_SUMMARY.md)
+
+Screenshots: [desktop overview](dashboards/screenshots/phase15a/after/executive-overview-desktop.png) · [mobile overview](dashboards/screenshots/phase15a/after/executive-overview-mobile.png) · [historical demand](dashboards/screenshots/phase15a/after/historical-demand-desktop.png) · [prospective empty state](dashboards/screenshots/phase15a/after/prospective-empty-desktop.png). The [Phase 15A screenshot set](dashboards/screenshots/phase15a/) includes before views and desktop, tablet, and mobile captures of every redesigned view.
 
 Five static React/TypeScript pages cover executive results, airport trips, subway entries, model reliability and holiday planning. Controls select protocol, horizon, period, family, location, holiday, target dates and issue-feasibility audit mode. The app reads generated JSON only; there is no backend or credential. Taxi trips and station entries are never pooled into one demand total. [Design](docs/DASHBOARD_DESIGN.md) · [metric definitions](docs/DASHBOARD_METRIC_DEFINITIONS.md)
 
