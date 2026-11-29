@@ -1,0 +1,13 @@
+# December 2026 controlled issuance runbook
+
+Phase 14C provides separate preparation, owner approval, genuine issue, recovery and verification commands. Its validation used synthetic issuance inputs and non-issued real-clock rehearsals. No genuine forecast was confirmed at publication review. Follow the [owner approval checklist](FIRST_ISSUANCE_APPROVAL_CHECKLIST.md), [authorization protocol](PROSPECTIVE_OWNER_AUTHORIZATION.md) and [transaction procedure](ISSUANCE_TRANSACTION_AND_RECOVERY.md) before any genuine run. This document does not grant approval.
+
+The `prospective_next_full_day_v1` convention targets tomorrow at horizon 1 and the seventh following New York local date at horizon 7. The earliest horizon-7 issue dates are December 18 for Christmas Day, December 24 for New Year's Eve and December 25 for New Year's Day. These are calendar opportunities, conditional on fresh dependencies, quality gates, an approved exact request hash and a successful issue. Historical midnight simulations use a separate convention.
+
+1. From the repository root, capture official source state with `python src/capture_prospective_sources.py --download`. Review the acquisition audit, original bytes and hashes, observed dates and publisher metadata. An unavailable TLC file is a documented delay.
+2. If new data was captured, run `python src/build_current_2026_targets.py` to build and validate a new target version. Do not overwrite frozen `v2026` targets. Exclude partial or ambiguous service days according to the existing quality rules.
+3. Run `python src/issue_prospective_forecast.py rehearse` at the actual clock time. Inspect all 56 row preflights, source and model lineage, freshness, prediction units, interval status and package checksums. This produces a **non-issued rehearsal** only.
+4. If the owner chooses to issue, use the separate preparation, exact-hash approval and `issue <request-id>` procedure in the linked authorization documents. The issue command must recheck dependencies and the real issue instant. Verify the committed ledger and package afterward. Do not treat a rehearsal or prepared request as an issued forecast.
+5. If source freshness, target quality, refit, artifact integrity or approval fails, record a no-issue decision. Reuse an older fit only if the versioned policy, freshness and preflight gates pass. Join actual outcomes later, after source capture and validation.
+
+The project freshness hard gates are 180 days for taxi history and 35 days for station history. The fitted Phase 14A model is development-selected. New eligible labels require a reviewed refit before genuine issuance. Prediction intervals remain unavailable; no scheduled job or dashboard publication is configured here.

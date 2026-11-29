@@ -22,6 +22,7 @@ venv/
 *.pbix
 data/raw/**
 data/processed/**
+data/prospective/**
 data/features/**
 !data/features/
 !data/features/feature_registry.csv

@@ -1,5 +1,7 @@
 # Phase 11B proposed implementation roadmap
 
+**Phase 14B update, November 27, 2026:** The actual-clock next-full-day rehearsal and atomic non-issued package are implemented. The former same-day 09:00 horizon dates below apply only to the older proposal and historical convention. For `prospective_next_full_day_v1`, horizon 7 targets local issue date plus seven days: December 18 for Christmas, December 24 for New Year's Eve and December 25 for New Year's Day. Genuine issuance, scheduling and publication remain separate future work subject to owner approval. See [issuance protocol](PROSPECTIVE_ISSUANCE_PROTOCOL.md).
+
 **Status:** items 1–3 completed in Phase 11B on November 27, 2026; Phase 12 implemented item 4's integrity gate and audit, while boundary prediction repair and items 5–7 remain proposed for a separately authorized phase. Phase 11A stopped at source audit, contracts and tests. The existing 2022–2025 target tables, model files, forecasts and dashboard remain frozen. Do not publish a live forecast without a separate readiness decision.
 
 1. **Snapshot and inventory:** recheck official TLC listing and MTA max observation at each run. Download only approved 2026 partitions into immutable content-addressed paths, record URL, HTTP metadata, first-seen time, byte count and SHA-256. Capture paginated raw MTA rows/response hashes and exact SoQL filters. Fail on truncation or changed checksum. Budget at least 2 GiB working disk for the currently listed nine yellow files and monitor spill.
@@ -23,3 +25,11 @@ At horizon 7, target date = issue date + 6 local calendar days. The first seven-
 # Phase 13 execution update — November 27, 2026
 
 The evaluation policy is frozen at `data/forecasts/evaluation_2026/v1/evaluation_policy.json` with a companion checksum. Versioned 2026 features, Track A historical-simulation predictions, exact-key baseline comparisons, demand drift, hypothetical January refits, target-date weighting sensitivity, preflight audit fields, and a prospective dry run are complete. See the Phase 13 report and protocol. The frozen 2025 artifacts were not modified. Phase 14 must resolve actual capture and fit chronology and run a real issue-time readiness gate before issuing any future forecast. Christmas/New Year dates remain opportunities only.
+
+## Phase 14A implementation update — November 27, 2026
+
+Actual source capture and historical raw-byte verification, versioned current-target rebuild command, eligible training assembly, timestamped fitted point model and preprocessing, issue-time features, and a non-issued dry run are implemented. The 09:00 local prospective convention is separate from historical midnight simulation. A future controlled issue still requires a new real-time preflight and Phase 14B authorization. See the prospective architecture and December runbook. No job, publication or forecast issue is configured.
+
+## Phase 14C status
+
+The local owner-approved prospective issue path and append-only registry are implemented and tested with synthetic inputs. Real-clock rehearsal remains non-issued. The next step is owner review of a fresh authorization request, then an explicit first genuine `issue` command within its window. The local account and host clock do not provide independent identity or time attestation. See `PROSPECTIVE_OWNER_AUTHORIZATION.md`, `ISSUANCE_TRANSACTION_AND_RECOVERY.md` and `FIRST_ISSUANCE_APPROVAL_CHECKLIST.md`.

@@ -38,6 +38,13 @@ def capture_id(prefix, source, content_hash, captured_at):
     return f"{prefix}-{h}"
 
 
+def parquet_observed_range(meta, field):
+    index = meta.schema.names.index(field)
+    stats = [meta.row_group(i).column(index).statistics for i in range(meta.num_row_groups)]
+    stats = [s for s in stats if s is not None and s.has_min_max]
+    return [str(min(s.min for s in stats)), str(max(s.max for s in stats))] if stats else None
+
+
 def save(data):
     MANIFEST.parent.mkdir(parents=True, exist_ok=True)
     tmp = MANIFEST.with_suffix(".json.tmp")
@@ -78,6 +85,8 @@ def tlc_one(month, previous):
                     "retrieval_timestamp_basis": "filesystem_last_write_after_completed_transfer",
                     "sha256": cached.parent.name,
                     "size_bytes": size, "row_count": meta.num_rows, "row_groups": meta.num_row_groups,
+                    "actual_observed_pickup_range": parquet_observed_range(meta, "tpep_pickup_datetime"),
+                    "actual_observed_dropoff_range": parquet_observed_range(meta, "tpep_dropoff_datetime"),
                     "schema_fingerprint": hashlib.sha256(str(schema).encode()).hexdigest(),
                     "schema": str(schema), "publisher_last_modified_http": head.headers.get("Last-Modified"),
                     "etag": etag, "local_path": str(cached.relative_to(ROOT)).replace("\\", "/"),
@@ -119,6 +128,8 @@ def tlc_one(month, previous):
             return {"source": "NYC TLC yellow taxi", "source_url": url, "partition": key,
                     "reporting_period": key, "retrieved_at_utc": captured_at, "sha256": digest,
                     "size_bytes": size, "row_count": meta.num_rows, "row_groups": meta.num_row_groups,
+                    "actual_observed_pickup_range": parquet_observed_range(meta, "tpep_pickup_datetime"),
+                    "actual_observed_dropoff_range": parquet_observed_range(meta, "tpep_dropoff_datetime"),
                     "schema_fingerprint": hashlib.sha256(str(schema).encode()).hexdigest(),
                     "schema": str(schema), "publisher_last_modified_http": head.headers.get("Last-Modified"),
                     "etag": etag, "local_path": str(final.relative_to(ROOT)).replace("\\", "/"),
@@ -129,11 +140,11 @@ def tlc_one(month, previous):
             time.sleep(2 ** attempt)
 
 
-def acquire_tlc():
+def acquire_tlc(months=range(1, 10)):
     manifest = existing()
     prior = manifest["tlc"]
     with ThreadPoolExecutor(max_workers=5) as pool:
-        jobs = {pool.submit(tlc_one, m, prior.get(f"2026-{m:02d}")): m for m in range(1, 10)}
+        jobs = {pool.submit(tlc_one, m, prior.get(f"2026-{m:02d}")): m for m in months}
         for job in as_completed(jobs):
             m = jobs[job]
             record = job.result()
@@ -159,7 +170,7 @@ def mta_request(params):
             time.sleep(2 ** attempt)
 
 
-def acquire_mta():
+def acquire_mta(force_refresh=False):
     manifest = existing()
     refresh_mta_metadata(manifest)
     ids = "('225','607','610','611')"
@@ -181,7 +192,7 @@ def acquire_mta():
                       "$where": where, "$order": "transit_timestamp,station_complex_id,payment_method,fare_class_category",
                       "$limit": 50000, "$offset": offset}
             old = next((p for p in manifest["mta"].get(f"2026-{month:02d}", {}).get("pages", []) if p["offset"] == offset), None)
-            if old and (ROOT / old["local_path"]).is_file() and sha(ROOT / old["local_path"]) == old["sha256"]:
+            if old and not force_refresh and (ROOT / old["local_path"]).is_file() and sha(ROOT / old["local_path"]) == old["sha256"]:
                 pages.append(old)
                 continue
             url, body, rows = mta_request(params)
@@ -196,6 +207,8 @@ def acquire_mta():
                 path.write_bytes(body)
             page = {"offset": offset, "limit": 50000, "rows": len(rows), "query_url": url,
                     "sha256": digest, "size_bytes": len(body), "retrieved_at_utc": utc(),
+                    "schema_fingerprint": hashlib.sha256(json.dumps(sorted(rows[0]) if rows else []).encode()).hexdigest(),
+                    "actual_observed_timestamp_range": [min(r["transit_timestamp"] for r in rows), max(r["transit_timestamp"] for r in rows)] if rows else None,
                     "local_path": str(path.relative_to(ROOT)).replace("\\", "/")}
             pages.append(page)
             manifest["mta"][f"2026-{month:02d}"] = {"pages": pages, "status": "partial"}
@@ -204,10 +217,12 @@ def acquire_mta():
             raise ValueError("MTA page count mismatch")
         digest = hashlib.sha256("".join(p["sha256"] for p in pages).encode()).hexdigest()
         captured_at=utc()
+        observed_ranges=[p.get("actual_observed_timestamp_range") for p in pages if p.get("actual_observed_timestamp_range")]
         manifest["mta"][f"2026-{month:02d}"] = {"source": "MTA Subway Hourly Ridership: Beginning 2025",
             "dataset_id": "5wq4-mkjj", "reporting_period": f"2026-{month:02d}", "where": where,
             "expected_rows": expected, "pages": pages, "count_response_sha256": hashlib.sha256(count_body).hexdigest(),
             "latest_observed_at_extraction": latest, "retrieved_at_utc": captured_at, "status": "verified",
+            "actual_observed_timestamp_range": [min(x[0] for x in observed_ranges), max(x[1] for x in observed_ranges)] if observed_ranges else None,
             "source_snapshot_id": capture_id(f"mta-2026-{month:02d}",where,digest,captured_at)}
         save(manifest)
         print(f"MTA {month:02d}: {expected:,} rows {len(pages)} pages", flush=True)
@@ -249,8 +264,10 @@ def refresh_mta_metadata(manifest=None):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("source", choices=("tlc", "mta", "mta-metadata"))
+    p.add_argument("--months", nargs="*", type=int, default=list(range(1, 10)))
+    p.add_argument("--force-refresh", action="store_true")
     a = p.parse_args()
     MANIFEST = RAW / ("tlc_manifest.json" if a.source=="tlc" else "mta_manifest.json")
-    if a.source=="tlc":acquire_tlc()
-    elif a.source=="mta":acquire_mta()
+    if a.source=="tlc":acquire_tlc(a.months)
+    elif a.source=="mta":acquire_mta(a.force_refresh)
     else:refresh_mta_metadata()

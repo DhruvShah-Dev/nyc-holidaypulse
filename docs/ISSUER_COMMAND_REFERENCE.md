@@ -1,0 +1,7 @@
+# Issuer command reference
+
+From the repository root, run `python src/issue_prospective_forecast.py rehearse`. It reads the actual system clock, uses the fixed Phase 14A fitted model `model:20261128T014455920397Z-f47f4fd2`, and writes a uniquely named non-issued package. The command prints the package path, row/preflight counts, manifest hash, measured runtime and package size. Inspect `audit.json`, `records.json` and `manifest.json` in that package. Verify `records_sha256` and `audit_sha256` against the files. The audit's `started_at`, `completed_at` and manifest `committed_at` are distinct actual events.
+
+Phase 14C adds `prepare-authorization`, `approve-authorization <request-id> <exact-request-sha256>`, `issue <request-id>`, `recover`, and `verify --package <path>`. Preparation writes a request but does not approve it. Approval is a separate explicit owner-account action. `issue` requires that exact approval, a valid window and unchanged dependencies; it writes a new issued package and a single-use SQLite registry row. `recover` quarantines orphan packages and checks committed rows. See [owner authorization](PROSPECTIVE_OWNER_AUTHORIZATION.md) and [transaction recovery](ISSUANCE_TRANSACTION_AND_RECOVERY.md). Phase 14C testing never invoked `issue` on real project inputs.
+
+Historical simulation remains in `src/evaluate_2026_frozen_policy.py`. The older `src/dry_run_prospective_forecast.py` uses a proposed 09:00 timestamp and saves no points. Only `rehearse` is the actual-clock integration exercise.

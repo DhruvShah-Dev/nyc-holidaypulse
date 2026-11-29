@@ -1,0 +1,7 @@
+# Prospective data freshness policy v1
+
+The existing `prospective_policy_v1` declares hard maximum age for the latest eligible service date: 180 New York calendar days for taxi and 35 for station entries. These are project governance thresholds, not publisher SLAs. The issuer blocks when they are exceeded. It separately blocks absent source families, missing freshness evidence, checksum failure, and source coverage newer than the quality-gated target vintage.
+
+The audit distinguishes source capture timestamp, latest observed service date, latest eligible label date, and the exact same-weekday reference service date used per row. Snapshot recency does not make an old service date current. An unavailable TLC month is a coverage delay and a risk to relevance; it is not replaced by an assumed publication date. Phase 14B taxi labels end September 30, 2026 (58 days old on the November 27 run) and station labels end November 19 (8 days old); both are within the existing hard gates. The taxi data may still be less representative of late-November demand. `request_source` comparability remains a documented uncertainty. No new authoritative freshness SLA is asserted.
+
+Before any future issue, capture official source state, build a new target vintage for new eligible labels, and reassess these ages. A new source version must receive a new ID and hash. Never modify a previously captured snapshot or fitted model in place.

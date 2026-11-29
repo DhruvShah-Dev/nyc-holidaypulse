@@ -49,15 +49,17 @@ def snapshot_id(items):
     return "v2026-" + hashlib.sha256("|".join(hashes).encode()).hexdigest()[:20]
 
 
-def tlc():
+def tlc(dynamic=False):
     m = manifest("tlc")["tlc"]
-    required = [f"2026-{i:02d}" for i in range(1, 10)]
-    if sorted(m) != required or any(m[k]["status"] != "verified" for k in required):
-        raise ValueError("exact nine-file TLC inventory is not verified")
-    legacy = json.loads((VAL / "tlc_files.json").read_text(encoding="utf-8"))["records"]["2025-12"]
+    months = sorted(int(k[-2:]) for k, v in m.items() if v.get("status") == "verified") if dynamic else list(range(1, 10))
+    required = [f"2026-{i:02d}" for i in range(1, max(months) + 1)]
+    if months != list(range(1, max(months) + 1)) or (not dynamic and max(months) != 9) or any(m[k]["status"] != "verified" for k in required):
+        raise ValueError("contiguous verified TLC inventory required")
+    end_day = date(2027, 1, 1) if max(months) == 12 else date(2026, max(months) + 1, 1)
+    legacy = json.loads((ROOT / "data/validation/tlc_files.json").read_text(encoding="utf-8"))["records"]["2025-12"]
     if legacy["status"] != "verified":
         raise ValueError("December 2025 source not verified")
-    sources = {k: (ROOT / v["local_path"], v["sha256"]) for k, v in m.items()}
+    sources = {k: (ROOT / m[k]["local_path"], m[k]["sha256"]) for k in required}
     dec = ROOT / legacy["local_path"]
     if digest(dec) != legacy["sha256"]:
         raise ValueError("December 2025 source checksum mismatch")
@@ -65,7 +67,7 @@ def tlc():
     for k, (path, expected) in sources.items():
         if digest(path) != expected:
             raise ValueError(f"TLC source checksum mismatch: {k}")
-    sid = snapshot_id([f"{v['sha256']}|{v['retrieved_at_utc']}|{v['source_url']}" for v in m.values()]
+    sid = snapshot_id([f"{m[k]['sha256']}|{m[k]['retrieved_at_utc']}|{m[k]['source_url']}" for k in required]
                       + [f"{legacy['sha256']}|{legacy.get('downloaded_at_utc')}|{legacy.get('url')}"])
     con = duckdb.connect()
     con.execute("SET threads=4")
@@ -141,7 +143,7 @@ def tlc():
                                  "excluded_near_midnight_rows":candidate_midnight-accepted_midnight})
             query = f"""SELECT CAST({ts} AS DATE), {zone_col}, count(*) FROM q
                 WHERE in_month AND chronological AND duration_ok AND {zone_col} IN (132,138)
-                  AND CAST({ts} AS DATE) BETWEEN DATE '2026-01-01' AND DATE '2026-10-01'
+                  AND CAST({ts} AS DATE) BETWEEN DATE '2026-01-01' AND DATE '{end_day.isoformat()}'
                 GROUP BY 1,2 ORDER BY 1,2"""
             for day, zone, n in con.execute(query).fetchall():
                 lineage.append({"service_date": day, "series_id": f"{AIRPORTS[zone]}_{direction}",
@@ -157,7 +159,7 @@ def tlc():
                                  "accepted_airport_directional_rows":n,"accepted_near_midnight_rows":midnight})
                 qdaily = f"""SELECT CAST({ts} AS DATE),{zone_col},count(*) FROM q
                     WHERE {extra} AND {zone_col} IN (132,138)
-                    AND CAST({ts} AS DATE) BETWEEN DATE '2026-01-01' AND DATE '2026-10-01'
+                    AND CAST({ts} AS DATE) BETWEEN DATE '2026-01-01' AND DATE '{end_day.isoformat()}'
                     GROUP BY 1,2"""
                 for d,z,n in con.execute(qdaily).fetchall():
                     scenario_daily.append({"service_date":d,"series_id":f"{AIRPORTS[z]}_{direction}",
@@ -170,7 +172,7 @@ def tlc():
         by_key[(r["service_date"],r["series_id"])].append(r)
     daily = []
     day = date(2026,1,1)
-    while day <= date(2026,10,1):
+    while day <= end_day:
         for airport, zone in (("jfk",132),("lga",138)):
             for direction in ("pickup","dropoff"):
                 series = f"{airport}_{direction}"

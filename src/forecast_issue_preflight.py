@@ -73,7 +73,7 @@ def legacy_model_manifest(path: Path, metadata: dict, *, protocol: str, series: 
 
 def preflight(*, issue_timestamp, target_series, horizons, protocol, source_snapshots, model,
               preprocessing, features, calibration=None, issue_mode="prospective", target_dates=None,
-              require_intervals=False):
+              require_intervals=False, issue_convention="historical_midnight"):
     issue = instant(issue_timestamp)
     if issue is None:
         raise ManifestError("issue_timestamp_required")
@@ -82,13 +82,18 @@ def preflight(*, issue_timestamp, target_series, horizons, protocol, source_snap
     reasons, missing, unknown = set(), set(), set()
     issue_local = issue.astimezone(NY)
     issue_day = issue_local.date()
-    if issue_local.time().isoformat() != "00:00:00":
+    if issue_convention not in {"historical_midnight", "prospective_actual_time", "prospective_next_full_day_v1"}:
+        raise ManifestError("invalid_issue_convention")
+    if issue_convention in {"prospective_actual_time", "prospective_next_full_day_v1"} and issue_mode != "prospective":
+        reasons.add("issue_convention_mode_mismatch")
+    if issue_convention == "historical_midnight" and issue_local.time().isoformat() != "00:00:00":
         reasons.add("non_midnight_issue")
     horizons = list(horizons)
     if not horizons or any(type(h) is not int or h < 1 or h > 7 for h in horizons):
         reasons.add("unsupported_horizon")
+    offset = 1 if issue_convention == "prospective_next_full_day_v1" else 0
     if target_dates is not None and (len(target_dates) != len(horizons) or any(
-            calendar_date(d) != issue_day + timedelta(days=h - 1) for h, d in zip(horizons, target_dates) if 1 <= h <= 7)):
+            calendar_date(d) != issue_day + timedelta(days=h - 1 + offset) for h, d in zip(horizons, target_dates) if 1 <= h <= 7)):
         reasons.add("invalid_target_date")
 
     artifacts = {"model": model, "preprocessing": preprocessing, "feature_snapshot": features}
@@ -194,8 +199,10 @@ def preflight(*, issue_timestamp, target_series, horizons, protocol, source_snap
                 unknown.add("source_availability_unverified")
             elif assumed > issue_day:
                 reasons.add("source_snapshot_unavailable")
-    if protocol not in {"recent_data", "publication_aware"}:
+    if protocol not in {"recent_data", "publication_aware", "actual_snapshot"}:
         reasons.add("undefined_source_availability_policy")
+    if issue_mode == "prospective" and issue_convention in {"prospective_actual_time", "prospective_next_full_day_v1"} and protocol != "actual_snapshot":
+        reasons.add("prospective_requires_actual_snapshot_protocol")
     if calibration:
         for residual in calibration.get("residuals", []):
             r_issue = instant(residual.get("prediction_issue_at_utc"))
@@ -213,5 +220,5 @@ def preflight(*, issue_timestamp, target_series, horizons, protocol, source_snap
               "provenance_unverified" if unknown else "issue_feasible")
     return {"status": status, "issue_mode": issue_mode, "issue_at_utc": issue.isoformat().replace("+00:00", "Z"),
             "issue_at_ny": issue_local.isoformat(), "target_series": target_series,
-            "horizons": horizons, "expected_target_dates": [(issue_day + timedelta(days=h - 1)).isoformat() if type(h) is int and 1 <= h <= 7 else None for h in horizons],
+            "horizons": horizons, "expected_target_dates": [(issue_day + timedelta(days=h - 1 + offset)).isoformat() if type(h) is int and 1 <= h <= 7 else None for h in horizons],
             "reasons": sorted(reasons | {"missing_required_artifact:" + x for x in missing} | unknown)}

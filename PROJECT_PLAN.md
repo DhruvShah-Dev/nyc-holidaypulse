@@ -1,5 +1,9 @@
 # Project plan
 
+## Phase 14B — November 27, 2026
+
+An actual-clock, non-issued issuer rehearsal validates source/model/feature lineage, row preflight, complete daily next-day horizon dates, points and an atomic checksum package. In Phase 14B, genuine `issue` was disabled; Phase 14C subsequently added a gated issue path. The Phase 14A 09:00 same-day proposal is replaced for complete-day prospective use by the versioned `prospective_next_full_day_v1` convention; historical midnight simulation is unchanged. Intervals remain unavailable. See `docs/PROSPECTIVE_ISSUANCE_PROTOCOL.md`, `docs/PROSPECTIVE_DATA_FRESHNESS_POLICY.md` and `data/validation/PHASE14B_VALIDATION_SUMMARY.md`. The first genuine issue requires explicit owner authorization. No dashboard publication, schedule or issued forecast was created.
+
 ## Phase boundary
 
 Phase 1 established target design; Phase 2 acquired and validated historical TLC/MTA data; Phase 3 completed exploratory analysis; Phase 4 built origin-safe feature tables. Phase 5 fitted five simple baselines and froze a 2024-selected benchmark. Phase 6 trained advanced models and selected a policy on 2024 validation. Phase 7 added residual intervals and historical alert evaluation. Phase 8 audited prediction and label availability, versioned a corrected interval policy, and exported historical reporting and planning tables. Phase 9 built a static five-page dashboard. Phase 10 prepared the executive case study, verified metric manifest, portfolio figures, browser payload reduction, accessibility improvements and publication audit. The public repository release uses an MIT code license; the static dashboard workflow remains manual. See [case study](reports/NYC_HOLIDAYPULSE_CASE_STUDY.md), [architecture](docs/PROJECT_ARCHITECTURE.md), [readiness](docs/PUBLICATION_READINESS.md) and [Phase 10 validation](data/validation/PHASE10_VALIDATION_SUMMARY.md). No live operational forecast or Pages deployment exists.
@@ -45,6 +49,14 @@ Yellow-only counts describe one service segment. An all-service airport total wo
 # Phase 13 update — November 27, 2026
 
 The 2026 historical-simulation evaluation is implemented in `data/forecasts/evaluation_2026/v1/` under a policy frozen before scoring. The original Phase 5/6 champion and benchmark policies and all 2025 outputs remain unchanged. Track A scores saved estimators and frozen deterministic rules; a separate hypothetical January 2026 refit and target-date weighting sensitivity are exploratory. See `reports/2026_FORECAST_GENERALIZATION.md` and `docs/2026_FORECAST_EVALUATION_PROTOCOL.md`. The prospective dry run is blocked by missing real issue-time model/feature lineage; no future forecast was issued. Phase 14 should establish actual captured snapshots, timestamped fits, immutable model/preprocessing manifests, eligible calibration if used, and a successful real prospective preflight before any December 19 opportunity.
+
+## Phase 14A update — November 27, 2026
+
+A separate `prospective_policy_v1` and actual-snapshot pipeline now verify archived source bytes, assemble quality-gated labels, fit a timestamped simple point model, create issue-time features, and run the Phase 12 preflight at a proposed 09:00 New York issue. The development-selected rule uses the latest eligible same-weekday observation, with a train-only weekday median fallback. The dry run records no issued forecast. Intervals remain unavailable. See [architecture](docs/PROSPECTIVE_FORECAST_ARCHITECTURE.md), [refit policy](docs/PROSPECTIVE_MODEL_REFIT_POLICY.md), [runbook](docs/DECEMBER_2026_FORECAST_RUNBOOK.md), and [validation](data/validation/PHASE14A_VALIDATION_SUMMARY.md). No Phase 14B issuance or scheduling is authorized.
+
+## Phase 14C — authorized prospective issuer
+
+Implemented local owner approval, exact dependency checks, actual-clock issue code path, immutable issued package, SQLite single-use ledger and orphan recovery. Isolated tests exercise genuine issuance using synthetic data only. The first genuine forecast remains an explicit owner action; Phase 14C did not issue, publish, deploy, schedule, commit or push. See `docs/PROSPECTIVE_OWNER_AUTHORIZATION.md` and `data/validation/PHASE14C_VALIDATION_SUMMARY.md`.
 
 ## Phase 15A.1 — dashboard integration
 
