@@ -1,16 +1,16 @@
-# NYC HolidayPulse
+# NYC HolidayPulse — Holiday Transportation Demand Forecasting & Intelligence
 
 [![MIT License](https://img.shields.io/badge/code%20license-MIT-blue.svg)](LICENSE) [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](requirements.txt) [![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)](dashboards/app/package.json) [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](dashboards/app/package.json)
 
-**Historical holiday transportation demand forecasts for four NYC airport yellow-taxi trip flows and four subway station-entry series.** The project evaluates seven-day forecasts on a previously inspected 2025 holdout and a separately frozen 2026 historical simulation. Public-data timing and source quality are central to both evaluations. This is an independent portfolio analysis, not a live service.
+**How accurately can public data anticipate NYC holiday transportation demand?** NYC HolidayPulse tracks four airport yellow-taxi trip flows and four estimated subway station-entry series, then evaluates seven-day forecasts against eligible historical observations. The 2025 issue-feasible Protocol B horizon-7 WAPE was **8.67% for airport trips** and **6.36% for station entries**. The frozen 2026 historical simulation scored **18.82%** and **9.07%** under the same protocol. These are different source populations and demand units, and the 2025 test was previously inspected. This is an independent portfolio analysis, not a live service.
 
-**Explore:** [2026 generalization report](reports/2026_FORECAST_GENERALIZATION.md) · [Executive case study](reports/NYC_HOLIDAYPULSE_CASE_STUDY.md) · [Dashboard source](dashboards/app/) · [2025 verified metrics](reports/PORTFOLIO_METRICS.json) · [Architecture](docs/PROJECT_ARCHITECTURE.md)
+**Explore:** [Dashboard source](dashboards/app/) · [2026 simulation screenshot](dashboards/screenshots/phase15a1/2026-simulation-desktop.png) · [Executive case study](reports/NYC_HOLIDAYPULSE_CASE_STUDY.md) · [2026 generalization report](reports/2026_FORECAST_GENERALIZATION.md) · [2025 verified metrics](reports/PORTFOLIO_METRICS.json) · [Release readiness](docs/PHASE15B_DASHBOARD_RELEASE.md)
 
 **Tags:** `transportation-analytics` · `time-series-forecasting` · `holiday-demand` · `nyc-open-data` · `forecast-reliability` · `data-visualization`
 
-![NYC HolidayPulse dashboard executive overview, showing historical forecast accuracy, protocol controls and separate airport and station results.](dashboards/screenshots/phase15a/after/executive-overview-desktop.png)
+![NYC HolidayPulse 2026 historical simulation dashboard, showing separate airport taxi and station-entry WAPE, matched benchmarks and coverage.](dashboards/screenshots/phase15a1/2026-simulation-desktop.png)
 
-<p align="center"><em>Executive dashboard: historical 2025 evaluation, with distinct airport and station measures.</em></p>
+<p align="center"><em>2026 historical simulation: separate taxi-trip and station-entry measures. Publication awaits owner approval.</em></p>
 
 ## At a glance
 
@@ -50,7 +50,7 @@ At each midnight New York issue, seven civil-date horizons use known-ahead calen
 
 The Phase 15A.1 interface separates observed historical demand, 2025 forecast evaluation, the frozen 2026 historical simulation, and a reserved prospective forecast view. The initial simulation view loads a compact reporting export; 2025 row-level records load only when its evaluation is opened. [Integration](docs/PHASE15A1_DASHBOARD_INTEGRATION.md) · [metric contract](docs/2026_DASHBOARD_METRIC_CONTRACT.md) · [performance](docs/PHASE15A1_PERFORMANCE_REVIEW.md) · [design system](docs/PHASE15A_DESIGN_SYSTEM.md) · [validation](data/validation/PHASE15A1_VALIDATION_SUMMARY.md)
 
-Screenshots: [desktop overview](dashboards/screenshots/phase15a/after/executive-overview-desktop.png) · [mobile overview](dashboards/screenshots/phase15a/after/executive-overview-mobile.png) · [historical demand](dashboards/screenshots/phase15a/after/historical-demand-desktop.png) · [prospective empty state](dashboards/screenshots/phase15a/after/prospective-empty-desktop.png). The [Phase 15A screenshot set](dashboards/screenshots/phase15a/) includes before views and desktop, tablet, and mobile captures of every redesigned view.
+Current screenshots: [2026 simulation](dashboards/screenshots/phase15a1/2026-simulation-desktop.png) · [2025 evaluation](dashboards/screenshots/phase15a1/executive-overview-desktop.png) · [historical demand](dashboards/screenshots/phase15a1/historical-demand-desktop.png) · [model reliability](dashboards/screenshots/phase15a1/model-reliability-desktop.png). The [Phase 15A.1 screenshot set](dashboards/screenshots/phase15a1/) includes desktop, tablet, and mobile captures of the detailed views.
 
 Five static React/TypeScript pages cover executive results, airport trips, subway entries, model reliability and holiday planning. Controls select protocol, horizon, period, family, location, holiday, target dates and issue-feasibility audit mode. The app reads generated JSON only; there is no backend or credential. Taxi trips and station entries are never pooled into one demand total. [Design](docs/DASHBOARD_DESIGN.md) · [metric definitions](docs/DASHBOARD_METRIC_DEFINITIONS.md)
 
@@ -61,6 +61,8 @@ Five static React/TypeScript pages cover executive results, airport trips, subwa
 These figures are generated from the project reporting facts. The [case study](reports/NYC_HOLIDAYPULSE_CASE_STUDY.md) explains their denominators and limitations.
 
 ## Reproduce locally
+
+For a lightweight dashboard check using committed public JSON, run `cd dashboards/app`, `npm ci`, `npm test`, `npm run build`, then `npm run test:e2e`. The browser suite serves the built output under the project base path. Run `python tests/check_dashboard_dist.py` from the repository root to audit the static artifact. No TLC download is needed for this path.
 
 Python 3.11+ and Node 22 are recommended. Generated source and reporting Parquet are excluded from Git. To rebuild from official sources, allow roughly 2.77 GB for the 48 TLC monthly files. Download scripts preserve checksums and query parameters; see the [source audit](docs/DATA_SOURCE_AUDIT.md). After the frozen Phase 8 reporting facts have been reconstructed, this tested path rebuilds the static dashboard and portfolio assets:
 
@@ -73,8 +75,8 @@ python -m pytest -q
 cd dashboards/app
 npm ci
 npm test
-npm run test:e2e
 npm run build
+npm run test:e2e
 npm run dev
 ```
 

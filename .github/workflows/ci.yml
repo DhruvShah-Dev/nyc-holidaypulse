@@ -1,0 +1,46 @@
+name: CI
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  public-contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Lightweight public export and policy checks
+        run: python -m unittest discover -s tests -p test_public_dashboard_contract.py -v
+      - name: Compile source
+        run: python -m compileall -q src
+  dashboard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: dashboards/app/package-lock.json
+      - name: Install dependencies
+        working-directory: dashboards/app
+        run: npm ci
+      - name: Unit tests
+        working-directory: dashboards/app
+        run: npm test
+      - name: Production build and TypeScript
+        working-directory: dashboards/app
+        run: npm run build
+      - name: Audit deployment artifact
+        run: python tests/check_dashboard_dist.py
+      - name: Install Chromium
+        working-directory: dashboards/app
+        run: npx playwright install --with-deps chromium
+      - name: Browser tests
+        working-directory: dashboards/app
+        run: npm run test:e2e

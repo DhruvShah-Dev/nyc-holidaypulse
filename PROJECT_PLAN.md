@@ -61,3 +61,7 @@ Implemented local owner approval, exact dependency checks, actual-clock issue co
 ## Phase 15A.1 — dashboard integration
 
 The dashboard now separates 2025 evaluation and frozen 2026 historical simulation. A compact, lineage-recorded Phase 13 reporting export powers the 2026 view; 2025 forecast rows load on demand. Historical matched-date coverage and single-series interval presentation were corrected. The local Phase 14C issuer implementation and its isolated tests are outside this dashboard release; no genuine issue was confirmed at the last Phase 14D boundary, and the local read-only registry check found no issuance ledger or issued package. A real issue still requires explicit owner approval. See `docs/PHASE15A1_DASHBOARD_INTEGRATION.md`, `docs/2026_DASHBOARD_METRIC_CONTRACT.md`, `docs/PHASE15A1_PERFORMANCE_REVIEW.md` and `data/validation/PHASE15A1_VALIDATION_SUMMARY.md`. No issuance, publication or deployment was performed in Phase 15A.1.
+
+# Phase 15B release gate (2026-11-29)
+
+The production dashboard release candidate is prepared locally. CI, production-preview tests, static artifact audit, and release documents are in place. Publication remains owner gated: review and authorize source push, then separately authorize a manual GitHub Pages deployment, then independently verify the URL before adding it to README. See [Phase 15B release readiness](docs/PHASE15B_DASHBOARD_RELEASE.md) and [deployment procedure](docs/GITHUB_PAGES_DEPLOYMENT.md).

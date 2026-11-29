@@ -30,12 +30,14 @@ jobs:
       - name: Install browser
         working-directory: dashboards/app
         run: npx playwright install --with-deps chromium
-      - name: Browser tests
-        working-directory: dashboards/app
-        run: npm run test:e2e
       - name: Build
         working-directory: dashboards/app
         run: npm run build
+      - name: Audit deployment artifact
+        run: python tests/check_dashboard_dist.py
+      - name: Browser tests
+        working-directory: dashboards/app
+        run: npm run test:e2e
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

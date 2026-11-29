@@ -44,6 +44,10 @@ For the one-date-per-series **horizon-7 eligible** view, Protocol B WAPE is **8.
 
 ![Bars compare Protocol A and B eligible 2025 horizon-7 WAPE by target family; differing model policies prevent a causal lag interpretation.](portfolio_figures/protocol_comparison.png)
 
+## H.1 Frozen 2026 generalization check
+
+The saved policy was also scored in a separate 2026 historical simulation using source files captured November 27, 2026 and assumed availability dates. At horizon 7, Protocol A WAPE was **15.25% for airport taxi trips** and **8.68% for station entries**; Protocol B was **18.82%** and **9.07%**. Complete TLC labels end September 30, while eligible MTA labels reach November 19 after quality exclusions. These populations differ from 2025 and between protocols. Several simple station benchmarks beat the frozen advanced selection on exact matched 2026 keys, so the 2025 model ranking did not generalize uniformly. The 2026 analysis is not prospective issuance, and no 2026 prediction intervals were validated. [Detailed reconciliation](2026_FORECAST_GENERALIZATION.md) · [Dashboard source](../dashboards/app/)
+
 ## I. Forecast reliability
 
 Corrected availability_v2 residual calibration produces 80% and 90% intervals without altering point forecasts. On eligible 2025 horizon-7 rows with available 90% bounds, coverage was **1,277/1,436 = 88.93%** for Protocol B airports and **1,276/1,436 = 88.86%** for Protocol B stations. Across the entire 2025 forecast grid, **336/40,544** intervals are unavailable; **147** point forecasts are issue-infeasible. The original Phase 7 bounds were corrected after finding calibration residuals unavailable at their issue dates. Intervals are empirical and can miss seasonal peaks. [Reliability study](FORECAST_RELIABILITY.md) · [correction](PHASE8_FORECAST_PLANNING.md)

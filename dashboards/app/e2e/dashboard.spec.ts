@@ -37,3 +37,21 @@ test('2025 views, historical coverage and prospective empty state',async({page},
 });
 
 test('keyboard and context reset',async({page})=>{await page.goto('');await page.keyboard.press('Tab');await expect(page.getByRole('link',{name:'Skip to dashboard content'})).toBeFocused();await page.getByRole('button',{name:'Methodology'}).click();await expect(page.getByRole('region',{name:'Methodology'})).toBeVisible();await page.getByRole('button',{name:'Close',exact:true}).click();await page.getByLabel('Information protocol').selectOption('publication_aware');await page.getByRole('button',{name:'Prospective Forecasts'}).click();await page.getByRole('button',{name:'2026 Historical Simulation'}).click();await expect(page.getByLabel('Information protocol')).toHaveValue('recent_data');await expect(page.locator('vite-error-overlay')).toHaveCount(0)});
+
+test('production refresh and assets under project base',async({page,request})=>{
+ const failed:string[]=[];page.on('requestfailed',r=>failed.push(r.url()));
+ await page.goto('');await expect(page.getByText('15.25%',{exact:true})).toBeVisible();
+ await page.reload();await expect(page.getByText('15.25%',{exact:true})).toBeVisible();
+ const assets=await page.locator('script[src],link[rel="stylesheet"]').evaluateAll(nodes=>nodes.map(n=>(n as HTMLScriptElement|HTMLLinkElement).getAttribute('src')||(n as HTMLLinkElement).getAttribute('href')));
+ expect(assets.every(path=>path?.startsWith('/nyc-holidaypulse/'))).toBe(true);
+ expect((await request.get('data/simulation_2026.json')).ok()).toBe(true);
+ expect(failed).toEqual([]);
+});
+
+test('missing simulation group stays readable',async({page})=>{
+ await page.route('**/data/simulation_2026.json',async route=>{const response=await route.fetch();const data=await response.json();data.primary=data.primary.filter((r:{protocol:string;family:string})=>!(r.protocol==='recent_data'&&r.family==='airport'));await route.fulfill({response,json:data})});
+ await page.goto('');await expect(page.getByText(/Some reporting groups are unavailable/)).toBeVisible();
+ await expect(page.getByText('—',{exact:true}).first()).toBeVisible();
+ await expect(page.getByRole('heading',{name:/Frozen selected versus matched benchmark/})).toBeVisible();
+ await expect(page.locator('body')).not.toContainText('NaN');await expect(page.locator('body')).not.toContainText('Infinity');
+});
