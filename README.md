@@ -4,13 +4,13 @@
 
 **How accurately can public data anticipate NYC holiday transportation demand?** NYC HolidayPulse tracks four airport yellow-taxi trip flows and four estimated subway station-entry series, then evaluates seven-day forecasts against eligible historical observations. The 2025 issue-feasible Protocol B horizon-7 WAPE was **8.67% for airport trips** and **6.36% for station entries**. The frozen 2026 historical simulation scored **18.82%** and **9.07%** under the same protocol. These are different source populations and demand units, and the 2025 test was previously inspected. This is an independent portfolio analysis, not a live service.
 
-**Explore:** [Dashboard source](dashboards/app/) · [2026 simulation screenshot](dashboards/screenshots/phase15a1/2026-simulation-desktop.png) · [Executive case study](reports/NYC_HOLIDAYPULSE_CASE_STUDY.md) · [2026 generalization report](reports/2026_FORECAST_GENERALIZATION.md) · [2025 verified metrics](reports/PORTFOLIO_METRICS.json) · [Release readiness](docs/PHASE15B_DASHBOARD_RELEASE.md)
+**Explore:** [Live dashboard](https://dhruvshah-dev.github.io/nyc-holidaypulse/) · [Dashboard source](dashboards/app/) · [2026 generalization report](reports/2026_FORECAST_GENERALIZATION.md) · [2025 verified metrics](reports/PORTFOLIO_METRICS.json) · [Visual redesign and validation](docs/PHASE15B1_VISUAL_FIRST_REDESIGN.md)
 
 **Tags:** `transportation-analytics` · `time-series-forecasting` · `holiday-demand` · `nyc-open-data` · `forecast-reliability` · `data-visualization`
 
-![NYC HolidayPulse 2026 historical simulation dashboard, showing separate airport taxi and station-entry WAPE, matched benchmarks and coverage.](dashboards/screenshots/phase15a1/2026-simulation-desktop.png)
+![NYC HolidayPulse 2026 historical simulation dashboard with separate airport taxi and station-entry accuracy charts, matched benchmarks, and coverage.](dashboards/screenshots/phase15b1/after/2026-simulation-desktop.png)
 
-<p align="center"><em>2026 historical simulation: separate taxi-trip and station-entry measures. Publication awaits owner approval.</em></p>
+<p align="center"><em>Frozen 2026 historical simulation. Taxi trips and estimated station entries use separate demand units; no prospective forecasts have been issued.</em></p>
 
 ## At a glance
 
@@ -50,7 +50,17 @@ At each midnight New York issue, seven civil-date horizons use known-ahead calen
 
 The Phase 15A.1 interface separates observed historical demand, 2025 forecast evaluation, the frozen 2026 historical simulation, and a reserved prospective forecast view. The initial simulation view loads a compact reporting export; 2025 row-level records load only when its evaluation is opened. [Integration](docs/PHASE15A1_DASHBOARD_INTEGRATION.md) · [metric contract](docs/2026_DASHBOARD_METRIC_CONTRACT.md) · [performance](docs/PHASE15A1_PERFORMANCE_REVIEW.md) · [design system](docs/PHASE15A_DESIGN_SYSTEM.md) · [validation](data/validation/PHASE15A1_VALIDATION_SUMMARY.md)
 
-Current screenshots: [2026 simulation](dashboards/screenshots/phase15a1/2026-simulation-desktop.png) · [2025 evaluation](dashboards/screenshots/phase15a1/executive-overview-desktop.png) · [historical demand](dashboards/screenshots/phase15a1/historical-demand-desktop.png) · [model reliability](dashboards/screenshots/phase15a1/model-reliability-desktop.png). The [Phase 15A.1 screenshot set](dashboards/screenshots/phase15a1/) includes desktop, tablet, and mobile captures of the detailed views.
+Phase 15B.1 reduces persistent dashboard prose, adds visual comparisons, and puts detailed definitions and limitations in an accessible Methodology drawer. The frozen evaluation and issuance data remain unchanged. [Redesign](docs/PHASE15B1_VISUAL_FIRST_REDESIGN.md) · [content hierarchy](docs/DASHBOARD_CONTENT_HIERARCHY.md) · [validation](data/validation/PHASE15B1_VALIDATION_SUMMARY.md)
+
+The current dashboard leads with KPIs, actual-versus-forecast demand, source-level accuracy, and interval coverage. The Methodology drawer holds definitions and limitations. The [complete Phase 15B.1 screenshot set](dashboards/screenshots/phase15b1/after/) covers every analytical context at desktop, tablet, and mobile widths; [before images](dashboards/screenshots/phase15b1/before/) document the visual changes.
+
+| 2025 retrospective evaluation | Observed historical demand |
+|---|---|
+| ![2025 executive overview showing airport and subway WAPE, actual versus predicted demand, and source comparisons](dashboards/screenshots/phase15b1/after/executive-overview-desktop.png) | ![Historical airport yellow-taxi trips shown as a separate observed time series](dashboards/screenshots/phase15b1/after/historical-demand-desktop.png) |
+
+| Reliability by series | Retrospective holiday planning |
+|---|---|
+| ![Model reliability view with WAPE by target series and precise comparison tables](dashboards/screenshots/phase15b1/after/model-reliability-desktop.png) | ![Holiday planner with a demand-index chart and retrospective tier distribution](dashboards/screenshots/phase15b1/after/holiday-planner-desktop.png) |
 
 Five static React/TypeScript pages cover executive results, airport trips, subway entries, model reliability and holiday planning. Controls select protocol, horizon, period, family, location, holiday, target dates and issue-feasibility audit mode. The app reads generated JSON only; there is no backend or credential. Taxi trips and station entries are never pooled into one demand total. [Design](docs/DASHBOARD_DESIGN.md) · [metric definitions](docs/DASHBOARD_METRIC_DEFINITIONS.md)
 
