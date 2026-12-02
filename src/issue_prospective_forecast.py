@@ -20,7 +20,6 @@ import prospective_issuance as txn
 
 LABEL = "NON-ISSUED REHEARSAL — NOT PROSPECTIVE EVIDENCE"
 ISSUANCE_POLICY = pp.ROOT / "config/prospective_issuance_policy_v1.json"
-EXPECTED_MODEL = "model:20261128T014455920397Z-f47f4fd2"
 
 
 def stamp():
@@ -39,11 +38,10 @@ def verify_bytes(items):
 
 
 def load_model():
-    path = pp.BASE / "models" / EXPECTED_MODEL.removeprefix("model:") / "manifest.json"
-    manifest = json.loads(path.read_text(encoding="utf-8"))
+    manifest = pp.latest_fit()
+    if manifest is None:
+        raise ValueError("no verified current fitted model")
     model, prep = manifest["model"], manifest["preprocessing"]
-    if model["artifact_id"] != EXPECTED_MODEL or model["sha256"] != "faefdd87237358116e6a8d4186cd9c952bcc98e750c861bfae955f427904e001":
-        raise ValueError("unexpected fitted model identity")
     verify_bytes([model, prep])
     training = pp.ROOT / manifest["training_manifest_path"]
     if sha256(training) != model["training_label_vintage_manifest_sha256"]:
@@ -57,7 +55,7 @@ def load_model():
         prep["feature_schema_fingerprint"] != pp.SCHEMA or
         manifest["run_status"] != "fitted_not_issued" or
         model["model_policy_id"] != "prospective_policy_v1" or
-        model["training_rows"] != 14057):
+        model["training_rows"] <= 0):
         raise ValueError("fitted model dependencies or schema changed")
     return manifest
 
@@ -75,7 +73,7 @@ def validate_rows(rows, issue, policy):
         expected_day = issue_day + timedelta(days=h)
         if (type(h) is not int or h not in policy["horizons"] or
             r["target_date"] != expected_day.isoformat() or
-            expected_day <= issue_day or expected_day.isoformat() > policy["calendar_last_target_date"]):
+            expected_day <= issue_day):
             raise ValueError("invalid target-date arithmetic or calendar range")
         if not math.isfinite(r["point_forecast"]) or r["point_forecast"] < 0:
             raise ValueError("invalid point forecast")
@@ -137,15 +135,14 @@ def compute_forecast(*, commit_rehearsal=True):
         audit["convention"] = policy["convention"]
         t = time.perf_counter()
         sources = pp.source_registry()
-        pinned = {path: sha256(path) for path in [pp.POLICY, ISSUANCE_POLICY,
-            pp.ROOT / "data/raw/2026/tlc_manifest.json", pp.ROOT / "data/raw/2026/mta_manifest.json",
+        pinned = {path: sha256(path) for path in [pp.POLICY, ISSUANCE_POLICY, *pp.source_manifest_paths(),
             pp.ROOT / "data/validation/tlc_files.json", pp.ROOT / "data/validation/mta_queries.json"]}
         audit["source_snapshot_captured_at"] = max(s["retrieved_at_utc"] for s in sources)
         audit["source_registry_verified_at"] = stamp()
         audit["source_snapshot_ids"] = [s["artifact_id"] for s in sources]
         audit["source_verification_seconds"] = round(time.perf_counter() - t, 3)
         fit = load_model()
-        fitted_manifest_path = pp.BASE / "models" / EXPECTED_MODEL.removeprefix("model:") / "manifest.json"
+        fitted_manifest_path = pp.BASE / "models" / fit["model"]["artifact_id"].removeprefix("model:") / "manifest.json"
         pinned[fitted_manifest_path] = sha256(fitted_manifest_path)
         target_path = pp.current_target_path()
         pinned[target_path] = sha256(target_path)
@@ -253,7 +250,7 @@ def rehearse():
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", choices=["rehearse", "prepare-authorization", "approve-authorization", "issue", "recover", "verify"])
+    parser.add_argument("mode", choices=["rehearse", "prepare-authorization", "approve-authorization", "approve-service", "issue", "issue-service", "recover", "verify"])
     parser.add_argument("request_id", nargs="?")
     parser.add_argument("request_sha256", nargs="?")
     parser.add_argument("--package")
@@ -266,10 +263,18 @@ def main():
         if not args.request_id or not args.request_sha256:
             parser.error("approve-authorization requires request ID and exact request SHA-256")
         result = txn.approve(args.request_id, args.request_sha256)
+    elif args.mode == "approve-service":
+        if not args.request_id or not args.request_sha256:
+            parser.error("approve-service requires exact service-policy SHA-256 and service account")
+        result = txn.approve_service(args.request_id, args.request_sha256)
     elif args.mode == "issue":
         if not args.request_id:
             parser.error("issue requires an approved request ID")
         result = txn.issue(sys.modules[__name__], args.request_id)
+    elif args.mode == "issue-service":
+        if not args.request_id:
+            parser.error("issue-service requires a prepared request ID")
+        result = txn.issue(sys.modules[__name__], args.request_id, service=True)
     elif args.mode == "recover":
         result = txn.recover()
     else:

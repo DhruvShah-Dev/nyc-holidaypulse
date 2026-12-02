@@ -10,7 +10,7 @@ export const family=(r:Forecast)=>r.source_category==='airport_yellow_taxi'?'air
 export function historicalCoverage(rows:Historical[],ids:string[]){
  const wanted=new Set(ids),byDate=new Map<string,Map<string,number>>();
  for(const r of rows){if(!wanted.has(r.series_id))continue;const date=byDate.get(r.target_date)||new Map<string,number>();
-  if(r.coverage_status==='complete'&&r.actual_demand!==null&&Number.isFinite(r.actual_demand))date.set(r.series_id,r.actual_demand);byDate.set(r.target_date,date)}
+  if(['complete','complete_daily_aggregate'].includes(r.coverage_status)&&r.actual_demand!==null&&Number.isFinite(r.actual_demand))date.set(r.series_id,r.actual_demand);byDate.set(r.target_date,date)}
  const dates=[...byDate.keys()].sort();if(!dates.length)return {points:[],availableDates:0,excludedDates:0,selectedSeries:wanted.size};
  const points:{date:string;Observed:number|null}[]=[];let excludedDates=0;
  for(let time=Date.parse(dates[0]+'T00:00:00Z');time<=Date.parse(dates[dates.length-1]+'T00:00:00Z');time+=86400000){
@@ -18,14 +18,17 @@ export function historicalCoverage(rows:Historical[],ids:string[]){
   points.push({date,Observed:valid?[...values!.values()].reduce((a,b)=>a+b,0)/values!.size:null});
   if(values&&!valid)excludedDates++;
  }
- return {points,availableDates:byDate.size,excludedDates,selectedSeries:wanted.size};
+ return {points,availableDates:points.filter(r=>r.Observed!==null).length,excludedDates,selectedSeries:wanted.size};
 }
 export function forecastChart(rows:Forecast[]){
  const ids=new Set(rows.map(r=>r.series_id));const dates=new Map<string,Forecast[]>();
  for(const r of rows){const group=dates.get(r.target_date)||[];group.push(r);dates.set(r.target_date,group)}
- const points=[...dates].sort(([a],[b])=>a.localeCompare(b)).filter(([,group])=>group.length===ids.size&&ids.size>0)
-  .map(([date,group])=>{const valid=group.every(r=>r.actual!==null&&r.prediction!==null);const one=ids.size===1?group[0]:null;
-   return {date,Actual:valid?group.reduce((n,r)=>n+r.actual!,0)/group.length:null,Forecast:valid?group.reduce((n,r)=>n+r.prediction!,0)/group.length:null,
-    Lower80:one?.lower_80??null,Upper80:one?.upper_80??null,Lower90:one?.lower_90??null,Upper90:one?.upper_90??null};});
- return {points,selectedSeries:ids.size,availableIntervals:points.filter(r=>r.Lower90!==null&&r.Upper90!==null).length,excludedDates:dates.size-points.length};
+ const sorted=[...dates.keys()].sort();if(!sorted.length)return {points:[],selectedSeries:ids.size,availableIntervals:0,excludedDates:0};
+ const points=[];let excludedDates=0;
+ for(let time=Date.parse(sorted[0]+'T00:00:00Z');time<=Date.parse(sorted[sorted.length-1]+'T00:00:00Z');time+=86400000){const date=new Date(time).toISOString().slice(0,10),group=dates.get(date)||[];
+  const valid=group.length===ids.size&&ids.size>0&&group.every(r=>r.actual!==null&&r.prediction!==null);if(group.length>0&&!valid)excludedDates++;
+  const one=valid&&ids.size===1?group[0]:null;
+  points.push({date,Actual:valid?group.reduce((n,r)=>n+r.actual!,0)/group.length:null,Forecast:valid?group.reduce((n,r)=>n+r.prediction!,0)/group.length:null,
+   Lower80:one?.lower_80??null,Upper80:one?.upper_80??null,Lower90:one?.lower_90??null,Upper90:one?.upper_90??null});}
+ return {points,selectedSeries:ids.size,availableIntervals:points.filter(r=>r.Lower90!==null&&r.Upper90!==null).length,excludedDates};
 }

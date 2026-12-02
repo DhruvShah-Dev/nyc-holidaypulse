@@ -68,11 +68,25 @@ def policy():
     return result
 
 
+def source_manifest_paths():
+    paths = []
+    for year in range(2026, now().astimezone(NY).year + 1):
+        for family in ("tlc", "mta"):
+            path = ROOT / f"data/raw/{year}/{family}_manifest.json"
+            if path.is_file():
+                paths.append(path)
+    return paths
+
+
 def source_registry():
     """Verify original captured bytes; never infer capture from HTTP Last-Modified."""
     entries = []
-    for family in ("tlc", "mta"):
-        source = json.loads((ROOT / f"data/raw/2026/{family}_manifest.json").read_text())
+    for year in range(2026, now().astimezone(NY).year + 1):
+      for family in ("tlc", "mta"):
+        manifest_path = ROOT / f"data/raw/{year}/{family}_manifest.json"
+        if not manifest_path.is_file():
+            continue
+        source = json.loads(manifest_path.read_text())
         for period, record in sorted(source[family].items()):
             if record.get("status") != "verified":
                 continue

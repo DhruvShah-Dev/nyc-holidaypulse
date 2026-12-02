@@ -1,0 +1,12 @@
+{
+  "id": "prospective_service_policy_v1",
+  "issuer_policy_id": "prospective_issuance_policy_v1",
+  "convention": "prospective_next_full_day_v1",
+  "start_local": "09:00",
+  "end_local": "10:00",
+  "expires_local_date": "2027-12-31",
+  "max_issues_per_local_date": 1,
+  "series": ["jfk_pickup", "jfk_dropoff", "lga_pickup", "lga_dropoff", "mta_225", "mta_607", "mta_610", "mta_611"],
+  "horizons": [1, 2, 3, 4, 5, 6, 7],
+  "interval_status": "unavailable"
+}

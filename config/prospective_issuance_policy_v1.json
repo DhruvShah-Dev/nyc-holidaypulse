@@ -6,6 +6,5 @@
   "horizons": [1, 2, 3, 4, 5, 6, 7],
   "freshness_hard_gates_inherited_from_model_policy": true,
   "interval_status": "unavailable",
-  "calendar_last_target_date": "2027-01-07",
   "development_selected": true
 }

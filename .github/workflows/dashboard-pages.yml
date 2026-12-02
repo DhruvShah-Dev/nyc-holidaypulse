@@ -7,12 +7,16 @@ permissions:
   id-token: write
 concurrency:
   group: dashboard-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: forecast-data
+          path: forecast-data
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -30,11 +34,15 @@ jobs:
       - name: Build
         working-directory: dashboards/app
         run: npm run build
-      - name: Audit deployment artifact
-        run: python tests/check_dashboard_dist.py
       - name: Browser tests
         working-directory: dashboards/app
         run: npm run test:e2e
+      - name: Overlay verified prospective issue
+        run: |
+          python src/validate_public_prospective.py forecast-data/prospective_latest.json --allow-empty --verify-version
+          cp forecast-data/prospective_latest.json dashboards/app/dist/data/prospective_latest.json
+      - name: Audit deployment artifact
+        run: python tests/check_dashboard_dist.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

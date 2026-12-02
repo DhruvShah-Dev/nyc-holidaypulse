@@ -1,0 +1,69 @@
+name: Prospective forecast Pages
+on:
+  workflow_dispatch:
+  push:
+    branches: [forecast-data]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: dashboard-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: app
+      - uses: actions/checkout@v4
+        with:
+          ref: forecast-data
+          path: forecast-data
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: app/dashboards/app/package-lock.json
+      - name: Validate committed public snapshot
+        run: |
+          python app/src/validate_public_prospective.py forecast-data/prospective_latest.json --allow-empty --verify-version
+      - name: Install, test, and build
+        working-directory: app/dashboards/app
+        run: |
+          npm ci
+          npm test
+          npm run build
+      - name: Overlay verified issue
+        run: cp forecast-data/prospective_latest.json app/dashboards/app/dist/data/prospective_latest.json
+      - name: Audit Pages artifact
+        run: python app/tests/check_dashboard_dist.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: app/dashboards/app/dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
+  notify-failure:
+    needs: [build, deploy]
+    if: always() && (needs.build.result == 'failure' || needs.deploy.result == 'failure')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Alert on forecast publication failure
+        env:
+          ALERT_WEBHOOK: ${{ secrets.HOLIDAYPULSE_ALERT_WEBHOOK }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          test -n "$ALERT_WEBHOOK"
+          curl --fail --retry 3 --max-time 15 -H 'Content-Type: application/json' \
+            -d "{\"project\":\"NYC HolidayPulse\",\"stage\":\"Pages publication\",\"run_url\":\"$RUN_URL\"}" \
+            "$ALERT_WEBHOOK"

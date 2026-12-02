@@ -18,6 +18,7 @@ import prospective_pipeline as pp
 from forecast_issue_preflight import instant, sha256
 
 CONVENTION = "prospective_next_full_day_v1"
+SERVICE_POLICY = pp.ROOT / "config/prospective_service_policy_v1.json"
 STATES = {"ISSUED", "INVALIDATED"}
 
 
@@ -52,11 +53,10 @@ def grid(moment, policy):
 
 
 def pinned_identity(issuer, sources, fit, policy):
-    paths = [pp.POLICY, issuer.ISSUANCE_POLICY,
-             pp.ROOT / "data/raw/2026/tlc_manifest.json", pp.ROOT / "data/raw/2026/mta_manifest.json",
+    paths = [pp.POLICY, issuer.ISSUANCE_POLICY, *pp.source_manifest_paths(),
              pp.ROOT / "data/validation/tlc_files.json", pp.ROOT / "data/validation/mta_queries.json",
              pp.current_target_path(),
-             pp.BASE / "models" / issuer.EXPECTED_MODEL.removeprefix("model:") / "manifest.json",
+             pp.BASE / "models" / fit["model"]["artifact_id"].removeprefix("model:") / "manifest.json",
              pp.ROOT / fit["training_manifest_path"]]
     return {str(path.resolve()): sha256(path) for path in paths}
 
@@ -142,6 +142,59 @@ def approve(request_id, exact_hash, *, base=None, clock=None):
     return {"approval_path": str(approval_path), "request_id": request_id}
 
 
+def approve_service(exact_hash, service_user, *, base=None, clock=None):
+    """One explicit owner action authorizes a bounded unattended service."""
+    base = base or pp.BASE
+    policy = read(SERVICE_POLICY)
+    if exact_hash != sha256(SERVICE_POLICY) or not service_user.strip():
+        raise ValueError("service policy hash or service user mismatch")
+    issuance = read(pp.ROOT / "config/prospective_issuance_policy_v1.json")
+    if (policy["issuer_policy_id"] != issuance["id"] or
+            policy["convention"] != CONVENTION or
+            policy["series"] != issuance["series"] or
+            policy["horizons"] != issuance["horizons"] or
+            policy["interval_status"] != "unavailable" or
+            policy["max_issues_per_local_date"] != 1):
+        raise ValueError("service policy exceeds issuer contract")
+    grant = {"service_policy_sha256": exact_hash,
+             "issuance_policy_sha256": sha256(pp.ROOT / "config/prospective_issuance_policy_v1.json"),
+             "model_policy_sha256": sha256(pp.POLICY),
+             "approved_by_local_account": getpass.getuser(), "service_user": service_user.strip(),
+             "approved_at_utc": pp.iso(clock or pp.now()),
+             "statement": "I authorize unattended daily issuance within this exact service policy."}
+    path = base / "service_authorization.json"
+    write_once(path, grant)
+    return {"path": str(path), "service_policy_sha256": exact_hash,
+            "service_user": service_user.strip()}
+
+
+def verify_service(request, moment, *, base=None):
+    base = base or pp.BASE
+    policy, grant = read(SERVICE_POLICY), read(base / "service_authorization.json")
+    issuance = read(pp.ROOT / "config/prospective_issuance_policy_v1.json")
+    local = moment.astimezone(pp.NY)
+    minute = local.hour * 60 + local.minute
+    start_h, start_m = map(int, policy["start_local"].split(":"))
+    end_h, end_m = map(int, policy["end_local"].split(":"))
+    if (grant["service_policy_sha256"] != sha256(SERVICE_POLICY) or
+            grant["issuance_policy_sha256"] != sha256(pp.ROOT / "config/prospective_issuance_policy_v1.json") or
+            grant["model_policy_sha256"] != sha256(pp.POLICY) or
+            grant["service_user"] != getpass.getuser() or
+            grant["statement"] != "I authorize unattended daily issuance within this exact service policy." or
+            instant(grant["approved_at_utc"]) > moment or
+            local.date().isoformat() > policy["expires_local_date"] or
+            not start_h * 60 + start_m <= minute < end_h * 60 + end_m or
+            policy["convention"] != CONVENTION or
+            policy["issuer_policy_id"] != issuance["id"] or
+            policy["series"] != issuance["series"] or
+            policy["horizons"] != issuance["horizons"] or
+            policy["interval_status"] != issuance["interval_status"] or
+            request["body"]["series"] != policy["series"] or
+            request["body"]["horizons"] != policy["horizons"]):
+        raise ValueError("service authorization or daily window invalid")
+    return grant
+
+
 def connect(base):
     base.mkdir(parents=True, exist_ok=True)
     db = sqlite3.connect(base / "issuance_ledger.sqlite3", timeout=60, isolation_level=None)
@@ -209,15 +262,19 @@ def verify_bound(issuer, request, moment):
     return fit, sources, policy
 
 
-def issue(issuer, request_id, *, base=None, clock=None, compute=None, fault=None):
+def issue(issuer, request_id, *, base=None, clock=None, compute=None, fault=None, service=False):
     """Only call on real inputs after owner approval; tests inject an isolated base and compute."""
     base = base or pp.BASE
     clock = clock or pp.now
     request_path, approval_path = approval_paths(base, request_id)
-    request, approval = read(request_path), read(approval_path)
+    request = read(request_path)
+    approval = None if service else read(approval_path)
     body = request["body"]
-    if (body["request_id"] != request_id or digest(body) != request["sha256"] or
-            approval["request_id"] != request_id or approval["request_sha256"] != request["sha256"] or
+    if body["request_id"] != request_id or digest(body) != request["sha256"]:
+        raise ValueError("invalid issuance request")
+    if service:
+        verify_service(request, clock(), base=base)
+    elif (approval["request_id"] != request_id or approval["request_sha256"] != request["sha256"] or
             approval["approved_by_local_account"] != body["owner_account"] or
             getpass.getuser() != body["owner_account"] or
             approval["statement"] != "I reviewed and approve this exact request for one issuance."):
@@ -237,7 +294,13 @@ def issue(issuer, request_id, *, base=None, clock=None, compute=None, fault=None
             db.execute("COMMIT")
             return {"issuance_id": prior[0], "path": prior[1], "idempotent": True}
         started = clock()
-        if instant(approval["approved_at_utc"]) > started:
+        if service:
+            verify_service(request, started, base=base)
+            prior_today = db.execute("SELECT issued_at_utc FROM issuance").fetchall()
+            local_day = started.astimezone(pp.NY).date()
+            if any(instant(row[0]).astimezone(pp.NY).date() == local_day for row in prior_today):
+                raise ValueError("daily issuance already committed")
+        elif instant(approval["approved_at_utc"]) > started:
             raise ValueError("approval from future")
         verify_bound(issuer, request, started)
         attempt = uuid.uuid4().hex
@@ -262,6 +325,8 @@ def issue(issuer, request_id, *, base=None, clock=None, compute=None, fault=None
             raise RuntimeError("injected after temporary package")
         # Final clock and dependency checks follow all prediction work.
         precommit_check = clock()
+        if service:
+            verify_service(request, precommit_check, base=base)
         verify_bound(issuer, request, precommit_check)
         issuer.verify_bytes(payload["dependencies"])
         for path, expected in payload["pinned"].items():
@@ -270,6 +335,8 @@ def issue(issuer, request_id, *, base=None, clock=None, compute=None, fault=None
         if payload["model"]["model"]["sha256"] != body["model_sha256"]:
             raise ValueError("computed with changed model")
         commit_time = clock()
+        if service:
+            verify_service(request, commit_time, base=base)
         if (grid(commit_time, payload["policy"]) != body["target_dates"] or
                 not instant(body["allowed_issue_window_utc"][0]) <= commit_time < instant(body["allowed_issue_window_utc"][1]) or
                 commit_time >= instant(body["expires_at_utc"])):
@@ -305,11 +372,16 @@ def issue(issuer, request_id, *, base=None, clock=None, compute=None, fault=None
             "training_label_manifest_sha256": payload["model"]["model"]["training_label_vintage_manifest_sha256"],
             "freshness": body["freshness"], "interval_status": "unavailable",
             "software_versions": {"python": sys.version.split()[0], "pandas": pd.__version__},
-            "pipeline_version": "phase14c-v1", "row_count": len(rows),
+            "pipeline_version": "phase14c-v1", "authorization_mode": "service" if service else "manual",
+            "service_policy_sha256": sha256(SERVICE_POLICY) if service else None,
+            "service_grant_sha256": sha256(base / "service_authorization.json") if service else None,
+            "row_count": len(rows),
             "contents_sha256": {"records.json": records_sha, "audit.json": audit_sha}}
         pp.write_new(stage / "manifest.json", manifest)
         verify_package(stage)
         final_time = clock()
+        if service:
+            verify_service(request, final_time, base=base)
         if (grid(final_time, payload["policy"]) != body["target_dates"] or
                 not instant(body["allowed_issue_window_utc"][0]) <= final_time < instant(body["allowed_issue_window_utc"][1]) or
                 final_time >= instant(body["expires_at_utc"])):

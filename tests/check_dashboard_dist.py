@@ -5,7 +5,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / 'dashboards/app/dist'
 EXPECTED_DATA = {'baseline_comparison.json', 'build_info.json', 'forecasts.json',
                  'historical.json', 'holidays.json', 'metadata.json', 'series.json',
-                 'simulation_2026.json'}
+                 'simulation_2026.json', 'phase16_holidays.json', 'prospective_latest.json'} | {
+                     f'phase16_2026_h{h}.json' for h in range(1, 8)}
 
 if not (DIST / 'index.html').is_file():
     raise SystemExit('Build output missing: run npm run build first')

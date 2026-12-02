@@ -1,18 +1,23 @@
 """Probe official feeds, capture newly available bytes, and record attempted acquisition."""
 import argparse
+import contextlib
 import json
+import sys
 import time
 
 import requests
 
 import phase11b_sources as legacy
-from prospective_pipeline import BASE, iso, now, write_new
+from prospective_pipeline import BASE, NY, iso, now, write_new
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--download", action="store_true", help="capture newly accessible TLC/MTA data")
+    parser.add_argument("--year", type=int, help="annual source namespace; defaults to current New York year")
     args = parser.parse_args()
+    year = args.year or now().astimezone(NY).year
+    legacy.configure_year(year)
     started = time.perf_counter()
     result = {"status": "probe", "attempted_at_utc": iso(now()), "download_requested": args.download,
               "tlc": {}, "mta": {}, "source_urls": [], "errors": []}
@@ -22,7 +27,7 @@ def main():
     existing = legacy.existing().get("tlc", {})
     available = []
     for month in range(1, 13):
-        key = f"2026-{month:02d}"
+        key = f"{year}-{month:02d}"
         if key in existing and existing[key].get("status") == "verified":
             continue
         url = legacy.TLC_URL.format(month)
@@ -60,6 +65,7 @@ def main():
         result["errors"].append("MTA probe/capture: " + str(exc))
     result["elapsed_seconds"] = round(time.perf_counter() - started, 3)
     result["status"] = "completed" if not result["errors"] else "completed_with_errors"
+    result["source_year"] = year
     path = BASE / "acquisition" / (now().strftime("%Y%m%dT%H%M%S%fZ") + ".json")
     write_new(path, result)
     result["audit_path"] = str(path)
@@ -67,4 +73,6 @@ def main():
 
 
 if __name__ == "__main__":
-    print(json.dumps(main(), indent=2))
+    with contextlib.redirect_stdout(sys.stderr):
+        result = main()
+    print(json.dumps(result, indent=2))

@@ -14,11 +14,23 @@ import pyarrow.parquet as pq
 import requests
 
 ROOT = Path(__file__).resolve().parents[1]
+YEAR = 2026
 RAW = ROOT / "data/raw/2026"
 MANIFEST = RAW / "retrieval_manifest.json"
 TLC_URL = "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2026-{:02d}.parquet"
 MTA_URL = "https://data.ny.gov/resource/5wq4-mkjj.json"
 IDS = ("225", "607", "610", "611")
+
+
+def configure_year(year):
+    """Select an append-only annual source namespace without changing 2026 defaults."""
+    global YEAR, RAW, MANIFEST, TLC_URL
+    if year < 2026:
+        raise ValueError("prospective source year must be 2026 or later")
+    YEAR = year
+    RAW = ROOT / f"data/raw/{year}"
+    MANIFEST = RAW / "retrieval_manifest.json"
+    TLC_URL = f"https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_{year}-{{:02d}}.parquet"
 
 
 def sha(path):
@@ -63,7 +75,7 @@ def session():
 
 
 def tlc_one(month, previous):
-    key = f"2026-{month:02d}"
+    key = f"{YEAR}-{month:02d}"
     url = TLC_URL.format(month)
     s = session()
     head = s.head(url, timeout=45)
@@ -144,11 +156,11 @@ def acquire_tlc(months=range(1, 10)):
     manifest = existing()
     prior = manifest["tlc"]
     with ThreadPoolExecutor(max_workers=5) as pool:
-        jobs = {pool.submit(tlc_one, m, prior.get(f"2026-{m:02d}")): m for m in months}
+        jobs = {pool.submit(tlc_one, m, prior.get(f"{YEAR}-{m:02d}")): m for m in months}
         for job in as_completed(jobs):
             m = jobs[job]
             record = job.result()
-            manifest["tlc"][f"2026-{m:02d}"] = record
+            manifest["tlc"][f"{YEAR}-{m:02d}"] = record
             save(manifest)
             print(f"TLC {m:02d}: {record['row_count']:,} rows {record['sha256'][:16]}", flush=True)
 
@@ -180,9 +192,12 @@ def acquire_mta(force_refresh=False):
     # Month queries bound each page and allow a restart from verified cached bytes.
     from datetime import date
     end = date.fromisoformat(cutoff)
-    for month in range(1, end.month + 1):
-        first = f"2026-{month:02d}-01T00:00:00"
-        last = f"2026-{month+1:02d}-01T00:00:00" if month < 12 else "2027-01-01T00:00:00"
+    if end.year < YEAR:
+        return
+    last_month = 12 if end.year > YEAR else end.month
+    for month in range(1, last_month + 1):
+        first = f"{YEAR}-{month:02d}-01T00:00:00"
+        last = f"{YEAR}-{month+1:02d}-01T00:00:00" if month < 12 else f"{YEAR+1}-01-01T00:00:00"
         where = f"transit_timestamp >= '{first}' AND transit_timestamp < '{last}' AND transit_mode='subway' AND station_complex_id in {ids}"
         _, count_body, count_rows = mta_request({"$select": "count(*) as n", "$where": where})
         expected = int(count_rows[0]["n"])
@@ -191,7 +206,7 @@ def acquire_mta(force_refresh=False):
             params = {"$select": "transit_timestamp,transit_mode,station_complex_id,station_complex,borough,payment_method,fare_class_category,ridership,transfers,latitude,longitude",
                       "$where": where, "$order": "transit_timestamp,station_complex_id,payment_method,fare_class_category",
                       "$limit": 50000, "$offset": offset}
-            old = next((p for p in manifest["mta"].get(f"2026-{month:02d}", {}).get("pages", []) if p["offset"] == offset), None)
+            old = next((p for p in manifest["mta"].get(f"{YEAR}-{month:02d}", {}).get("pages", []) if p["offset"] == offset), None)
             if old and not force_refresh and (ROOT / old["local_path"]).is_file() and sha(ROOT / old["local_path"]) == old["sha256"]:
                 pages.append(old)
                 continue
@@ -199,7 +214,7 @@ def acquire_mta(force_refresh=False):
             if len(rows) != min(50000, expected - offset):
                 raise ValueError(f"MTA page changed or truncated: {month} offset {offset}")
             digest = hashlib.sha256(body).hexdigest()
-            path = RAW / "mta" / f"2026-{month:02d}" / digest / f"page_{offset:07d}.json"
+            path = RAW / "mta" / f"{YEAR}-{month:02d}" / digest / f"page_{offset:07d}.json"
             path.parent.mkdir(parents=True, exist_ok=True)
             if path.exists() and sha(path) != digest:
                 raise ValueError("immutable response checksum mismatch")
@@ -211,19 +226,19 @@ def acquire_mta(force_refresh=False):
                     "actual_observed_timestamp_range": [min(r["transit_timestamp"] for r in rows), max(r["transit_timestamp"] for r in rows)] if rows else None,
                     "local_path": str(path.relative_to(ROOT)).replace("\\", "/")}
             pages.append(page)
-            manifest["mta"][f"2026-{month:02d}"] = {"pages": pages, "status": "partial"}
+            manifest["mta"][f"{YEAR}-{month:02d}"] = {"pages": pages, "status": "partial"}
             save(manifest)
         if sum(p["rows"] for p in pages) != expected:
             raise ValueError("MTA page count mismatch")
         digest = hashlib.sha256("".join(p["sha256"] for p in pages).encode()).hexdigest()
         captured_at=utc()
         observed_ranges=[p.get("actual_observed_timestamp_range") for p in pages if p.get("actual_observed_timestamp_range")]
-        manifest["mta"][f"2026-{month:02d}"] = {"source": "MTA Subway Hourly Ridership: Beginning 2025",
-            "dataset_id": "5wq4-mkjj", "reporting_period": f"2026-{month:02d}", "where": where,
+        manifest["mta"][f"{YEAR}-{month:02d}"] = {"source": "MTA Subway Hourly Ridership: Beginning 2025",
+            "dataset_id": "5wq4-mkjj", "reporting_period": f"{YEAR}-{month:02d}", "where": where,
             "expected_rows": expected, "pages": pages, "count_response_sha256": hashlib.sha256(count_body).hexdigest(),
             "latest_observed_at_extraction": latest, "retrieved_at_utc": captured_at, "status": "verified",
             "actual_observed_timestamp_range": [min(x[0] for x in observed_ranges), max(x[1] for x in observed_ranges)] if observed_ranges else None,
-            "source_snapshot_id": capture_id(f"mta-2026-{month:02d}",where,digest,captured_at)}
+            "source_snapshot_id": capture_id(f"mta-{YEAR}-{month:02d}",where,digest,captured_at)}
         save(manifest)
         print(f"MTA {month:02d}: {expected:,} rows {len(pages)} pages", flush=True)
 
@@ -250,6 +265,12 @@ def refresh_mta_metadata(manifest=None):
     if max_path.exists() and sha(max_path)!=max_h:
         raise ValueError("immutable max timestamp checksum mismatch")
     if not max_path.exists():max_path.write_bytes(max_body)
+    previous_metadata=manifest.get("mta_metadata",{})
+    if (previous_metadata.get("dataset_metadata_sha256")==h and
+        previous_metadata.get("max_response_sha256")==max_h and
+        previous_metadata.get("latest_observed_timestamp")==max_rows[0]["max_timestamp"]):
+        print(f"MTA metadata unchanged: latest observed {max_rows[0]['max_timestamp']}",flush=True)
+        return
     manifest["mta_metadata"]={"dataset_metadata_url":response.url,"dataset_metadata_sha256":h,
         "dataset_metadata_local_path":str(path.relative_to(ROOT)).replace("\\","/"),
         "publisher_rows_updated_at":data.get("rowsUpdatedAt"),

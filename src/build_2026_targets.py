@@ -15,12 +15,21 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 ROOT = Path(__file__).resolve().parents[1]
+YEAR = 2026
 RAW = ROOT / "data/raw/2026"
 OUT = ROOT / "data/processed/v2026"
 VAL = ROOT / "data/validation"
 IDS = ("225", "607", "610", "611")
 AIRPORTS = {132: "jfk", 138: "lga"}
 NY = ZoneInfo("America/New_York")
+
+
+def configure_year(year):
+    global YEAR, RAW
+    if year < 2026:
+        raise ValueError("target year must be 2026 or later")
+    YEAR = year
+    RAW = ROOT / f"data/raw/{year}"
 
 
 def digest(path):
@@ -46,29 +55,30 @@ def manifest(name):
 
 def snapshot_id(items):
     hashes = sorted(items)
-    return "v2026-" + hashlib.sha256("|".join(hashes).encode()).hexdigest()[:20]
+    return f"v{YEAR}-" + hashlib.sha256("|".join(hashes).encode()).hexdigest()[:20]
 
 
 def tlc(dynamic=False):
     m = manifest("tlc")["tlc"]
     months = sorted(int(k[-2:]) for k, v in m.items() if v.get("status") == "verified") if dynamic else list(range(1, 10))
-    required = [f"2026-{i:02d}" for i in range(1, max(months) + 1)]
+    required = [f"{YEAR}-{i:02d}" for i in range(1, max(months) + 1)]
     if months != list(range(1, max(months) + 1)) or (not dynamic and max(months) != 9) or any(m[k]["status"] != "verified" for k in required):
         raise ValueError("contiguous verified TLC inventory required")
-    end_day = date(2027, 1, 1) if max(months) == 12 else date(2026, max(months) + 1, 1)
-    legacy = json.loads((ROOT / "data/validation/tlc_files.json").read_text(encoding="utf-8"))["records"]["2025-12"]
+    end_day = date(YEAR+1, 1, 1) if max(months) == 12 else date(YEAR, max(months) + 1, 1)
+    legacy = (json.loads((ROOT / "data/validation/tlc_files.json").read_text(encoding="utf-8"))["records"]["2025-12"]
+              if YEAR == 2026 else json.loads((ROOT / f"data/raw/{YEAR-1}/tlc_manifest.json").read_text())["tlc"][f"{YEAR-1}-12"])
     if legacy["status"] != "verified":
-        raise ValueError("December 2025 source not verified")
+        raise ValueError("previous December source not verified")
     sources = {k: (ROOT / m[k]["local_path"], m[k]["sha256"]) for k in required}
     dec = ROOT / legacy["local_path"]
     if digest(dec) != legacy["sha256"]:
         raise ValueError("December 2025 source checksum mismatch")
-    sources["2025-12"] = (dec, legacy["sha256"])
+    sources[f"{YEAR-1}-12"] = (dec, legacy["sha256"])
     for k, (path, expected) in sources.items():
         if digest(path) != expected:
             raise ValueError(f"TLC source checksum mismatch: {k}")
     sid = snapshot_id([f"{m[k]['sha256']}|{m[k]['retrieved_at_utc']}|{m[k]['source_url']}" for k in required]
-                      + [f"{legacy['sha256']}|{legacy.get('downloaded_at_utc')}|{legacy.get('url')}"])
+                      + [f"{legacy['sha256']}|{legacy.get('downloaded_at_utc') or legacy.get('retrieved_at_utc')}|{legacy.get('url') or legacy.get('source_url')}"])
     con = duckdb.connect()
     con.execute("SET threads=4")
     quality = []
@@ -76,6 +86,8 @@ def tlc(dynamic=False):
     scenario = []
     scenario_daily = []
     schema_base = pq.read_schema(dec)
+    first_march = date(YEAR, 3, 1)
+    spring_dst = first_march + timedelta(days=(6 - first_march.weekday()) % 7 + 7)
     fields = ["tpep_pickup_datetime", "tpep_dropoff_datetime", "PULocationID", "DOLocationID"]
     for key in sorted(sources):
         path, checksum = sources[key]
@@ -97,7 +109,7 @@ def tlc(dynamic=False):
           dr <= pu + INTERVAL '24 hours' duration_ok,
           (pz IN (132,138) OR dz IN (132,138)) airport_trip
           FROM t""")
-        counts = con.execute("""SELECT count(*), min(pu), max(pu), min(dr), max(dr),
+        counts = con.execute(f"""SELECT count(*), min(pu), max(pu), min(dr), max(dr),
           count(*) FILTER (WHERE pz=132),count(*) FILTER (WHERE dz=132),
           count(*) FILTER (WHERE pz=138),count(*) FILTER (WHERE dz=138),
           count(*) FILTER (WHERE pz IS NULL),count(*) FILTER (WHERE dz IS NULL),
@@ -116,9 +128,9 @@ def tlc(dynamic=False):
           count(*) FILTER (WHERE airport_trip AND chronological AND dr > pu + INTERVAL '24 hours'),
           count(*) FILTER (WHERE request_source IS NULL),
           count(*) FILTER (WHERE dr > pu + INTERVAL '12 hours' AND dr <= pu + INTERVAL '24 hours'),
-          count(*) FILTER (WHERE CAST(pu AS DATE)=DATE '2026-03-08' AND airport_trip),
-          count(*) FILTER (WHERE CAST(pu AS DATE)=DATE '2026-03-08' AND EXTRACT(HOUR FROM pu)=2),
-          count(*) FILTER (WHERE CAST(dr AS DATE)=DATE '2026-03-08' AND EXTRACT(HOUR FROM dr)=2)
+          count(*) FILTER (WHERE CAST(pu AS DATE)=DATE '{spring_dst}' AND airport_trip),
+          count(*) FILTER (WHERE CAST(pu AS DATE)=DATE '{spring_dst}' AND EXTRACT(HOUR FROM pu)=2),
+          count(*) FILTER (WHERE CAST(dr AS DATE)=DATE '{spring_dst}' AND EXTRACT(HOUR FROM dr)=2)
           FROM q""").fetchone()
         names = ["total_rows","pickup_min","pickup_max","dropoff_min","dropoff_max","jfk_pickup_matches","jfk_dropoff_matches","lga_pickup_matches","lga_dropoff_matches","missing_pickup_zone","missing_dropoff_zone","invalid_pickup_zone","invalid_dropoff_zone","missing_pickup_time","missing_dropoff_time","reversed_time","zero_duration","over_24h","pickup_outside_partition","cross_midnight","cross_month","jfk_same_zone","lga_same_zone","accepted_airport_rows","excluded_airport_rows","airport_outside_partition","airport_over_24h","request_source_null","duration_12_to_24h","airport_pickup_spring_dst_day","pickup_nonexistent_spring_2am","dropoff_nonexistent_spring_2am"]
         row = dict(zip(names, [x.isoformat() if isinstance(x, datetime) else x for x in counts]))
@@ -143,7 +155,7 @@ def tlc(dynamic=False):
                                  "excluded_near_midnight_rows":candidate_midnight-accepted_midnight})
             query = f"""SELECT CAST({ts} AS DATE), {zone_col}, count(*) FROM q
                 WHERE in_month AND chronological AND duration_ok AND {zone_col} IN (132,138)
-                  AND CAST({ts} AS DATE) BETWEEN DATE '2026-01-01' AND DATE '{end_day.isoformat()}'
+                  AND CAST({ts} AS DATE) BETWEEN DATE '{YEAR}-01-01' AND DATE '{end_day.isoformat()}'
                 GROUP BY 1,2 ORDER BY 1,2"""
             for day, zone, n in con.execute(query).fetchall():
                 lineage.append({"service_date": day, "series_id": f"{AIRPORTS[zone]}_{direction}",
@@ -159,7 +171,7 @@ def tlc(dynamic=False):
                                  "accepted_airport_directional_rows":n,"accepted_near_midnight_rows":midnight})
                 qdaily = f"""SELECT CAST({ts} AS DATE),{zone_col},count(*) FROM q
                     WHERE {extra} AND {zone_col} IN (132,138)
-                    AND CAST({ts} AS DATE) BETWEEN DATE '2026-01-01' AND DATE '{end_day.isoformat()}'
+                    AND CAST({ts} AS DATE) BETWEEN DATE '{YEAR}-01-01' AND DATE '{end_day.isoformat()}'
                     GROUP BY 1,2"""
                 for d,z,n in con.execute(qdaily).fetchall():
                     scenario_daily.append({"service_date":d,"series_id":f"{AIRPORTS[z]}_{direction}",
@@ -171,7 +183,7 @@ def tlc(dynamic=False):
     for r in lineage:
         by_key[(r["service_date"],r["series_id"])].append(r)
     daily = []
-    day = date(2026,1,1)
+    day = date(YEAR,1,1)
     while day <= end_day:
         for airport, zone in (("jfk",132),("lga",138)):
             for direction in ("pickup","dropoff"):
@@ -234,7 +246,7 @@ def mta():
     metadata = defaultdict(Counter)
     categories = Counter()
     payment_rows=Counter();fare_rows=Counter();payment_entries=Counter();fare_entries=Counter()
-    latest = date(2026,1,1)
+    latest = date(YEAR,1,1)
     for month, record in sorted(records.items()):
         for p in record["pages"]:
             path = ROOT / p["local_path"]
@@ -248,7 +260,7 @@ def mta():
                 if station not in IDS or raw["transit_mode"] != "subway":
                     raise ValueError("MTA predicate mismatch")
                 day = date.fromisoformat(raw["transit_timestamp"][:10])
-                if day.year != 2026:
+                if day.year != YEAR:
                     raise ValueError("MTA out-of-year timestamp")
                 latest = max(latest,day)
                 observations[(day,station)].append((raw,p))
@@ -260,7 +272,7 @@ def mta():
                     payment_entries[(station,raw.get("payment_method"))]+=float(raw["ridership"])
                     fare_entries[(station,raw.get("fare_class_category"))]+=float(raw["ridership"])
     daily=[]
-    day=date(2026,1,1)
+    day=date(YEAR,1,1)
     while day<=latest:
         for station in IDS:
             items=observations[(day,station)]
@@ -307,7 +319,7 @@ def mta():
         "category_variants":len(categories),
         "payment_breakdown":[{"station_complex_id":s,"payment_method":p,"source_rows":n,"estimated_entries":payment_entries[(s,p)]} for (s,p),n in sorted(payment_rows.items(),key=lambda x:(x[0][0],str(x[0][1])))],
         "fare_breakdown":[{"station_complex_id":s,"fare_class_category":f,"source_rows":n,"estimated_entries":fare_entries[(s,f)]} for (s,f),n in sorted(fare_rows.items(),key=lambda x:(x[0][0],str(x[0][1])))],
-        "thanksgiving_observed":latest>=date(2026,11,26)}
+        "thanksgiving_observed":latest>=date(YEAR,11,26)}
     (VAL/"phase11b_mta_quality.json").write_text(json.dumps(audit,indent=2),encoding="utf-8")
     return daily,records,sid,audit
 
@@ -315,7 +327,7 @@ def mta():
 def canonical(tlc_rows,tlc_sources,mta_rows,mta_records):
     rows=[]
     for r in tlc_rows:
-        rows.append({"schema_version":"v2026.1","rule_version":"historical_legacy","source_snapshot_version":r["source_snapshot_version"],
+        rows.append({"schema_version":f"v{YEAR}.1","rule_version":"historical_legacy","source_snapshot_version":r["source_snapshot_version"],
             "service_date":r["service_date"],"series_id":r["series_id"],"source_family":"TLC_YELLOW",
             "location_id":str(r["airport_zone_id"]),"airport_zone_id":r["airport_zone_id"],"station_complex_id":None,
             "direction":r["direction"],"observed_demand":float(r["recorded_trip_count"]) if r["recorded_trip_count"] is not None else None,
@@ -327,7 +339,7 @@ def canonical(tlc_rows,tlc_sources,mta_rows,mta_records):
     mta_page_time={p["sha256"]:p["retrieved_at_utc"] for rec in mta_records.values() for p in rec["pages"]}
     for r in mta_rows:
         pages=r["source_page_sha256"]
-        rows.append({"schema_version":"v2026.1","rule_version":"mta_observed_hours_v2026.1","source_snapshot_version":r["source_snapshot_version"],
+        rows.append({"schema_version":f"v{YEAR}.1","rule_version":"mta_observed_hours_v2026.1","source_snapshot_version":r["source_snapshot_version"],
             "service_date":r["service_date"],"series_id":r["series_id"],"source_family":"MTA_SUBWAY",
             "location_id":r["station_complex_id"],"airport_zone_id":None,"station_complex_id":r["station_complex_id"],
             "direction":"entry","observed_demand":r["estimated_entries"],
@@ -338,7 +350,10 @@ def canonical(tlc_rows,tlc_sources,mta_rows,mta_records):
             "label_eligible":r["label_eligible"]})
     for r in rows:
         if r["source_family"]=="TLC_YELLOW":
-            times=[v["retrieved_at_utc"] for k,v in manifest("tlc")["tlc"].items() if k in r["observed_source_partitions"]]
+            captured = dict(manifest("tlc")["tlc"])
+            if YEAR > 2026:
+                captured.update(json.loads((ROOT / f"data/raw/{YEAR-1}/tlc_manifest.json").read_text())["tlc"])
+            times=[v["retrieved_at_utc"] for k,v in captured.items() if k in r["observed_source_partitions"]]
         else:
             times=[mta_page_time[h] for h in r["observed_source_partitions"]]
         first_observed_capture=min(times) if times else None
@@ -349,12 +364,13 @@ def canonical(tlc_rows,tlc_sources,mta_rows,mta_records):
                 times=list(mta_page_time.values())
         r["retrieved_at_utc"]=max(times)
         r["source_availability_evidence"]={"kind":"project_capture","first_seen_at_utc":first_observed_capture,"last_modified_at_utc":None,
-            "assumption_policy":None,"evidence_uri":"data/raw/2026/"}
+            "assumption_policy":None,"evidence_uri":f"data/raw/{YEAR}/"}
         r["lineage_manifest_sha256"]=hashlib.sha256(json.dumps(r["source_checksum_set"],sort_keys=True).encode()).hexdigest()
     keys=[(r["source_snapshot_version"],r["series_id"],r["service_date"]) for r in rows]
     if len(set(keys))!=len(keys):
         raise ValueError("duplicate canonical key")
-    if {r["series_id"] for r in rows}!={"jfk_pickup","jfk_dropoff","lga_pickup","lga_dropoff",*(f"mta_{i}" for i in IDS)}:
+    expected={"jfk_pickup","jfk_dropoff","lga_pickup","lga_dropoff",*(f"mta_{i}" for i in IDS)}
+    if (YEAR == 2026 and {r["series_id"] for r in rows} != expected) or not {r["series_id"] for r in rows} <= expected:
         raise ValueError("eight-series inventory mismatch")
     if any(r["label_eligible"] and (r["observed_demand"] is None or r["quality_status"]!="pass") for r in rows):
         raise ValueError("ineligible canonical value")
